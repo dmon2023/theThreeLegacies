@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "best_mod",
+  "version": "${version}",
+  "name": "Best Mod",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/best_mod/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "de.dmonski.best_mod.client.Best_modDataGenerator"
+    ],
+    "client": [
+      "de.dmonski.best_mod.client.Best_modClient"
+    ],
+    "main": [
+      "de.dmonski.best_mod.Best_mod"
+    ]
+  },
+  "mixins": [
+    "best_mod.mixins.json",
+    {
+      "config": "best_mod.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}

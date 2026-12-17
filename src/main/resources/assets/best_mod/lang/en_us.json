@@ -1,0 +1,18 @@
+{
+  "item.best_mod.souldrinker": "Soul Drinker",
+  "item.best_mod.souldrinker.kills": "Collected Souls: %d",
+  "item.best_mod.souldrinker.damage_bonus": "Damage Bonus: +%d",
+  "item.best_mod.souldrinker.next_upgrade": "Next Upgrade: %d/%d souls",
+  "item.best_mod.souldrinker.upgrade.shield_break": "Upgrade: Shield Breaker",
+  "item.best_mod.souldrinker.upgrade.always_crit": "Upgrade: Every Hit Crits",
+  "item.best_mod.souldrinker.upgrade.mace_smash": "Upgrade: Falling Smash",
+  "item.best_mod.souldrinker.upgrade.passive_effects": "Upgrade: Strength, Resistance, Speed",
+  "item.best_mod.souldrinker.upgrade.fireball": "Upgrade: Right-Click Fireball + Fire Resistance",
+  "item.best_mod.souldrinker.upgrade.soul_split": "Upgrade: Soul Split",
+  "item.best_mod.souldrinker.description": "A sword forged in the depths of hell.",
+  "item.best_mod.lemon": "Lemon",
+  "item.best_mod.lemonade": "Lemonade",
+  "item.best_mod.dmonski": "dmonski",
+  "item.best_mod.dmonski.description": "A tiny cheeky helper that makes you mine faster.",
+  "message.best_mod.dmonski_summoned": "dmonski flutters out and follows you!"
+}
