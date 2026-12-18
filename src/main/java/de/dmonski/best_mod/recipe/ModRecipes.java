@@ -1,17 +1,18 @@
 package de.dmonski.best_mod.recipe;
 
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import de.dmonski.best_mod.Best_mod;
-import net.minecraft.recipe.RecipeSerializer;
-import net.minecraft.recipe.SpecialRecipeSerializer;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
 
 public class ModRecipes {
     public static final RecipeSerializer<SouldrinkerAscensionRecipe> SOULDRINKER_ASCENSION = Registry.register(
-        Registries.RECIPE_SERIALIZER,
-        Identifier.of(Best_mod.MOD_ID, "souldrinker_ascension"),
-        new SpecialRecipeSerializer<>(SouldrinkerAscensionRecipe::new)
+        BuiltInRegistries.RECIPE_SERIALIZER,
+        Identifier.fromNamespaceAndPath(Best_mod.MOD_ID, "souldrinker_ascension"),
+        new RecipeSerializer<>(MapCodec.unit(SouldrinkerAscensionRecipe::new), StreamCodec.unit(new SouldrinkerAscensionRecipe()))
     );
 
     public static void registerRecipes() {

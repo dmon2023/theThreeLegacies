@@ -1,22 +1,21 @@
 package de.dmonski.best_mod.event;
 
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.fish.AbstractFish;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import de.dmonski.best_mod.item.ModItems;
 import de.dmonski.best_mod.item.SoulDrinkerItem;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.mob.MobEntity;
-import net.minecraft.entity.passive.FishEntity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.particle.ParticleTypes;
-import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.TypeFilter;
 
 import java.util.List;
 
@@ -27,25 +26,25 @@ public class AttackHandler {
 
     public static void register() {
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            ItemStack stack = player.getStackInHand(hand);
-            if (!world.isClient
-                && stack.isOf(ModItems.SOULDRINKER)
+            ItemStack stack = player.getItemInHand(hand);
+            if (!world.isClientSide()
+                && stack.is(ModItems.SOULDRINKER)
                 && SoulDrinkerItem.hasUpgrade(stack, SoulDrinkerItem.LEVEL_SHIELD_BREAK)
-                && entity instanceof PlayerEntity targetPlayer
+                && entity instanceof Player targetPlayer
                 && targetPlayer.isBlocking()) {
-                targetPlayer.disableShield();
+                targetPlayer.getCooldowns().addCooldown(targetPlayer.getUseItem(), 100);
+                targetPlayer.stopUsingItem();
             }
 
-            return ActionResult.PASS;
+            return InteractionResult.PASS;
         });
 
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((LivingEntity entity, DamageSource damageSource, float amount) -> {
             if (!sharingDamage
                 && amount > 0.0F
-                && damageSource.getSource() instanceof ServerPlayerEntity player
-                && damageSource.getAttacker() == player) {
-                ItemStack stack = player.getMainHandStack();
-                if (stack.isOf(ModItems.SOULDRINKER) && SoulDrinkerItem.hasUpgrade(stack, SoulDrinkerItem.LEVEL_SOUL_SPLIT)) {
+                && damageSource.getEntity() instanceof ServerPlayer player) {
+                ItemStack stack = player.getMainHandItem();
+                if (stack.is(ModItems.SOULDRINKER) && SoulDrinkerItem.hasUpgrade(stack, SoulDrinkerItem.LEVEL_SOUL_SPLIT)) {
                     shareDamageWithNearbyMobs(player, entity, damageSource, amount * 0.5F);
                 }
             }
@@ -54,27 +53,27 @@ public class AttackHandler {
         });
 
         ServerLivingEntityEvents.AFTER_DEATH.register((LivingEntity entity, DamageSource damageSource) -> {
-            Entity attacker = damageSource.getAttacker();
-            if (attacker instanceof ServerPlayerEntity player) {
-                ItemStack stack = player.getMainHandStack();
-                if (stack.isOf(ModItems.SOULDRINKER) && !(entity instanceof FishEntity)) {
-                    SoulDrinkerItem.addKill(stack, player.getWorld().getRegistryManager());
+            Entity attacker = damageSource.getEntity();
+            if (attacker instanceof ServerPlayer player) {
+                ItemStack stack = player.getMainHandItem();
+                if (stack.is(ModItems.SOULDRINKER) && !(entity instanceof AbstractFish)) {
+                    SoulDrinkerItem.addKill(stack, player.level().registryAccess());
                 }
             }
         });
     }
 
-    private static void shareDamageWithNearbyMobs(ServerPlayerEntity player, LivingEntity target, DamageSource damageSource, float sharedDamage) {
-        if (!(player.getWorld() instanceof ServerWorld serverWorld)) {
+    private static void shareDamageWithNearbyMobs(ServerPlayer player, LivingEntity target, DamageSource damageSource, float sharedDamage) {
+        if (!(player.level() instanceof ServerLevel serverWorld)) {
             return;
         }
 
-        List<MobEntity> mobs = serverWorld.getEntitiesByType(
-            TypeFilter.instanceOf(MobEntity.class),
-            target.getBoundingBox().expand(SOUL_SPLIT_RADIUS),
+        List<Mob> mobs = serverWorld.getEntitiesOfClass(
+            Mob.class,
+            target.getBoundingBox().inflate(SOUL_SPLIT_RADIUS),
             mob -> mob.isAlive()
                 && mob != target
-                && mob.squaredDistanceTo(target) <= SOUL_SPLIT_RADIUS * SOUL_SPLIT_RADIUS
+                && mob.distanceToSqr(target) <= SOUL_SPLIT_RADIUS * SOUL_SPLIT_RADIUS
         );
 
         if (mobs.isEmpty()) {
@@ -83,14 +82,14 @@ public class AttackHandler {
 
         sharingDamage = true;
         try {
-            for (MobEntity mob : mobs) {
-                mob.damage(damageSource, sharedDamage);
-                serverWorld.spawnParticles(ParticleTypes.SOUL, mob.getX(), mob.getBodyY(0.5D), mob.getZ(), 8, 0.25D, 0.25D, 0.25D, 0.02D);
+            for (Mob mob : mobs) {
+                mob.hurtServer(serverWorld, damageSource, sharedDamage);
+                serverWorld.sendParticles(ParticleTypes.SOUL, mob.getX(), mob.getY(0.5D), mob.getZ(), 8, 0.25D, 0.25D, 0.25D, 0.02D);
             }
         } finally {
             sharingDamage = false;
         }
 
-        serverWorld.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.PARTICLE_SOUL_ESCAPE, player.getSoundCategory(), 0.8F, 1.0F);
+        serverWorld.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.SOUL_ESCAPE.value(), player.getSoundSource(), 0.8F, 1.0F);
     }
 }

@@ -1,21 +1,24 @@
 package de.dmonski.best_mod.item;
 
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import de.dmonski.best_mod.Best_mod;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.component.ComponentType;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.FoodComponent;
-import net.minecraft.component.type.UnbreakableComponent;
-import net.minecraft.entity.effect.StatusEffectInstance;
-import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.item.ToolMaterials;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import com.mojang.serialization.Codec;
-import net.minecraft.network.codec.PacketCodecs;
 
 import java.util.function.UnaryOperator;
 
@@ -23,63 +26,65 @@ public class ModItems {
 
     private static final int LEMONADE_EFFECT_DURATION_TICKS = 3 * 60 * 20;
 
-    public static final ComponentType<Integer> KILLS_COMPONENT = registerComponent("kills", builder -> builder.codec(Codec.INT).packetCodec(PacketCodecs.VAR_INT));
-    public static final ComponentType<Integer> ASCENSIONS_COMPONENT = registerComponent("ascensions", builder -> builder.codec(Codec.INT).packetCodec(PacketCodecs.VAR_INT));
+    public static final DataComponentType<Integer> KILLS_COMPONENT = registerComponent("kills", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final DataComponentType<Integer> ASCENSIONS_COMPONENT = registerComponent("ascensions", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
-    public static final Item SOULDRINKER = registerItem("souldrinker", 
-        new SoulDrinkerItem(ToolMaterials.NETHERITE, new Item.Settings()
-            .fireproof()
-            .maxCount(1)
-            .component(DataComponentTypes.UNBREAKABLE, new UnbreakableComponent(true))));
+    public static final Item SOULDRINKER = registerItem("souldrinker",
+        new SoulDrinkerItem(ToolMaterial.NETHERITE, properties("souldrinker")
+            .fireResistant()
+            .stacksTo(1)));
 
     public static final Item LEMON = registerItem("lemon",
-        new Item(new Item.Settings().food(new FoodComponent.Builder()
+        new Item(properties("lemon").food(new FoodProperties.Builder()
             .nutrition(2)
             .saturationModifier(0.2f)
             .alwaysEdible()
             .build())));
 
     public static final Item LEMONADE = registerItem("lemonade",
-        new Item(new Item.Settings().maxCount(16).food(new FoodComponent.Builder()
+        new Item(properties("lemonade").stacksTo(16).food(new FoodProperties.Builder()
             .nutrition(6)
-            .saturationModifier(1.2f)
-            .statusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, LEMONADE_EFFECT_DURATION_TICKS, 1), 1.0f)
-            .statusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, LEMONADE_EFFECT_DURATION_TICKS, 1), 1.0f)
-            .statusEffect(new StatusEffectInstance(StatusEffects.SPEED, LEMONADE_EFFECT_DURATION_TICKS, 1), 1.0f)
-            .statusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, LEMONADE_EFFECT_DURATION_TICKS, 1), 1.0f)
-            .statusEffect(new StatusEffectInstance(StatusEffects.GLOWING, LEMONADE_EFFECT_DURATION_TICKS, 0), 1.0f)
-            .alwaysEdible()
+            .saturationModifier(1.2f).alwaysEdible().build(), Consumables.defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, LEMONADE_EFFECT_DURATION_TICKS, 1)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.RESISTANCE, LEMONADE_EFFECT_DURATION_TICKS, 1)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, LEMONADE_EFFECT_DURATION_TICKS, 1)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.STRENGTH, LEMONADE_EFFECT_DURATION_TICKS, 1)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.GLOWING, LEMONADE_EFFECT_DURATION_TICKS, 0)))
             .build())));
 
     public static final Item DMONSKI = registerItem("dmonski",
-        new PocketDemonItem(new Item.Settings().maxCount(1).fireproof()));
+        new PocketDemonItem(properties("dmonski").stacksTo(1).fireResistant()));
 
     public static final Item LEMON_BOMB = registerItem("lemon_bomb",
-        new LemonBombItem(new Item.Settings().maxCount(16)));
+        new LemonBombItem(properties("lemon_bomb").stacksTo(16)));
 
-    private static <T> ComponentType<T> registerComponent(String name, UnaryOperator<ComponentType.Builder<T>> builderOperator) {
-        return Registry.register(Registries.DATA_COMPONENT_TYPE, Identifier.of("best_mod", name), (builderOperator.apply(ComponentType.builder())).build());
+    private static <T> DataComponentType<T> registerComponent(String name, UnaryOperator<DataComponentType.Builder<T>> builderOperator) {
+        return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Identifier.fromNamespaceAndPath("best_mod", name), (builderOperator.apply(DataComponentType.builder())).build());
+    }
+
+    private static Item.Properties properties(String name) {
+        return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Best_mod.MOD_ID, name)));
     }
 
     private static Item registerItem(String name, Item item) {
-        return Registry.register(Registries.ITEM, Identifier.of("best_mod", name), item);
+        return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath("best_mod", name), item);
     }
 
     public static void registerModItems() {
         Best_mod.LOGGER.info("Registering Mod Items for " + "best_mod");
-        
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(content -> {
-            content.add(SOULDRINKER);
-            content.add(LEMON_BOMB);
+
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(content -> {
+            content.accept(SOULDRINKER);
+            content.accept(LEMON_BOMB);
         });
 
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FOOD_AND_DRINK).register(content -> {
-            content.add(LEMON);
-            content.add(LEMONADE);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(content -> {
+            content.accept(LEMON);
+            content.accept(LEMONADE);
         });
 
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(content -> {
-            content.add(DMONSKI);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(content -> {
+            content.accept(DMONSKI);
         });
     }
 }

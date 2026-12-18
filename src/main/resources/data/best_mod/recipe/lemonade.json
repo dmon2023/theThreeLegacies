@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "best_mod:lemon"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:glass_bottle"
-    }
+    "best_mod:lemon",
+    "minecraft:sugar",
+    "minecraft:glass_bottle"
   ],
   "result": {
     "count": 1,

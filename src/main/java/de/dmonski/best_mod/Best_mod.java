@@ -25,8 +25,9 @@ public class Best_mod implements ModInitializer {
         AttackHandler.register();
         DmonskiSummonHandler.register();
         ModLootTableModifiers.modifyLootTables();
-        ModWorldGeneration.generateModWorldGen();
-        
+
+        // ModWorldGeneration.generateModWorldGen();
+
         LOGGER.info("Seelentrinker Mod initialisiert!");
     }
 }

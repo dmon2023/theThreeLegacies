@@ -1,48 +1,50 @@
 package de.dmonski.best_mod.event;
 
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.level.storage.loot.providers.number.ints.UniformGenerator;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValue;
 import de.dmonski.best_mod.item.ModItems;
-import net.fabricmc.fabric.api.loot.v2.LootTableEvents;
-import net.minecraft.loot.LootPool;
-import net.minecraft.loot.entry.ItemEntry;
-import net.minecraft.loot.provider.number.ConstantLootNumberProvider;
-import net.minecraft.loot.condition.RandomChanceLootCondition;
-import net.minecraft.loot.provider.number.UniformLootNumberProvider;
-import net.minecraft.util.Identifier;
+import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 
 import java.util.Set;
 
 public class ModLootTableModifiers {
-    private static final Identifier OAK_LEAVES_LOOT_TABLE_ID = Identifier.of("minecraft", "blocks/oak_leaves");
+    private static final Identifier OAK_LEAVES_LOOT_TABLE_ID = Identifier.fromNamespaceAndPath("minecraft", "blocks/oak_leaves");
 
     private static final Set<Identifier> VILLAGE_LOOT_TABLES = Set.of(
-            Identifier.of("minecraft", "chests/village/village_plains_house"),
-            Identifier.of("minecraft", "chests/village/village_desert_house"),
-            Identifier.of("minecraft", "chests/village/village_savanna_house"),
-            Identifier.of("minecraft", "chests/village/village_snowy_house"),
-            Identifier.of("minecraft", "chests/village/village_taiga_house"),
-            Identifier.of("minecraft", "chests/village/village_fletcher"),
-            Identifier.of("minecraft", "chests/village/village_butcher")
+            Identifier.fromNamespaceAndPath("minecraft", "chests/village/village_plains_house"),
+            Identifier.fromNamespaceAndPath("minecraft", "chests/village/village_desert_house"),
+            Identifier.fromNamespaceAndPath("minecraft", "chests/village/village_savanna_house"),
+            Identifier.fromNamespaceAndPath("minecraft", "chests/village/village_snowy_house"),
+            Identifier.fromNamespaceAndPath("minecraft", "chests/village/village_taiga_house"),
+            Identifier.fromNamespaceAndPath("minecraft", "chests/village/village_fletcher"),
+            Identifier.fromNamespaceAndPath("minecraft", "chests/village/village_butcher")
     );
 
     public static void modifyLootTables() {
-        LootTableEvents.MODIFY.register((key, tableBuilder, source) -> {
-            if (OAK_LEAVES_LOOT_TABLE_ID.equals(key.getValue())) {
-                LootPool.Builder poolBuilder = LootPool.builder()
-                        .rolls(ConstantLootNumberProvider.create(1))
-                        .conditionally(RandomChanceLootCondition.builder(0.05f)) // 5% Chance
-                        .with(ItemEntry.builder(ModItems.LEMON));
+        LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
+            if (OAK_LEAVES_LOOT_TABLE_ID.equals(key.identifier())) {
+                LootPool.Builder poolBuilder = LootPool.lootPool()
+                        .setRolls(Holder.direct(new ConstantValue(1)))
+                        .when(LootItemRandomChanceCondition.randomChance(0.05f)) // 5% Chance
+                        .add(LootItem.lootTableItem(ModItems.LEMON));
 
-                tableBuilder.pool(poolBuilder);
+                tableBuilder.withPool(poolBuilder);
             }
 
-            if (VILLAGE_LOOT_TABLES.contains(key.getValue())) {
-                LootPool.Builder poolBuilder = LootPool.builder()
-                        .rolls(ConstantLootNumberProvider.create(1))
-                        .conditionally(RandomChanceLootCondition.builder(0.35f)) // 35% Chance in Dörfern
-                        .with(ItemEntry.builder(ModItems.LEMON)
-                                .apply(net.minecraft.loot.function.SetCountLootFunction.builder(UniformLootNumberProvider.create(1.0f, 3.0f))));
+            if (VILLAGE_LOOT_TABLES.contains(key.identifier())) {
+                LootPool.Builder poolBuilder = LootPool.lootPool()
+                        .setRolls(Holder.direct(new ConstantValue(1)))
+                        .when(LootItemRandomChanceCondition.randomChance(0.35f)) // 35% Chance in Dörfern
+                        .add(LootItem.lootTableItem(ModItems.LEMON)
+                                .apply(SetItemCountFunction.setCount(Holder.direct(new UniformGenerator(Holder.direct(new ConstantValue(1)), Holder.direct(new ConstantValue(3)))))));
 
-                tableBuilder.pool(poolBuilder);
+                tableBuilder.withPool(poolBuilder);
             }
         });
     }

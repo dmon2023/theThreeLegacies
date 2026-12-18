@@ -1,29 +1,24 @@
 package de.dmonski.best_mod.recipe;
 
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CustomRecipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.level.Level;
 import de.dmonski.best_mod.item.ModItems;
 import de.dmonski.best_mod.item.SoulDrinkerItem;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.recipe.RecipeSerializer;
-import net.minecraft.recipe.SpecialCraftingRecipe;
-import net.minecraft.recipe.book.CraftingRecipeCategory;
-import net.minecraft.recipe.input.CraftingRecipeInput;
-import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.world.World;
 
-public class SouldrinkerAscensionRecipe extends SpecialCraftingRecipe {
-    public SouldrinkerAscensionRecipe(CraftingRecipeCategory category) {
-        super(category);
-    }
+public class SouldrinkerAscensionRecipe extends CustomRecipe {
 
     @Override
-    public boolean matches(CraftingRecipeInput input, World world) {
-        if (input.getWidth() != 3 || input.getHeight() != 3) {
+    public boolean matches(CraftingInput input, Level world) {
+        if (input.width() != 3 || input.height() != 3) {
             return false;
         }
 
-        ItemStack center = input.getStackInSlot(1, 1);
-        if (!center.isOf(ModItems.SOULDRINKER) || !SoulDrinkerItem.isReadyToAscend(center)) {
+        ItemStack center = input.getItem(1, 1);
+        if (!center.is(ModItems.SOULDRINKER) || !SoulDrinkerItem.isReadyToAscend(center)) {
             return false;
         }
 
@@ -33,7 +28,7 @@ public class SouldrinkerAscensionRecipe extends SpecialCraftingRecipe {
                     continue;
                 }
 
-                if (!input.getStackInSlot(x, y).isOf(Items.NETHERITE_INGOT)) {
+                if (!input.getItem(x, y).is(Items.NETHERITE_INGOT)) {
                     return false;
                 }
             }
@@ -43,9 +38,9 @@ public class SouldrinkerAscensionRecipe extends SpecialCraftingRecipe {
     }
 
     @Override
-    public ItemStack craft(CraftingRecipeInput input, RegistryWrapper.WrapperLookup registries) {
-        ItemStack center = input.getStackInSlot(1, 1);
-        if (!center.isOf(ModItems.SOULDRINKER) || !SoulDrinkerItem.isReadyToAscend(center)) {
+    public ItemStack assemble(CraftingInput input) {
+        ItemStack center = input.getItem(1, 1);
+        if (!center.is(ModItems.SOULDRINKER) || !SoulDrinkerItem.isReadyToAscend(center)) {
             return ItemStack.EMPTY;
         }
 
@@ -55,17 +50,7 @@ public class SouldrinkerAscensionRecipe extends SpecialCraftingRecipe {
     }
 
     @Override
-    public boolean fits(int width, int height) {
-        return width >= 3 && height >= 3;
-    }
-
-    @Override
-    public ItemStack getResult(RegistryWrapper.WrapperLookup registries) {
-        return new ItemStack(ModItems.SOULDRINKER);
-    }
-
-    @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<SouldrinkerAscensionRecipe> getSerializer() {
         return ModRecipes.SOULDRINKER_ASCENSION;
     }
 }

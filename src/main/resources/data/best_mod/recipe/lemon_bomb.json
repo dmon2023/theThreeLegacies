@@ -6,12 +6,8 @@
     "LLL"
   ],
   "key": {
-    "L": {
-      "item": "best_mod:lemon"
-    },
-    "T": {
-      "item": "minecraft:tnt"
-    }
+    "L": "best_mod:lemon",
+    "T": "minecraft:tnt"
   },
   "result": {
     "count": 1,

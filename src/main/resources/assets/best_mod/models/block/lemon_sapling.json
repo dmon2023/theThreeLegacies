@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "best_mod:block/lemon_sapling"
+    "cross": "minecraft:block/oak_sapling"
   }
 }
