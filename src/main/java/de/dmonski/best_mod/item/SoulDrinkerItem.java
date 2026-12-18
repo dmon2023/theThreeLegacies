@@ -19,10 +19,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball;
@@ -31,7 +28,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MaceItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -101,6 +97,9 @@ public class SoulDrinkerItem extends Item {
 
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel world, Entity entity, EquipmentSlot slot) {
+        if (entity instanceof ServerPlayer player && hasAscendedUpgrade(stack, ASCENDED_LEVEL_AURA)) {
+            WeaponAdvancements.award(player, WeaponAdvancements.SOUL);
+        }
         if (!world.isClientSide() && slot == EquipmentSlot.MAINHAND && entity instanceof LivingEntity livingEntity) {
             if (hasUpgrade(stack, LEVEL_PASSIVE_EFFECTS)) {
                 livingEntity.addEffect(new MobEffectInstance(MobEffects.STRENGTH, PASSIVE_EFFECT_DURATION_TICKS, 0, true, false, true));
@@ -189,14 +188,14 @@ public class SoulDrinkerItem extends Item {
         int newKills = getKills(stack) + 1;
         stack.set(ModItems.KILLS_COMPONENT, newKills);
 
-        updateAttributes(stack, getDamageBonus(newKills));
+        WeaponDamage.update(stack, ATTACK_DAMAGE_MODIFIER_ID, getDamageBonus(newKills));
         applyAscendedEnchantments(stack, registries);
     }
 
     public static void ascend(ItemStack stack) {
         stack.set(ModItems.KILLS_COMPONENT, 0);
         stack.set(ModItems.ASCENSIONS_COMPONENT, getAscensions(stack) + 1);
-        updateAttributes(stack, 0);
+        WeaponDamage.update(stack, ATTACK_DAMAGE_MODIFIER_ID, 0);
     }
 
     private static int getDamageBonus(int kills) {
@@ -316,25 +315,5 @@ public class SoulDrinkerItem extends Item {
         if (!hostiles.isEmpty()) {
             world.playSound(null, holder.getX(), holder.getY(), holder.getZ(), SoundEvents.SOUL_ESCAPE.value(), holder.getSoundSource(), 0.8F, 0.65F);
         }
-    }
-
-    private static void updateAttributes(ItemStack stack, int extraDamage) {
-        ItemAttributeModifiers currentModifiers = stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
-        ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder();
-
-        // Keep vanilla sword modifiers and replace only our scaling damage modifier.
-        for (ItemAttributeModifiers.Entry entry : currentModifiers.modifiers()) {
-            if (!entry.modifier().id().equals(ATTACK_DAMAGE_MODIFIER_ID)) {
-                builder.add(entry.attribute(), entry.modifier(), entry.slot());
-            }
-        }
-
-        if (extraDamage > 0) {
-            builder.add(Attributes.ATTACK_DAMAGE,
-                new AttributeModifier(ATTACK_DAMAGE_MODIFIER_ID, extraDamage, AttributeModifier.Operation.ADD_VALUE),
-                EquipmentSlotGroup.MAINHAND);
-        }
-
-        stack.set(DataComponents.ATTRIBUTE_MODIFIERS, builder.build());
     }
 }

@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:story/root",
+  "criteria": {
+    "has_blooddrinker": {
+      "conditions": {
+        "items": [
+          {
+            "items": "best_mod:blooddrinker"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.best_mod.obtain_blooddrinker.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "best_mod:blooddrinker"
+    },
+    "title": {
+      "translate": "advancements.best_mod.obtain_blooddrinker.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_blooddrinker"
+    ]
+  ]
+}

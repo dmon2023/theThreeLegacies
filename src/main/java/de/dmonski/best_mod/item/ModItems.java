@@ -34,6 +34,9 @@ public class ModItems {
             .fireResistant()
             .stacksTo(1)));
 
+    public static final Item BLOODDRINKER = registerItem("blooddrinker",
+        new BloodDrinkerItem(properties("blooddrinker")));
+
     public static final Item LEMON = registerItem("lemon",
         new Item(properties("lemon").food(new FoodProperties.Builder()
             .nutrition(2)
@@ -75,6 +78,7 @@ public class ModItems {
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(content -> {
             content.accept(SOULDRINKER);
+            content.accept(BLOODDRINKER);
             content.accept(LEMON_BOMB);
         });
 

@@ -13,6 +13,7 @@ import net.minecraft.world.entity.animal.fish.AbstractFish;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import de.dmonski.best_mod.item.ModItems;
+import de.dmonski.best_mod.item.BloodDrinkerItem;
 import de.dmonski.best_mod.item.SoulDrinkerItem;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
@@ -52,11 +53,21 @@ public class AttackHandler {
             return true;
         });
 
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((target, source, base, taken, blocked) -> {
+            if (!blocked && taken > 0 && source.getDirectEntity() instanceof ServerPlayer player
+                    && player.getMainHandItem().is(ModItems.BLOODDRINKER)) {
+                BloodDrinkerItem.onHit(player.getMainHandItem(), player, target, taken);
+            }
+        });
+
         ServerLivingEntityEvents.AFTER_DEATH.register((LivingEntity entity, DamageSource damageSource) -> {
             Entity attacker = damageSource.getEntity();
             if (attacker instanceof ServerPlayer player) {
                 ItemStack stack = player.getMainHandItem();
-                if (stack.is(ModItems.SOULDRINKER) && !(entity instanceof AbstractFish)) {
+                if (entity instanceof AbstractFish) return;
+                if (stack.is(ModItems.BLOODDRINKER) && damageSource.getDirectEntity() == player) {
+                    BloodDrinkerItem.onKill(stack, player);
+                } else if (stack.is(ModItems.SOULDRINKER)) {
                     SoulDrinkerItem.addKill(stack, player.level().registryAccess());
                 }
             }

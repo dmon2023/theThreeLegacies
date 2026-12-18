@@ -34,5 +34,19 @@
   "advancements.best_mod.obtain_dmonski.title": "dmonski awakens",
   "advancements.best_mod.obtain_dmonski.description": "Summon your tiny demon friend.",
   "advancements.best_mod.obtain_souldrinker.title": "Soul Drinker",
-  "advancements.best_mod.obtain_souldrinker.description": "Hold the sword that collects souls."
+  "advancements.best_mod.obtain_souldrinker.description": "Hold the sword that collects souls.",
+  "item.best_mod.blooddrinker": "Blooddrinker",
+  "item.best_mod.blooddrinker.oath": "Your pulse is his prayer.",
+  "item.best_mod.blooddrinker.stats": "Offerings: %s  |  Damage: +%s  |  Rites: %s",
+  "item.best_mod.blooddrinker.5": "5 · Blood rush: Speed II on kill (5 s)",
+  "item.best_mod.blooddrinker.10": "10 · Bloodletting: drain up to %s HP per hit",
+  "item.best_mod.blooddrinker.25": "25 · Barbs: Slowness II on hit (2 s)",
+  "item.best_mod.blooddrinker.50": "50 · Wrath of the Blood God: Strength II on kill (5 s)",
+  "item.best_mod.blooddrinker.rite": "100 · Rite: surround the spear with 8 netherite ingots",
+  "advancements.best_mod.obtain_blooddrinker.title": "The Blood God Hears You",
+  "advancements.best_mod.obtain_blooddrinker.description": "Claim Blooddrinker.",
+  "advancements.best_mod.master_souldrinker.title": "Lord of Souls",
+  "advancements.best_mod.master_souldrinker.description": "Awaken the Souldrinker and collect 100 more souls to unleash its aura.",
+  "advancements.best_mod.master_blooddrinker.title": "Chosen of the Blood God",
+  "advancements.best_mod.master_blooddrinker.description": "Consecrate Blooddrinker four times to reach maximum life steal."
 }

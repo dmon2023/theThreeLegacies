@@ -34,5 +34,19 @@
   "advancements.best_mod.obtain_dmonski.title": "dmonski erwacht",
   "advancements.best_mod.obtain_dmonski.description": "Beschwoere deinen kleinen Daemonenfreund.",
   "advancements.best_mod.obtain_souldrinker.title": "Seelentrinker",
-  "advancements.best_mod.obtain_souldrinker.description": "Halte das Schwert, das Seelen sammelt."
+  "advancements.best_mod.obtain_souldrinker.description": "Halte das Schwert, das Seelen sammelt.",
+  "item.best_mod.blooddrinker": "Bluttrinker",
+  "item.best_mod.blooddrinker.oath": "Dein Puls ist sein Gebet.",
+  "item.best_mod.blooddrinker.stats": "Blutopfer: %s  |  Schaden: +%s  |  Weihen: %s",
+  "item.best_mod.blooddrinker.5": "5 · Blutrausch: Tempo II nach einem Kill (5 s)",
+  "item.best_mod.blooddrinker.10": "10 · Aderlass: bis zu %s LP pro Treffer",
+  "item.best_mod.blooddrinker.25": "25 · Widerhaken: Langsamkeit II bei Treffern (2 s)",
+  "item.best_mod.blooddrinker.50": "50 · Zorn des Blutgotts: Stärke II nach einem Kill (5 s)",
+  "item.best_mod.blooddrinker.rite": "100 · Weihe: 8 Netheritbarren um den Speer",
+  "advancements.best_mod.obtain_blooddrinker.title": "Der Blutgott hört dich",
+  "advancements.best_mod.obtain_blooddrinker.description": "Nimm den Bluttrinker an dich.",
+  "advancements.best_mod.master_souldrinker.title": "Herr der Seelen",
+  "advancements.best_mod.master_souldrinker.description": "Erwecke den Seelentrinker und sammle 100 weitere Seelen, um seine Aura zu entfesseln.",
+  "advancements.best_mod.master_blooddrinker.title": "Auserwählter des Blutgotts",
+  "advancements.best_mod.master_blooddrinker.description": "Weihe den Bluttrinker viermal, um den maximalen Lebensraub zu erreichen."
 }
