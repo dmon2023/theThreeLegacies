@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "best_mod:block/lemon_log_top",
+    "side": "best_mod:block/lemon_log"
+  }
+}

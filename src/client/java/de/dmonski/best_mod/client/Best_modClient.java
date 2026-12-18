@@ -1,9 +1,12 @@
 package de.dmonski.best_mod.client;
 
+import de.dmonski.best_mod.entity.ModEntities;
 import de.dmonski.best_mod.item.ModItems;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.render.entity.FlyingItemEntityRenderer;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.util.math.Vec3d;
 
@@ -11,6 +14,7 @@ public class Best_modClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        EntityRendererRegistry.register(ModEntities.LEMON_BOMB, FlyingItemEntityRenderer::new);
         ClientTickEvents.END_CLIENT_TICK.register(Best_modClient::spawnPocketDemonParticles);
     }
 

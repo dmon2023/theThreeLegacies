@@ -3,7 +3,9 @@ package de.dmonski.best_mod.item;
 import de.dmonski.best_mod.Best_mod;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.component.ComponentType;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.FoodComponent;
+import net.minecraft.component.type.UnbreakableComponent;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.item.Item;
@@ -22,9 +24,13 @@ public class ModItems {
     private static final int LEMONADE_EFFECT_DURATION_TICKS = 3 * 60 * 20;
 
     public static final ComponentType<Integer> KILLS_COMPONENT = registerComponent("kills", builder -> builder.codec(Codec.INT).packetCodec(PacketCodecs.VAR_INT));
+    public static final ComponentType<Integer> ASCENSIONS_COMPONENT = registerComponent("ascensions", builder -> builder.codec(Codec.INT).packetCodec(PacketCodecs.VAR_INT));
 
     public static final Item SOULDRINKER = registerItem("souldrinker", 
-        new SoulDrinkerItem(ToolMaterials.NETHERITE, new Item.Settings().fireproof().maxCount(1)));
+        new SoulDrinkerItem(ToolMaterials.NETHERITE, new Item.Settings()
+            .fireproof()
+            .maxCount(1)
+            .component(DataComponentTypes.UNBREAKABLE, new UnbreakableComponent(true))));
 
     public static final Item LEMON = registerItem("lemon",
         new Item(new Item.Settings().food(new FoodComponent.Builder()
@@ -48,6 +54,9 @@ public class ModItems {
     public static final Item DMONSKI = registerItem("dmonski",
         new PocketDemonItem(new Item.Settings().maxCount(1).fireproof()));
 
+    public static final Item LEMON_BOMB = registerItem("lemon_bomb",
+        new LemonBombItem(new Item.Settings().maxCount(16)));
+
     private static <T> ComponentType<T> registerComponent(String name, UnaryOperator<ComponentType.Builder<T>> builderOperator) {
         return Registry.register(Registries.DATA_COMPONENT_TYPE, Identifier.of("best_mod", name), (builderOperator.apply(ComponentType.builder())).build());
     }
@@ -61,6 +70,7 @@ public class ModItems {
         
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(content -> {
             content.add(SOULDRINKER);
+            content.add(LEMON_BOMB);
         });
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FOOD_AND_DRINK).register(content -> {

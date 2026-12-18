@@ -58,7 +58,7 @@ public class AttackHandler {
             if (attacker instanceof ServerPlayerEntity player) {
                 ItemStack stack = player.getMainHandStack();
                 if (stack.isOf(ModItems.SOULDRINKER) && !(entity instanceof FishEntity)) {
-                    SoulDrinkerItem.addKill(stack);
+                    SoulDrinkerItem.addKill(stack, player.getWorld().getRegistryManager());
                 }
             }
         });
