@@ -57,6 +57,7 @@ public final class DamnedArmor extends Item {
     }
 
     public static void register() {
+        SoulLord.initialize();
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (var player : server.getPlayerList().getPlayers()) tickArmor(player);
         });
@@ -116,6 +117,9 @@ public final class DamnedArmor extends Item {
         if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
         if (p.getAbsorptionAmount() > p.getMaxAbsorption()) p.setAbsorptionAmount(p.getMaxAbsorption());
         updateFlight(p, count >= 1000);
+        boolean lord = SoulLord.tick(p, count >= 1000);
+        int stage = lord ? 5 : count >= 1000 ? 4 : count >= 500 ? 3 : count >= 100 ? 2 : count >= 10 ? 1 : 0;
+        updateAppearance(p, stage);
         if (p.tickCount % 10 != 0) return;
         if (plate) buff(p, MobEffects.FIRE_RESISTANCE, 1);
         if (p.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.CROWN)) {
@@ -139,7 +143,9 @@ public final class DamnedArmor extends Item {
             p.level().sendParticles(ParticleTypes.SOUL, p.getX(), p.getY(.4), p.getZ(), 1, .35, .45, .35, .01);
             if (p.getInventory().contains(stack -> stack.is(ModItems.DMONSKI))) buff(p, MobEffects.LUCK, 2);
         }
-        int stage = count >= 1000 ? 4 : count >= 500 ? 3 : count >= 100 ? 2 : count >= 10 ? 1 : 0;
+    }
+
+    private static void updateAppearance(ServerPlayer p, int stage) {
         for (var slot : ARMOR_SLOTS) {
             var stack = p.getItemBySlot(slot);
             if (stack.getItem() instanceof DamnedArmor armor) {
@@ -155,16 +161,19 @@ public final class DamnedArmor extends Item {
     private static final EquipmentSlot[] ARMOR_SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
     private static void updateFlight(ServerPlayer p, boolean unlocked) {
+        var chest = p.getItemBySlot(EquipmentSlot.CHEST);
+        if (chest.is(ModItems.PLATE) && chest.has(DataComponents.GLIDER) != unlocked) {
+            if (unlocked) chest.set(DataComponents.GLIDER, Unit.INSTANCE);
+            else chest.remove(DataComponents.GLIDER);
+        }
         if (p.isCreative() || p.isSpectator()) {
             p.removeTag(FLIGHT);
             return;
         }
+        SoulLord.jump(p, unlocked);
         var abilities = p.getAbilities();
-        if (unlocked && !abilities.mayfly) {
-            p.addTag(FLIGHT);
-            abilities.mayfly = true;
-            p.onUpdateAbilities();
-        } else if (!unlocked && p.removeTag(FLIGHT)) {
+        // Revoke creative flight granted by earlier releases.
+        if (p.removeTag(FLIGHT)) {
             abilities.mayfly = false;
             abilities.flying = false;
             p.onUpdateAbilities();

@@ -6,6 +6,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
+import de.dmonski.best_mod.item.Bonecrusher;
 import de.dmonski.best_mod.item.ModItems;
 import de.dmonski.best_mod.item.BloodDrinkerItem;
 import de.dmonski.best_mod.item.SoulDrinkerItem;
@@ -13,7 +14,8 @@ import de.dmonski.best_mod.item.SoulDrinkerItem;
 public class SouldrinkerAscensionRecipe extends CustomRecipe {
 
     private static boolean ready(ItemStack stack) {
-        return (stack.is(ModItems.SOULDRINKER) && SoulDrinkerItem.isReadyToAscend(stack))
+        return (stack.is(ModItems.BONECRUSHER) && Bonecrusher.kills(stack) >= 100)
+                || (stack.is(ModItems.SOULDRINKER) && SoulDrinkerItem.isReadyToAscend(stack))
                 || (stack.is(ModItems.BLOODDRINKER) && BloodDrinkerItem.ready(stack));
     }
 
@@ -51,7 +53,9 @@ public class SouldrinkerAscensionRecipe extends CustomRecipe {
         }
 
         ItemStack result = center.copyWithCount(1);
-        if (result.is(ModItems.BLOODDRINKER)) {
+        if (result.is(ModItems.BONECRUSHER)) {
+            Bonecrusher.ascend(result);
+        } else if (result.is(ModItems.BLOODDRINKER)) {
             BloodDrinkerItem.consecrate(result);
         } else {
             SoulDrinkerItem.ascend(result);

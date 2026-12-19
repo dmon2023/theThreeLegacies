@@ -121,7 +121,7 @@ Trage alle vier Teile, um pro besiegtem Gegner eine Seele zu sammeln. Der Brustp
 | 100 | Angreifer erleiden 4 Punkte Gegenschaden |
 | 250 | Insgesamt 10 zusätzliche Herzen und Immunität gegen Gift und Wither |
 | 500 | Insgesamt 15 zusätzliche Herzen. Ein tödlicher Treffer lässt dir ein halbes Herz. Danach muss sich der Brustpanzer fünf Spielminuten aufladen. Schaden, der Unverwundbarkeit umgeht, ist ausgenommen. |
-| 1.000 | Insgesamt 20 zusätzliche Herzen und Seelenfürst mit schwarzen Flügeln. Drücke zweimal die Sprungtaste, um zu fliegen. |
+| 1.000 | Insgesamt 20 zusätzliche Herzen und schwarze Elytra-Flügel. Drücke in der Luft die Sprungtaste zum Gleiten. Zwei schnelle Tastendrücke geben dir auch im Flug etwa zehn Blöcke Auftrieb ohne Abklingzeit. Blickrichtung und Flugtempo beeinflussen die Höhe. |
 
 Die violetten Risse werden bei 100, 500 und 1.000 Seelen stärker. Mit dem **Seelentrinker** in der Haupthand erhältst du zwei Seelen pro Gegner. Überschüssige Heilung des **Bluttrinkers** füllt bis zu fünf zusätzliche Absorptionsherzen. **Dmonski** im Inventar verleiht zusätzlich Glück II und seine Partikel werden violett.
 
@@ -133,6 +133,37 @@ Mit Cheats kannst du die letzte Stufe direkt ausprobieren. Lege alle vier Teile 
 /give @s best_mod:damned_leggings
 /give @s best_mod:damned_boots
 ```
+
+#### Verwandlung zum Seelenfürsten
+
+Ab 1.000 Seelen löst das vollständige Set mit dem Seelentrinker im Inventar eine achtsekündige Verwandlung aus. Spieler im Umkreis von 32 Blöcken erleben die Verdunkelung und den Titel mit. Blitze sind rein optisch. Die abschließende Druckwelle stößt nicht verbündete Kreaturen weg.
+
+Die abgeschlossene Verwandlung wird pro Spieler und Spielstand gespeichert. Runen und Flügelaura erscheinen wieder, sobald du das vollständige Set mit mindestens 1.000 Seelen und das Schwert wieder zusammen trägst. Zum Gleiten brauchst du das Schwert nicht.
+
+### Bonecrusher
+
+Lege oben Knochenblock, Netheritbarren und Knochenblock in die Werkbank. In die mittlere Reihe kommen zwei schwere Kerne mit einem Streitkolben dazwischen. Unten liegt mittig eine Böenrute.
+
+Der unzerbrechliche Streitkolben gewinnt pro fünf Kills einen Punkt Angriffsschaden.
+
+| Kills | Freischaltung |
+| ---: | --- |
+| 5 | Dichte X |
+| 10 | Langsamkeit III für drei Sekunden beim Treffer |
+| 20 | Schockwelle beim Schmetterangriff |
+| 30 | Windstoß V |
+| 40 | Jeder Treffer ist kritisch |
+| 50 | Rechtsklick löst ein Erdbeben aus. Vier Sekunden Abklingzeit. |
+| 75 | Durchbruch X (Breach) |
+| 100 | Aufstieg zum Weltenbrecher |
+
+Umgib den Bonecrusher in der Werkbank mit acht Netheritbarren. Jeder Aufstieg verbraucht 100 Kills, erhält Fähigkeiten und Schadensbonus und erhöht den Erdbebenschaden um zwei Punkte. Testbefehl `/give @s best_mod:bonecrusher[best_mod:kills=100]`.
+
+### Zitronenatombombe
+
+Lege je eine Zitronenbombe in die vier Ecken der Werkbank und fülle alle anderen Felder mit Schwarzpulver. Wirf die Bombe mit Rechtsklick. Nach dem Aufprall warnen drei Sekunden lang Signaltöne. Auf die Explosion der Stärke 20 folgen über zehn Sekunden 100 Zitronenbomben im Umkreis von 40 Blöcken.
+
+**Achtung, die Explosionen zerstören Gebäude und Gelände.** Limonade schützt dich drei Minuten vor Explosionsschaden, Rückstoß und Statuseffekten der Zitronenbomben. Sie schützt weder die Umgebung noch vor Folgeschäden wie einem Sturz in den Krater. Testbefehl `/give @s best_mod:lemon_nuke`.
 
 ### Weitere Items
 *   **Lemon (Zitrone):** Ein Nahrungsmittel mit moderaten Werten.

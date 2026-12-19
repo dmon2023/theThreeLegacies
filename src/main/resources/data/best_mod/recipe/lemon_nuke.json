@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LGL",
+    "GGG",
+    "LGL"
+  ],
+  "key": {
+    "L": "best_mod:lemon_bomb",
+    "G": "minecraft:gunpowder"
+  },
+  "result": {
+    "id": "best_mod:lemon_nuke",
+    "count": 1
+  }
+}

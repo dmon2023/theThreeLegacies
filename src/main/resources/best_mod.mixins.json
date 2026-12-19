@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "de.dmonski.best_mod.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["BloodDrinkerMixin", "ArmorEffectsMixin", "LavaWalkMixin"
+  "mixins": ["BombProtectionMixin", "BloodDrinkerMixin", "ArmorEffectsMixin", "LavaWalkMixin"
   ],
   "injectors": {
     "defaultRequire": 1

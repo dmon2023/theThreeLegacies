@@ -1,4 +1,10 @@
 {
+    "item.best_mod.lemon_nuke": "Zitronenatombombe",
+    "best_mod.worldbreaker": "Weltenbrecher",
+    "best_mod.bones": "Knochen: %s | Aufstiege: %s",
+    "best_mod.ascend": "Bereit zum Aufstieg",
+    "best_mod.awake": "DER SEELENF\u00dcRST ERWACHT",
+    "item.best_mod.bonecrusher": "Bonecrusher",
     "item.best_mod.damned_boots.bonus":  "Lavalauf und Schutz vor Fallschaden",
     "item.best_mod.damned_leggings.bonus":  "Schnelligkeit II und Sprungkraft II",
     "item.best_mod.damned_boots":  "Stiefel der Verdammten",

@@ -1,0 +1,31 @@
+{
+  "layers": {
+    "humanoid_leggings": [
+      {
+        "texture": "best_mod:damned"
+      },
+      {
+        "texture": "best_mod:soul_cracks_4"
+      },
+      {
+        "texture": "best_mod:lord_runes"
+      }
+    ],
+    "wings": [
+      {
+        "texture": "best_mod:soul_wings"
+      }
+    ],
+    "humanoid": [
+      {
+        "texture": "best_mod:damned"
+      },
+      {
+        "texture": "best_mod:soul_cracks_4"
+      },
+      {
+        "texture": "best_mod:lord_runes"
+      }
+    ]
+  }
+}

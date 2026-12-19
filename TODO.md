@@ -1,0 +1,4 @@
+- [x] Armor Elytra fliegen wie eine echte Elytra und "doppelt Springen" boosted 10 Blöcke nach oben
+- [x] "Bonecrusher" Mace, genauso krass wie Seelentrinker und Bluttrinker, Funktionen ähnlich
+- [x] Rüstung der Verdammten komplett und das Schwert zum ersten Mal gibt geile Animation wo der Spieler sich verwandelt
+- [x] Aus 4 Zitronenbomben und 5 Schwarzpulver kann man eine Zitronenatombombe craften. Großer Boom und danach regnet es Zitronenbomben

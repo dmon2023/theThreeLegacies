@@ -65,7 +65,10 @@ public class AttackHandler {
             if (attacker instanceof ServerPlayer player) {
                 ItemStack stack = player.getMainHandItem();
                 if (entity instanceof AbstractFish) return;
-                if (stack.is(ModItems.BLOODDRINKER) && damageSource.getDirectEntity() == player) {
+                if (stack.is(ModItems.BONECRUSHER) && damageSource.getDirectEntity() == player
+                        && !damageSource.is(net.minecraft.world.damagesource.DamageTypes.THORNS)) {
+                    de.dmonski.best_mod.item.Bonecrusher.addKill(stack);
+                } else if (stack.is(ModItems.BLOODDRINKER) && damageSource.getDirectEntity() == player) {
                     BloodDrinkerItem.onKill(stack, player);
                 } else if (stack.is(ModItems.SOULDRINKER)) {
                     SoulDrinkerItem.addKill(stack, player.level().registryAccess());

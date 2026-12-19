@@ -25,7 +25,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 
 public class ModItems {
 
-    private static final int LEMONADE_EFFECT_DURATION_TICKS = 3 * 60 * 20;
+    static final int LEMONADE_EFFECT_DURATION_TICKS = 3 * 60 * 20;
 
     public static final DataComponentType<Integer> KILLS_COMPONENT = registerComponent("kills", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     public static final DataComponentType<Integer> ASCENSIONS_COMPONENT = registerComponent("ascensions", builder -> builder.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
@@ -34,6 +34,9 @@ public class ModItems {
         new SoulDrinkerItem(ToolMaterial.NETHERITE, properties("souldrinker")
             .fireResistant()
             .stacksTo(1)));
+
+    public static final Item BONECRUSHER = registerItem("bonecrusher", new Bonecrusher(properties("bonecrusher")));
+    public static final Item LEMON_NUKE = registerItem("lemon_nuke", new LemonBombItem(properties("lemon_nuke").stacksTo(4)));
 
     public static final Item BLOODDRINKER = registerItem("blooddrinker",
         new BloodDrinkerItem(properties("blooddrinker")));
@@ -57,7 +60,7 @@ public class ModItems {
             .build())));
 
     public static final Item LEMONADE = registerItem("lemonade",
-        new Item(properties("lemonade").stacksTo(16).food(new FoodProperties.Builder()
+        new Lemonade(properties("lemonade").stacksTo(16).food(new FoodProperties.Builder()
             .nutrition(6)
             .saturationModifier(1.2f).alwaysEdible().build(), Consumables.defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, LEMONADE_EFFECT_DURATION_TICKS, 1)))
@@ -92,6 +95,8 @@ public class ModItems {
             content.accept(SOULDRINKER);
             content.accept(BLOODDRINKER);
             content.accept(LEMON_BOMB);
+            content.accept(LEMON_NUKE);
+            content.accept(BONECRUSHER);
             content.accept(CROWN);
             content.accept(PLATE);
             content.accept(GREAVES);

@@ -1,6 +1,7 @@
 package de.dmonski.best_mod.mixin;
 
 import de.dmonski.best_mod.item.BloodDrinkerItem;
+import de.dmonski.best_mod.item.Bonecrusher;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -12,6 +13,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Player.class)
 abstract class BloodDrinkerMixin {
+    // The vanilla critical flag is computed after the attack charge check.
+    @ModifyVariable(method = "attack", at = @At("STORE"), index = 9)
+    private boolean boneCritical(boolean critical) {
+        var stack = ((Player)(Object)this).getMainHandItem();
+        return critical || (stack.getItem() instanceof Bonecrusher && Bonecrusher.power(stack) >= 40);
+    }
+
     @ModifyVariable(method = "stabAttack", at = @At("HEAD"), argsOnly = true, ordinal = 0)
     private float criticalStab(float damage, EquipmentSlot slot) {
         Player player = (Player)(Object)this;
