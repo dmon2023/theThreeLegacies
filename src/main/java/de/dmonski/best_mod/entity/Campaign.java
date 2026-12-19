@@ -49,7 +49,7 @@ public final class Campaign {
 
     static boolean current(ServerPlayer p, ItemStack stack) {
         for (var e:Element.GUARDIANS) if (stack.is(e.relic()))
-            return stack.getOrDefault(ModItems.GENERATION,0)==Legend.data(p.level()).getIntOr(e.id+"_serial",0);
+            return stack.getOrDefault(ModItems.GENERATION,0)==Legend.serial(p.level(),e);
         return true;
     }
 

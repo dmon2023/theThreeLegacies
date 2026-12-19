@@ -7,7 +7,7 @@
 
 - [x] Die Geschichten der drei Waffen und ihrer Rüstungen in [STORY.md](STORY.md) verbinden und die Umsetzung in [ROADMAP.md](ROADMAP.md) planen.
 - [x] Die Mod in „Die drei Vermächtnisse“ umbenennen und Tur Tur unverwundbar machen.
-- [ ] Seelentrinker – Malakar, König der Verdammten, und die vier Schwestern der Elemente. Malakars mögliche Rückkehr weiterentwickeln.
-- [ ] Bluttrinker – Geschichte eines uralten Vampirfürsten und eigene Rüstung für den Speer.
-- [ ] Bonecrusher – Geschichte eines vergessenen Titanen und eigene Rüstung für den Streitkolben.
+- [x] Seelentrinker – Malakar, König der Verdammten, und die vier Schwestern der Elemente. Malakars mögliche Rückkehr weiterentwickeln.
+- [x] Bluttrinker – Geschichte eines uralten Vampirfürsten und eigene Rüstung für den Speer.
+- [x] Bonecrusher – Geschichte eines vergessenen Titanen und eigene Rüstung für den Streitkolben.
 - [ ] Externe und interne Bezeichner von best_mod auf the_three_legacies ändern

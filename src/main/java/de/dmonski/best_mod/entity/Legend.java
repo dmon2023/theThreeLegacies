@@ -17,6 +17,10 @@ import net.minecraft.world.level.*;
 public final class Legend {
     private static final Identifier KEY = Identifier.fromNamespaceAndPath("best_mod", "sisters");
 
+    static int serial(ServerLevel level,Element e) {
+        return level.getServer().getCommandStorage().get(KEY).getIntOr(e.id+"_serial",0);
+    }
+
     static CompoundTag data(ServerLevel level) {
         return level.getServer().getCommandStorage().get(KEY).copy();
     }

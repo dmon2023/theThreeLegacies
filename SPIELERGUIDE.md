@@ -1,8 +1,8 @@
 # Die drei Vermächtnisse
 
-## Vier Schwestern. Eine Rüstung. Wer von euch trägt die Krone?
+## Zwölf Hüter. Drei Vermächtnisse. Wer von euch schreibt Geschichte?
 
-*Spielerguide für Version 1.13.0 · Minecraft Java 26.4.1 · Fabric*
+*Spielerguide für Version 1.14.0 · Minecraft Java 26.4.1 · Fabric*
 
 Dein bester Freund hat gerade einen halben Ozean durchquert, um dir im Kampf gegen Nerith zu helfen. Er hat dir seinen letzten Trank der Wasseratmung gegeben. Jetzt hat die Hüterin noch drei Herzen.
 
@@ -12,68 +12,41 @@ Und dein bester Freund holt mit dem Streitkolben aus.
 
 Willkommen bei *Die drei Vermächtnisse*.
 
-> **Dein erstes Ziel heute Abend:** Finde eine Wüste, lass zwei Plätze im Inventar frei und bleib nach Sonnenuntergang wach.
+> **Dein erstes Ziel ist ein Bett.** Beim Aufwachen sprechen drei Stimmen zu dir. Du darfst auch alle drei abblitzen lassen.
 
-## 🏁 Das Rennen um die schwarzen Flügel
+## Das Rennen um die Welt
 
-Spielt ihr auf einem Server? Dann schickt diese Herausforderung in euren Gruppenchat.
+**Wer zuerst seine Waffe im Inventar hat, alle vier Teile seines Sets trägt und 1.000 Essenzen auf dem Brustpanzer hat, gewinnt.** Der Server verkündet den Sieger. Ab jetzt lebt ihr alle mit den Folgen.
 
-> **Wer zuerst zum Seelenfürsten wird, gewinnt.** Trage alle vier Teile der Rüstung der Verdammten, sammle 1.000 Seelen auf dem Brustpanzer und hab den Seelentrinker im Inventar. Als Beweis zählt ein Screenshot von der Verwandlung. Und ja, Bündnisse sind erlaubt. Viel Glück mit der Beuteaufteilung.
+Ihr dürft denselben Pfad wählen. Aber jeder Hüter hinterlässt in dieser Welt genau ein Teil. Klärt vor dem Start, ob PvP erlaubt ist. Sonst wird plötzlich interessant, was jemand für ein Paar Stiefel zahlen würde. Beim Tod gelten die normalen Inventarregeln.
 
-In Version 1.13.0 organisiert ihr das Rennen selbst. Am besten startet ihr in einer frischen Welt. Jede Schwester gibt es pro Welt genau einmal. Auch wenn fünf Leute mitkämpfen, gibt es **ein einziges Rüstungsteil**. Klärt vor dem Start, ob ihr euch gegenseitig angreifen dürft. Ohne PvP wird plötzlich interessant, was jemand für ein Paar Stiefel zahlen würde.
+Öffne die **Steintafel** mit Rechtsklick oder tippe `/legacy`. Dort siehst du deinen nächsten Schritt und wie viele Hüter auf jedem Pfad gefallen sind. Wer welchen Pfad gewählt hat, verrät die Tafel vor dem ersten Abschluss nicht.
 
-**Du spielst solo?** Dann gehören alle vier Teile dir, wenn du die Kämpfe gewinnst. Dafür musst du auch allein entscheiden, wessen Kräfte du zuerst brauchst.
+## Deine erste Waffe verdient man sich
+
+| Pfad | Jagd | Ritual mit der Steintafel | Deine Beute |
+| --- | --- | --- | --- |
+| Seele | 50 Untote | In der Krypta vier Seelenböden berühren, dann den Altar. Besiege Mordain. | Seelentrinker |
+| Blut | 30 feindliche Monster | Bei Vollmond nachts den Kessel berühren. Besiege Seraphina. | Bluttrinker |
+| Knochen | 64 Skelette | Vier gemeißelte Tuffsteine berühren, dann den Amboss. Besiege Kharum. | Bonecrusher |
+
+Nimm die Tafel in die Haupthand. Die vier Siegel liegen jeweils vier Blöcke von der Mitte entfernt. **Nach dem Sieg erneut mit der Tafel auf die Mitte rechtsklicken.** Die Waffe gibt es einmal pro Spieler und Pfad. Deine Jagd zählt für den Auftrag. Die 1.000 Essenzen sammelst du später mit der Rüstung.
 
 ## 🏮 Folge dem Lachen
 
 Zwischen **18 und 6 Uhr** erscheint in der Wüste ein Mann mit Strohhut. Er ist ungefähr so groß wie ein vierstöckiges Haus. Geh ruhig näher. Du wirst sehen.
 
 1. Schau dich unter freiem Himmel um. **Tur Tur** erscheint etwa 30 bis 60 Blöcke entfernt. Achte auf seinen Ruf und die Nachricht im Chat.
-2. Sprich ihn mit **Rechtsklick** an. Er verrät dir den Weg zur nächsten Hüterin und gibt dir die **Steintafel der Prophezeiung**. Mit Rechtsklick liest du sie.
+2. Sprich ihn mit **Rechtsklick** an. Er gibt dir Hinweise zu deinem Pfad und ersetzt verlorene Steintafeln.
 3. Beim ersten Gespräch bekommst du außerdem die **Laterne des Wanderers**. Damit kannst du Tur Tur einmal pro Nacht für fünf Minuten an deine Seite rufen, überall in der Oberwelt.
 
 Bleib kurz bei ihm, wenn du angeschlagen bist. Im Umkreis von acht Blöcken bekommst du Regeneration, Sättigung und Widerstand. Bei Sonnenaufgang verabschiedet sich der Wüstenwanderer. Hast du ihn mit der Laterne gerufen, bleibt er die vollen fünf Minuten.
 
-## ⚔️ Such dir deine Waffe aus
+### Falscher Traum?
 
-Alle drei Waffen sind unzerbrechlich. Je fünf besiegte Gegner bringen einen Punkt Angriffsschaden dazu. In dieser Version kannst du alle drei herstellen und frei zwischen ihnen wechseln.
+Nimm eine **Echoscherbe in die Haupthand** und einen **Netherstern in die Zweithand**. Rechtsklick auf einen Zaubertisch schmiedet einen Splitter des Vergessens. Halte ihn beim Gespräch mit Tur Tur. Erst wenn der Wechsel klappt, ist der Splitter weg. Dein alter Fortschritt wartet auf dich. Fremde Waffen und Rüstungen kannst du weitergeben, ihre Kräfte bleiben dir verschlossen.
 
-| Wenn du gern … | Dann nimm … | Darauf kannst du dich freuen |
-| --- | --- | --- |
-| mitten in einer Horde stehst | 💜 **Seelentrinker** | Kritische Treffer, Feuerbälle und Seelenspaltung. Später sammelst du mit dem Schwert doppelt so schnell Seelen für die Rüstung. |
-| beim Austeilen wieder auf die Beine kommst | 🩸 **Bluttrinker** | Ab zehn Blutopfern heilt dich jeder erfolgreiche Treffer. Besonders praktisch, wenn der Kampf länger dauert als dein Trankvorrat. |
-| von oben in den Kampf springst | 💀 **Bonecrusher** | Schockwellen beim Schmetterangriff. Ab 50 Kills löst du mit Rechtsklick ein Erdbeben aus. |
-
-<details>
-<summary><strong>Werkbank aufklappen · Alle drei Waffenrezepte</strong></summary>
-
-**Seelentrinker**
-
-| Links | Mitte | Rechts |
-| --- | --- | --- |
-| Netheritbarren | Netheritbarren | Netheritbarren |
-| Netheritbarren | Magmablock | Netheritbarren |
-| Netheritbarren | Böenrute | Netheritbarren |
-
-**Bluttrinker**
-
-| Links | Mitte | Rechts |
-| --- | --- | --- |
-| – | Goldbarren | – |
-| Redstone-Block | Netheritspeer | Redstone-Block |
-| – | Goldbarren | – |
-
-**Bonecrusher**
-
-| Links | Mitte | Rechts |
-| --- | --- | --- |
-| Knochenblock | Netheritbarren | Knochenblock |
-| Schwerer Kern | Streitkolben | Schwerer Kern |
-| – | Böenrute | – |
-
-</details>
-
-## 🧭 Vier Ziele auf dem Kompass
+## Wohin jetzt?
 
 Für den **Kompass der Verdammten** brauchst du einen normalen Kompass und vier Echoscherben. Die Ecken der Werkbank bleiben leer.
 
@@ -83,7 +56,7 @@ Für den **Kompass der Verdammten** brauchst du einen normalen Kompass und vier 
 | Echoscherbe | Kompass | Echoscherbe |
 | – | Echoscherbe | – |
 
-Die Nadel zeigt in der Oberwelt zur nächsten unbesiegten Schwester. **Rechtsklick** zeigt Name und Koordinaten. Mit **Schleichen + Rechtsklick** wechselst du das Ziel. In älteren Welten kann die Reise länger dauern, denn die Heiligtümer entstehen nur in neu erkundeten Gebieten.
+Die Nadel zeigt in der Oberwelt zuerst zur offenen Waffenprüfung, danach zum nächsten lebenden Hüter deines Pfades. **Rechtsklick** zeigt Name und Koordinaten. Mit **Schleichen + Rechtsklick** wechselst du das Ziel. In älteren Welten kann die Reise länger dauern, denn die Heiligtümer entstehen nur in neu erkundeten Gebieten.
 
 ## 🔥 Wen forderst du zuerst heraus?
 
@@ -102,25 +75,24 @@ Jede Schwester hat **500 Lebenspunkte**. Bei halber Gesundheit beginnt die zweit
 
 Nach dem letzten Treffer landet das Teil direkt im Inventar. **Inventar voll?** Schau zu deinen Füßen. Die Beute leuchtet, und die Koordinaten stehen im Chat.
 
-## 👑 Du hast alle vier Teile. Sag den anderen kurz Bescheid.
+## Der Endspurt
 
-Sobald jemand zum ersten Mal das komplette Set anlegt, bricht ein Gewitter los. Das **Zeitalter der Zerstörung** beginnt für die ganze Welt. Nachts ziehen Verdammte Ritter und Seelenjäger umher. Dorfbewohner fliehen vor dem Träger, Eisengolems greifen ihn an.
+Auf dem **Blutpfad** jagst du Aurelius, Lumina, Cassian und Seraphiel. Die Rüstung des Blutmondes stiehlt Leben und lässt dich im Blutnebel verschwinden. Gewinnt ein Vampirfürst, werden die Tage kürzer. Bei Blutmond kommen die Vampire.
 
-Das Gewitter ist der Startschuss für den Endspurt. Wer jetzt im Chat „Gewonnen!“ schreibt, hat noch 1.000 Seelen vor sich.
+Auf dem **Knochenpfad** stehen Thorgrim, Astralis, Chronos und Ymirion zwischen dir und der Rüstung des Weltenbrechers. Spring wie ein Titan und lass die Erde beben. Gewinnt ein Urtitan, erwachen die Knochenriesen.
 
-1. **Trage das komplette Set.** Erst dann zählen besiegte Gegner für die Rüstung.
-2. **Nimm den Seelentrinker in die Haupthand.** So bekommst du zwei Seelen pro Gegner. Von null bis 1.000 sind das 500 Siege.
-3. **Prüfe den Brustpanzer im Inventar.** Auf ihm steht der entscheidende Zähler. Wer im Rennen den Brustpanzer weggibt, gibt die gesammelten Seelen gleich mit ab.
-4. **Halte bei 1.000 Seelen den Seelentrinker im Inventar und das Set angelegt.** Die Verwandlung dauert acht Sekunden. Wer den Screenshot machen soll, bleibt am besten im Umkreis von 32 Blöcken.
+**Schleichen + Rechtsklick mit der Tafel** entfesselt Blutnebel oder Erdbeben. Nach zwölf Sekunden kannst du die Kraft erneut einsetzen.
 
-Danach such dir eine Klippe. Drücke in der Luft die Sprungtaste, um zu gleiten. Zweimal schnell drücken gibt dir ungefähr zehn Blöcke Auftrieb. Das funktioniert auch im Flug. Ohne Abklingzeit.
+Auf dem **Seelenpfad** kannst du mit dem vollständigen Set in der Luft die Sprungtaste drücken und gleiten. Zweimal schnell drücken gibt dir ungefähr zehn Blöcke Auftrieb. Gewinnt ein Seelenfürst, ziehen nachts Verdammte Ritter und Seelenjäger los. Pass in Dörfern auf die Eisengolems auf.
 
-## Was kommt nach der Krone?
+**Der fieseste Trick im Rennen?** Wer dir den Brustpanzer mit 999 Essenzen abnimmt, bekommt auch die 999 Essenzen. Trage alle vier Teile, um weitere zu sammeln. Mit der passenden Waffe in der Haupthand bekommst du zwei pro besiegtem Gegner. Für den Sieg selbst reicht die Waffe im Inventar.
 
-Geplant ist ein Wettlauf zwischen **Seele, Blut und Knochen**. Jeder Pfad bekommt eine eigene Waffenmission und vier Hüter. Wer zuerst die passende Waffe, das komplette Set und 1.000 Essenzen vereint, bestimmt das nächste Zeitalter der Welt. Mehrere Spieler dürfen denselben Pfad wählen.
+## Der vierte Pfeiler und der letzte Kampf
 
-Und falls dir im Traum drei Fremde unermessliche Macht anbieten, gibt es noch eine vierte Antwort.
+Du hast **Freiheit** gewählt? Sprich mit Tur Tur ohne Splitter. Folge deinem Kompass zu vier Zufluchten und wähle dort auf der Tafel „Lauschen“. Auch verlassene Orte antworten. Danach heilt deine Nähe andere Spieler und dich.
 
-*Frag Tur Tur, was passiert, wenn du einfach „Nein“ sagst.*
+Sobald alle drei Pfade vollendet sind, führt Tur Tur euch zum **Thron der Ewigkeit**. Solo kannst du dafür zweimal den Pfad wechseln. Die erste Entscheidung am Thron gilt für alle. Beansprucht ihr den Thron, entscheidet der letzte Schlag gegen Gorath. Leistet ihr Widerstand, müsst ihr alle drei Brüder besiegen, um die Weltereignisse zu beenden. Über die Tafel geht es zurück.
 
-[Die Geschichte der drei Geschwister](STORY.md) · [Was als Nächstes geplant ist](ROADMAP.md) · [Alle Werte und Fähigkeiten](README.md)
+Und jetzt überleg noch mal, wem du deinen letzten Trank der Wasseratmung gibst.
+
+[Die Geschichte](STORY.md) · [Spielregeln](ROADMAP.md) · [Alle Werte und Fähigkeiten](README.md)

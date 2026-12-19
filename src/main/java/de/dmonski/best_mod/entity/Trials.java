@@ -59,6 +59,8 @@ public final class Trials {
         var trial=Element.trial(path);
         var site=Legend.site(p.level(),trial);
         if (site==null || !Legend.data(p.level()).contains(trial.id+"_owner")) return false;
+        // The altar or a rune may have been destroyed during a previous fight.
+        if (pos.getY()==site.getY()-1 && p.level().isEmptyBlock(pos.above())) pos=pos.above();
         boolean center=site.equals(pos);
         int rune=-1;
         for (int i=0;i<RUNES.length;i++) if (site.offset(RUNES[i][0],0,RUNES[i][1]).equals(pos)) rune=i;
@@ -84,7 +86,7 @@ public final class Trials {
             data.putInt(id+"_runes",mask);
             Campaign.save(p,data);
             p.level().sendParticles(ParticleTypes.SOUL_FIRE_FLAME,pos.getX()+.5,pos.getY()+1.1,pos.getZ()+.5,35,.3,.3,.3,.03);
-            p.level().setBlockAndUpdate(pos.above(),(path==Legacy.SOUL ? Blocks.SOUL_FIRE : Blocks.SEA_LANTERN).defaultBlockState());
+            if (p.level().isEmptyBlock(pos.above())) p.level().setBlockAndUpdate(pos.above(),(path==Legacy.SOUL ? Blocks.SOUL_FIRE : Blocks.SEA_LANTERN).defaultBlockState());
             Campaign.say(p,"runes",Integer.bitCount(mask));
             return true;
         }
@@ -145,6 +147,7 @@ public final class Trials {
         if (choice.equals("duel")) {
             tag.putString("ending","crowned");
             tag.putString("ruler",p.getUUID().toString());
+            tag.putString("ruler_name",p.getGameProfile().name());
         } else if (choice.equals("war")) {
             int wave=tag.getIntOr("wave",0)+1;
             tag.putInt("wave",wave);
@@ -152,7 +155,7 @@ public final class Trials {
         } else return;
         Legend.save(level,tag);
         var players=level.getServer().getPlayerList();
-        players.broadcastSystemMessage(Component.translatable("path.ending."+tag.getStringOr("ending",""),p.getName()),false);
+        players.broadcastSystemMessage(Component.translatable(tag.contains("ruler") ? "path.ruler" : "path.ending."+tag.getStringOr("ending",""),p.getName()),false);
         if (tag.getStringOr("ending","").equals("war")) {
             challenge(p,LORDS.get(tag.getIntOr("wave",0)),Legend.site(level,Element.MALAKAR));
         } else {
@@ -199,7 +202,7 @@ public final class Trials {
             }
             return;
         }
-        if (!open(world)) return;
+        if (!open(world) || Campaign.path(p)==Legacy.UNDECIDED) return;
         var site=Legend.site(world,Element.MALAKAR);
         if (site==null) { Campaign.say(p,"search"); return; }
         if (action.equals("gate") && !atThrone(p)) {
@@ -227,7 +230,7 @@ public final class Trials {
     private static boolean travel(ServerPlayer p,BlockPos target) {
         var level=p.level();
         level.getChunk(target);
-        for (int y=0;y<5;y++) for (int x=-2;x<=2;x++) for (int z=-2;z<=2;z++) {
+        for (int y:new int[]{0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6}) for (int x=-2;x<=2;x++) for (int z=-2;z<=2;z++) {
             var at=target.offset(x,y,z);
             if (!WandererVisits.safe(level,at) || !level.getWorldBorder().isWithinBounds(at)) continue;
             level.sendParticles(ParticleTypes.PORTAL,p.getX(),p.getY(1),p.getZ(),100,.5,1,.5,.5);

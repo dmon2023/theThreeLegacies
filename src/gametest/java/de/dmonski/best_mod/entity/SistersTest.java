@@ -241,6 +241,97 @@ public class SistersTest {
         var foes=world.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,new AABB(point).inflate(6),
                 mob -> mob.entityTags().contains("best_mod.damned"));
         test.assertTrue(foes.size()==2 && foes.getFirst().getType()!=foes.getLast().getType(),"Two cursed variants");
+        verifyTrials(test,player);
         test.succeed();
+    }
+
+    private void verifyTrials(GameTestHelper test,net.minecraft.server.level.ServerPlayer player) {
+        var world=player.level();
+        var guide=test.spawn(ModEntities.SCHEINRIESE,1,1,1);
+        player.setPos(guide.position());
+        player.getInventory().clearContent();
+        var initial=new net.minecraft.nbt.CompoundTag();
+        initial.putBoolean("dream",true);
+        Campaign.save(player,initial);
+        JourneyMenu.choose(player);
+        test.assertTrue(Campaign.change(player,Legacy.FREE),"Freedom after dream");
+        test.assertTrue(!Campaign.change(player,Legacy.SOUL),"No free switch");
+        Campaign.guide(player);
+        var back=player.position();
+        for (var pillar:java.util.List.copyOf(Trials.targets(player))) {
+            player.setPos(net.minecraft.world.phys.Vec3.atCenterOf(Legend.site(world,pillar)));
+            Trials.action(player,"balance");
+        }
+        test.assertTrue(Campaign.state(player).getIntOr("pillars",0)==15,"Balance after all guardians fell");
+        player.setPos(back);
+        var rival=test.makeMockServerPlayerInLevel();
+        var dream=new net.minecraft.nbt.CompoundTag();
+        dream.putBoolean("dream",true);
+        Campaign.save(rival,dream);
+        test.assertTrue(Campaign.change(rival,Legacy.SOUL),"Independent choice");
+        test.assertTrue(Campaign.path(player)==Legacy.FREE && !Campaign.allowed(player,new ItemStack(ModItems.SOULDRINKER)),
+                "Freedom blocks foreign weapon");
+        var clock=world.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.WORLD_CLOCK)
+                .getOrThrow(net.minecraft.world.clock.WorldClocks.OVERWORLD);
+        long time=world.getOverworldClockTime();
+        world.clockManager().setTotalTicks(clock,18000);
+        var site=player.blockPosition().above(32);
+        for (var house:Legacy.HOUSES) {
+            var shard=new ItemStack(ModItems.SPLINTER);
+            player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,shard);
+            JourneyMenu.confirm(player,house);
+            test.assertTrue(!shard.isEmpty() && Campaign.change(player,house) && shard.isEmpty(),"Paid switch");
+            test.assertTrue(Campaign.path(rival)==Legacy.SOUL && Campaign.allowed(rival,new ItemStack(ModItems.SOULDRINKER)),
+                    "Same path allowed and independent");
+            var e=Element.trial(house);
+            var tag=Legend.data(world);
+            tag.putLong(e.id,site.asLong());
+            tag.putString(e.id+"_owner","test");
+            Legend.save(world,tag);
+            var data=Campaign.state(player);
+            data.putInt(house.id+"_count",house.required);
+            Campaign.save(player,data);
+            JourneyMenu.status(player);
+            if (house!=Legacy.BLOOD) for (var r:Trials.RUNES)
+                test.assertTrue(Trials.touch(player,site.offset(r[0],0,r[1])),"Rune");
+            Trials.touch(player,site);
+            Trials.touch(player,site);
+            defeatOne(test,player,site,e);
+            Trials.touch(player,site);
+            test.assertTrue(house.armed(player),"Claim "+house.id);
+            player.getInventory().clearContent();
+            Trials.touch(player,site);
+            test.assertTrue(!house.armed(player),"No second weapon");
+        }
+        world.clockManager().setTotalTicks(clock,time);
+        var tag=Legend.data(world);
+        tag.putLong("malakar",site.asLong());
+        tag.putString("malakar_owner","test");
+        Legend.save(world,tag);
+        world.setBlockAndUpdate(site.offset(0,-1,5),Blocks.STONE.defaultBlockState());
+        world.setBlockAndUpdate(player.blockPosition().below(),Blocks.STONE.defaultBlockState());
+        Trials.action(player,"gate");
+        test.assertTrue(Trials.atThrone(player) && Campaign.state(player).contains("return"),"Gate at guide");
+        Trials.action(player,"resist");
+        Trials.action(player,"rule");
+        test.assertTrue(Legend.data(world).getStringOr("ending","").equals("war"),"Choice is permanent");
+        for (var e:java.util.List.of(Element.MALAKAR,Element.VALDRIAN,Element.GORATH))
+            defeatOne(test,player,site,e);
+        test.assertTrue(Legend.data(world).getStringOr("ending","").equals("peace"),"Resistance");
+        Legend.save(world,tag);
+        Trials.action(player,"rule");
+        defeatOne(test,player,site,Element.GORATH);
+        test.assertTrue(Legend.data(world).getStringOr("ruler","").equals(player.getUUID().toString()),"Crown");
+        Trials.action(player,"return");
+        test.assertTrue(!Campaign.state(player).contains("return"),"Return travel");
+    }
+
+    private void defeatOne(GameTestHelper test,net.minecraft.server.level.ServerPlayer player,
+                           net.minecraft.core.BlockPos site,Element e) {
+        var bosses=player.level().getEntitiesOfClass(Sister.class,new AABB(site).inflate(6),
+                mob -> mob.element==e && mob.isAlive());
+        test.assertTrue(bosses.size()==1,"Single challenge "+e.id);
+        bosses.getFirst().setHealth(0);
+        bosses.getFirst().die(player.damageSources().playerAttack(player));
     }
 }

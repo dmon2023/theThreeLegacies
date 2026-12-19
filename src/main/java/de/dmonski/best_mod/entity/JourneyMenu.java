@@ -37,7 +37,7 @@ public final class JourneyMenu {
                 }));
             }
             for (var e:Element.GUARDIANS) {
-                root.then(Commands.literal("restore_"+e.id).requires(s -> s.getPlayer()!=null && s.getPlayer().canUseGameMasterBlocks())
+                root.then(Commands.literal("restore_"+e.id)
                         .executes(c -> { Campaign.recover(c.getSource().getPlayerOrException(),e); return 1; }));
             }
             root.then(Commands.literal("cancel").executes(c -> {
@@ -180,10 +180,11 @@ public final class JourneyMenu {
         actions.add(button(tr("lore"),"lore"));
         if (Campaign.nearGuide(p)) actions.add(button(tr("switch"),"switch"));
         if (Trials.open(world)) {
-            lines.add(tr("ending."+global.getStringOr("ending","open")));
+            String ending=global.getStringOr("ending","open");
+            lines.add(global.contains("ruler_name") ? tr("ruler",global.getStringOr("ruler_name","")) : tr("ending."+ending));
             if (Trials.atThrone(p)) {
-                actions.add(button(tr("rule"),"rule"));
-                actions.add(button(tr("resist"),"resist"));
+                if (ending.equals("open") || ending.equals("duel")) actions.add(button(tr("rule"),"rule"));
+                if (ending.equals("open") || ending.equals("war")) actions.add(button(tr("resist"),"resist"));
             } else actions.add(button(tr("gate"),"gate"));
             if (state.contains("return")) actions.add(button(tr("return"),"return"));
         }

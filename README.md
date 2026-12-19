@@ -2,9 +2,9 @@
 
 **Neu dabei?** [Zum Spielerguide und zum Rennen um die schwarzen Flügel](SPIELERGUIDE.md)
 
-Seit 1.12.0 heißt Best Mod **Die drei Vermächtnisse**. Die interne Mod-ID bleibt `best_mod`. Ersetze beim Update die bisherige JAR durch `die-drei-vermaechtnisse-1.13.0.jar`, damit nur eine Version geladen wird.
+Seit 1.12.0 heißt Best Mod **Die drei Vermächtnisse**. Die interne Mod-ID bleibt `best_mod`. Ersetze beim Update die bisherige JAR durch `die-drei-vermaechtnisse-1.14.0.jar`, damit nur eine Version geladen wird.
 
-[Die Geschichte](STORY.md) verbindet die drei Waffen. Die [Roadmap](ROADMAP.md) trennt den spielbaren Stand von den geplanten Pfaden und Spielregeln.
+[Spielerguide](SPIELERGUIDE.md) · [Geschichte](STORY.md) · [Roadmap](ROADMAP.md)
 
 > **Vor jedem Release die Mod-Version hochzählen!**
 > Erhöhe `mod_version` in [gradle.properties](gradle.properties), bevor du die JAR baust.
@@ -21,6 +21,14 @@ Seit 1.12.0 heißt Best Mod **Die drei Vermächtnisse**. Die interne Mod-ID blei
 * Fabric Loader 0.20.1 und Fabric API 0.170.0+26.4.1
 
 ## Hauptfeatures
+### Kampagne ab 1.14.0
+
+Beim ersten Schlaf beginnt der Traum. Nach dem Aufwachen wählt jeder Spieler seinen eigenen Pfad. Die Steintafel oder `/legacy` zeigt Mission, Prophezeiung, Ziel und Wettlauf. Tur Tur ermöglicht den Wechsel gegen einen Splitter des Vergessens. Der Zaubertisch dient als Altar für Echoscherbe und Netherstern.
+
+Wer zuerst seine Waffe im Inventar hat, alle vier passenden Teile trägt und 1.000 Essenzen im Brustpanzer hat, bestimmt das Zeitalter. Blut verkürzt die Tage und bringt Vampire, Knochen bringt Beben und Knochenriesen. Schleichen und Rechtsklick mit der Tafel aktiviert Blutnebel oder Erdbeben mit zwölf Sekunden Abklingzeit. Das freie Gleichgewicht gewährt nach vier besuchten Pfeilern Regeneration.
+
+Nach allen drei Abschlüssen öffnet Tur Tur den Weg zum Thron. Die erste Wahl zwischen Herrschaft und Widerstand gilt für die ganze Welt. Beide Enden sind solo spielbar.
+
 
 ### Scheinriese
 
@@ -48,17 +56,7 @@ Zum Testen mit Cheats eignen sich `/time set night`, `/summon best_mod:scheinrie
 
 Der Seelentrinker ist ein unzerbrechliches Netheritschwert. Mit jedem besiegten Gegner sammelt es eine Seele. Je fünf Seelen erhöhen den Angriffsschaden um einen Punkt.
 
-#### Herstellung
-
-Lege sieben Netheritbarren, einen Magmablock und eine Böenrute so in die Werkbank:
-
-| Links | Mitte | Rechts |
-| --- | --- | --- |
-| Netheritbarren | Netheritbarren | Netheritbarren |
-| Netheritbarren | Magmablock | Netheritbarren |
-| Netheritbarren | Böenrute | Netheritbarren |
-
-Mit Cheats erhältst du das Schwert über `/give @s best_mod:souldrinker`.
+Die Waffenprüfung steht im [Spielerguide](SPIELERGUIDE.md).
 
 #### Fähigkeiten und Aufstieg
 
@@ -78,15 +76,7 @@ Für den **Aufstieg** legst du das Schwert in die Mitte der Werkbank und umgibst
 
 Der Bluttrinker ist ein unzerbrechlicher Netheritspeer. Jeder besiegte Gegner zählt als Blutopfer. Je fünf Blutopfer erhöhen den Angriffsschaden um einen Punkt.
 
-#### Herstellung
-
-| Links | Mitte | Rechts |
-| --- | --- | --- |
-| leer | Goldbarren | leer |
-| Redstone-Block | Netheritspeer | Redstone-Block |
-| leer | Goldbarren | leer |
-
-Mit Cheats erhältst du den Speer über `/give @s best_mod:blooddrinker`.
+Die Waffenprüfung steht im [Spielerguide](SPIELERGUIDE.md).
 
 #### Fähigkeiten und Weihe
 
@@ -129,17 +119,15 @@ Seit **1.11.0** lässt sich die Rüstung nur noch bei den vier Hüterinnen erbeu
 
 Die Bauwerke entstehen nur in neu generierten Chunks, auch in älteren Welten. Die Suche beginnt etwa 1.500 bis 4.000 Blöcke vom Weltspawn entfernt und weicht bei Bedarf in unerforschtes Gebiet aus. Die Höhenangabe im Kompass ist vor der Entdeckung bei Vulkan und Tempel ein Richtwert.
 
-**Kompass der Verdammten** – Lege einen Kompass in die Mitte der Werkbank und je eine Echoscherbe darüber, darunter, links und rechts. Die Nadel zeigt in der Oberwelt zur nächsten unbesiegten Schwester. Rechtsklick zeigt den Namen und die Koordinaten. Mit Schleichen und Rechtsklick wechselst du zwischen einzelnen Zielen und der automatischen Suche.
+**Kompass der Verdammten** – Lege einen Kompass in die Mitte der Werkbank und je eine Echoscherbe darüber, darunter, links und rechts. Die Nadel zeigt in der Oberwelt zuerst zur offenen Waffenprüfung und danach zum nächsten lebenden Hüter deines Pfades. Rechtsklick zeigt den Namen und die Koordinaten. Mit Schleichen und Rechtsklick wechselst du zwischen einzelnen Zielen und der automatischen Suche.
 
-**Steintafel der Prophezeiung** – Sprich den Scheinriesen mit Rechtsklick an. Er überreicht die Tafel und verrät dir den Weg. Öffne sie mit Rechtsklick. Die Geschichte findest du auch in [Schwestern der Elemente](Schwestern_der_Elemente.md).
+**Steintafel der Prophezeiung** – Nach der Pfadwahl erhältst du die Tafel. Tur Tur ersetzt sie. Rechtsklick öffnet das Menü, ein Rechtsklick auf Ritualblöcke aktiviert diese.
 
 Die Schwestern warnen dich zuerst. Erst ein Angriff beginnt den Kampf. Jede hat 500 Lebenspunkte. Pro Treffer werden vor Rüstung höchstens 50 Punkte angerechnet. Bei 250 Lebenspunkten beginnt die zweite Phase. Jede gefallene Schwester erhöht den direkten Schaden der übrigen um 20 Prozent des Grundwerts und verkürzt ihre Angriffspausen. **Explosionen, Feuer und Blitze können die Umgebung zerstören.**
 
 #### Das Zeitalter der Zerstörung
 
-Das erste vollständige Set löst einmal pro Welt ein Gewitter und eine Ankündigung aus. Das gilt auch für bereits getragene Sets beim Update. Ab dann können nachts in der Oberwelt Verdammte Ritter und Seelenjäger auftauchen, auch wenn niemand mehr die Rüstung trägt. Solange du das vollständige Set im Überlebens- oder Abenteuermodus trägst, fliehen Dorfbewohner und Eisengolems greifen dich an.
-
-Die Verwandlung zum Seelenfürsten bei 1.000 Seelen mit dem Seelentrinker bleibt ein eigenes Ereignis.
+Gewinnt Seele den Wettlauf, beginnt ein Gewitter. Nachts erscheinen Verdammte Ritter und Seelenjäger. Dorfbewohner fliehen vor dem Träger des vollständigen Sets und Eisengolems greifen ihn an.
 
 Mit Cheats erhältst du den Kompass über `/give @s best_mod:damned_compass` und die Tafel über `/give @s best_mod:prophecy`. Teste Kämpfe am besten in einer eigenen Welt, da die Schwestern nach dem Tod nicht wiederkehren.
 
@@ -176,7 +164,7 @@ Die abgeschlossene Verwandlung wird pro Spieler und Spielstand gespeichert. Rune
 
 ### Bonecrusher
 
-Lege oben Knochenblock, Netheritbarren und Knochenblock in die Werkbank. In die mittlere Reihe kommen zwei schwere Kerne mit einem Streitkolben dazwischen. Unten liegt mittig eine Böenrute.
+Besiege Kharum nach der Prüfung mit 64 Skeletten und vier Runen. Hole Bonecrusher mit der Tafel am Amboss ab.
 
 Der unzerbrechliche Streitkolben gewinnt pro fünf Kills einen Punkt Angriffsschaden.
 
@@ -193,22 +181,12 @@ Der unzerbrechliche Streitkolben gewinnt pro fünf Kills einen Punkt Angriffssch
 
 Umgib den Bonecrusher in der Werkbank mit acht Netheritbarren. Jeder Aufstieg verbraucht 100 Kills, erhält Fähigkeiten und Schadensbonus und erhöht den Erdbebenschaden um zwei Punkte. Testbefehl `/give @s best_mod:bonecrusher[best_mod:kills=100]`.
 
-### Zitronenatombombe
+### Alte Spielstände
 
-Lege je eine Zitronenbombe in die vier Ecken der Werkbank und fülle alle anderen Felder mit Schwarzpulver. Wirf die Bombe mit Rechtsklick. Nach dem Aufprall warnen drei Sekunden lang Signaltöne. Auf die Explosion der Stärke 20 folgen über zehn Sekunden 100 Zitronenbomben im Umkreis von 40 Blöcken.
+Zitronenbäume, Beute, Rezepte, Limonade und Bomben sind pausiert. Alte Blöcke und Gegenstände behalten ihre IDs. Vorhandene Waffen und Rüstungen behalten ihre Zähler. Wähle nach dem ersten Schlaf deinen Pfad. Fremde Rüstung wandert ins Inventar, bei Platzmangel wird sie bis zum nächsten freien Platz verwahrt. Ein früher ausgelöstes Zeitalter der Zerstörung bleibt bestehen.
 
-**Achtung, die Explosionen zerstören Gebäude und Gelände.** Limonade schützt dich drei Minuten vor Explosionsschaden, Rückstoß und Statuseffekten der Zitronenbomben. Sie schützt weder die Umgebung noch vor Folgeschäden wie einem Sturz in den Krater. Testbefehl `/give @s best_mod:lemon_nuke`.
+Für eine verlorene Rüstung siehe [Wiederherstellung](ROADMAP.md#spielregeln-im-ersten-kampagnenrelease).
 
-### Weitere Items
-*   **Lemon (Zitrone):** Ein Nahrungsmittel mit moderaten Werten.
-*   **Lemonade (Zitronenlimonade):** Ein Getränk, das starke Buffs verleiht (Regeneration, Resistenz, Geschwindigkeit, Stärke, Leuchten).
-*   **Dmonski (Pocket Demon):** Solange du Dmonski im Inventar hast, verleiht er dir Eile und Nachtsicht.
-
-### Gameplay-Mechaniken
-
-*   **AttackHandler:** Verarbeitet Angriffe mit dem Seelentrinker und steuert die Seelen-Sammel-Logik.
-*   **DmonskiSummonHandler:** Spezielle Logik für das Beschwören/Interagieren mit dem "Dmonski".
-*   **Rezepte:** Enthält benutzerdefinierte Rezepte für die Limonade und den Seelentrinker (inklusive Ascensions).
 
 ## Installation & Entwicklung
 
@@ -217,3 +195,4 @@ Um das Projekt lokal zu bauen, wird das JDK 25 benötigt. Da der Gradle Wrapper 
 ### Befehle
 *   Bauen: `gradle build`
 *   Client starten: `gradle runClient`
+*   Minecraft-Servertests mit `gradle runGameTest` prüfen unter anderem Tur Tur, Hüter, Beute, Ritualkämpfe, Siegbedingungen und beide Enden. Clientdarstellung, echte Verbindungsabbrüche und die Migration einer Welt aus 1.13 separat testen.
