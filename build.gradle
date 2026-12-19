@@ -51,6 +51,10 @@ dependencies {
 }
 
 processResources {
+    // Dormant legacy content remains available in source for a later reactivation.
+    exclude 'data/best_mod/recipe/lemon*.json', 'data/best_mod/loot_table/blocks/lemon*.json',
+            'data/best_mod/worldgen/**/lemon*.json', 'data/best_mod/recipe/souldrinker.json',
+            'data/best_mod/recipe/blooddrinker.json', 'data/best_mod/recipe/bonecrusher.json'
     inputs.property "version", project.version
     inputs.property "minecraft_version", project.minecraft_version
     inputs.property "loader_version", project.loader_version

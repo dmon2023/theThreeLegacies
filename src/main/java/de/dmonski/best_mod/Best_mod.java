@@ -3,7 +3,6 @@ package de.dmonski.best_mod;
 import de.dmonski.best_mod.block.ModBlocks;
 import de.dmonski.best_mod.event.AttackHandler;
 import de.dmonski.best_mod.event.DmonskiSummonHandler;
-import de.dmonski.best_mod.event.ModLootTableModifiers;
 import de.dmonski.best_mod.entity.ModEntities;
 import de.dmonski.best_mod.item.ModItems;
 import de.dmonski.best_mod.recipe.ModRecipes;
@@ -26,7 +25,7 @@ public class Best_mod implements ModInitializer {
         AttackHandler.register();
         de.dmonski.best_mod.item.DamnedArmor.register();
         DmonskiSummonHandler.register();
-        ModLootTableModifiers.modifyLootTables();
+        de.dmonski.best_mod.entity.Campaign.register();
 
         // ModWorldGeneration.generateModWorldGen();
 

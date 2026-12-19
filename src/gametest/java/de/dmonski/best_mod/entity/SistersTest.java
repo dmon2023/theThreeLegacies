@@ -12,14 +12,105 @@ import net.minecraft.core.component.DataComponents;
 import de.dmonski.best_mod.item.ModItems;
 
 public class SistersTest {
-    @GameTest(maxTicks = 2000)
+    @GameTest
+    public void turTur(GameTestHelper test) {
+        var world = test.getLevel();
+        var guide = test.spawn(ModEntities.SCHEINRIESE, 1, 1, 1);
+        float health = guide.getHealth();
+        var sources = world.damageSources();
+        for (var source : java.util.List.of(sources.generic(), sources.lava(), sources.drown(),
+                sources.fellOutOfWorld(), sources.genericKill())) {
+            test.assertTrue(!guide.hurtServer(world, source, 1000), "Tur Tur resisted " + source);
+        }
+        test.assertTrue(guide.isAlive() && guide.getHealth() == health, "Tur Tur remains unharmed");
+        var player = test.makeMockServerPlayerInLevel();
+        var center = guide.blockPosition().above(16);
+        player.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(center));
+        guide.mobInteract(player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        guide.mobInteract(player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        int gifts = 0;
+        for (int i=0; i<player.getInventory().getContainerSize(); i++) {
+            if (player.getInventory().getItem(i).is(ModItems.WANDERER_LANTERN)) gifts++;
+        }
+        test.assertTrue(gifts==1, "Exactly one lantern");
+        test.assertTrue(!WandererVisits.night(11999) && WandererVisits.night(12000)
+                && WandererVisits.night(23999) && !WandererVisits.night(24000), "Dusk and dawn");
+        var clock = world.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.WORLD_CLOCK)
+                .getOrThrow(net.minecraft.world.clock.WorldClocks.OVERWORLD);
+        long original = world.getOverworldClockTime();
+        var area = new AABB(center).inflate(10);
+        try {
+            for (int x=-7;x<=7;x++) for (int z=-7;z<=7;z++)
+                world.setBlockAndUpdate(center.offset(x,-1,z),Blocks.SAND.defaultBlockState());
+            world.clockManager().setTotalTicks(clock,12000);
+            WandererVisits.call(player);
+            test.assertTrue(world.getEntitiesOfClass(Scheinriese.class,area).isEmpty(),"Nearby guide prevents duplicate");
+            world.clockManager().setTotalTicks(clock,0);
+            for (int i=0;i<40;i++) guide.tick();
+            test.assertTrue(guide.isRemoved(),"Desert guide leaves at sunrise");
+            WandererVisits.call(player);
+            test.assertTrue(world.getEntitiesOfClass(Scheinriese.class,area).isEmpty(),"No daylight call");
+            world.clockManager().setTotalTicks(clock,23999);
+            WandererVisits.call(player);
+            var visits=world.getEntitiesOfClass(Scheinriese.class,area);
+            test.assertTrue(visits.size()==1,"Night summon after unsuccessful attempts");
+            var guest=visits.getFirst();
+            guest.discard();
+            WandererVisits.call(player);
+            test.assertTrue(world.getEntitiesOfClass(Scheinriese.class,area).isEmpty(),"One call per night");
+            world.clockManager().setTotalTicks(clock,36000);
+            WandererVisits.call(player);
+            var next=world.getEntitiesOfClass(Scheinriese.class,area).getFirst();
+            world.clockManager().setTotalTicks(clock,48000);
+            next.tick();
+            test.assertTrue(!next.isRemoved(),"Lantern summons survive dawn");
+            next.visitUntil(world.getLevelData().getGameTime());
+            for (int i=0;i<40;i++) next.tick();
+            test.assertTrue(next.isRemoved(),"Summoned guide leaves at deadline");
+            verifyDesert(test, player);
+        } finally {
+            world.clockManager().setTotalTicks(clock,original);
+            for (int x=-7;x<=7;x++) for (int z=-7;z<=7;z++)
+                world.setBlockAndUpdate(center.offset(x,-1,z),Blocks.AIR.defaultBlockState());
+        }
+        test.succeed();
+    }
+
+    private void verifyDesert(GameTestHelper test, net.minecraft.server.level.ServerPlayer player) {
+        var world = test.getLevel();
+        var desert = world.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME)
+                .getOrThrow(net.minecraft.world.level.biome.Biomes.DESERT);
+        var center = player.blockPosition();
+        for (int dx=-64; dx<=64; dx+=16) for (int dz=-64; dz<=64; dz+=16)
+            world.getChunk(center.offset(dx,0,dz)).fillBiomes((x,y,z) -> desert);
+        test.assertTrue(!WandererVisits.tryDesertVisit(player),"No desert visit at sunrise");
+        var clock = world.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.WORLD_CLOCK)
+                .getOrThrow(net.minecraft.world.clock.WorldClocks.OVERWORLD);
+        world.clockManager().setTotalTicks(clock,60000);
+        test.assertTrue(WandererVisits.tryDesertVisit(player),"Desert visit at sunset");
+        var guides=world.getEntitiesOfClass(Scheinriese.class,new AABB(center).inflate(65));
+        test.assertTrue(guides.size()==1,"Single local encounter");
+        var guide=guides.getFirst();
+        double distance=Math.hypot(guide.getX()-player.getX(),guide.getZ()-player.getZ());
+        test.assertTrue(distance>=30 && distance<=60,"Arrival distance");
+        var other=(net.minecraft.server.level.ServerPlayer)test.makeMockServerPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        other.setPos(player.position().add(1,0,1));
+        test.assertTrue(!WandererVisits.tryDesertVisit(other),"Nearby players share Tur Tur");
+        guide.discard();
+    }
+
+    @GameTest(maxTicks = 6000)
     public void guardians(GameTestHelper test) {
         var world = test.getLevel();
         Legend.save(world,new net.minecraft.nbt.CompoundTag());
         var player = test.makeMockServerPlayerInLevel();
         var compass = new ItemStack(ModItems.COMPASS);
+        var journey=Campaign.state(player);
+        journey.putString("path","soul");
+        journey.putBoolean("soul_claimed",true);
+        Campaign.save(player,journey);
         test.assertTrue(new ItemStack(ModItems.TABLET).get(DataComponents.WRITTEN_BOOK_CONTENT).pages().size()==5,"Prophecy pages");
-        for (var element : Element.values()) {
+        for (var element : Element.GUARDIANS) {
             var chunk = ChunkPos.containing(test.absolutePos(net.minecraft.core.BlockPos.ZERO)
                     .offset(1024+64*element.ordinal(),0,1024));
             var pos = chunk.getMiddleBlockPosition(64);
@@ -33,7 +124,7 @@ public class SistersTest {
     }
 
     private void awaitGeneration(GameTestHelper test,net.minecraft.server.level.ServerPlayer player,ItemStack compass) {
-        for (var element : Element.values()) {
+        for (var element : Element.GUARDIANS) {
             if (!Legend.data(test.getLevel()).contains(element.id + "_owner")) {
                 test.runAfterDelay(10, () -> awaitGeneration(test,player,compass));
                 return;
@@ -44,7 +135,7 @@ public class SistersTest {
 
     private void verify(GameTestHelper test,net.minecraft.server.level.ServerPlayer player,ItemStack compass) {
         var world=test.getLevel();
-        for (var element : Element.values()) {
+        for (var element : Element.GUARDIANS) {
             var chunk = ChunkPos.containing(test.absolutePos(net.minecraft.core.BlockPos.ZERO)
                     .offset(1024+64*element.ordinal(),0,1024));
             var actual = Legend.site(world,element);
@@ -60,13 +151,17 @@ public class SistersTest {
                 world.setBlockAndUpdate(land.above(),Blocks.AIR.defaultBlockState());
             }
             test.assertTrue(boss.getHealth()==500,"Initial health");
+            var data=Campaign.state(player);
+            data.putString("path",element.path().id);
+            data.putBoolean(element.path().id+"_claimed",true);
+            Campaign.save(player,data);
             player.tickCount=20;
             ModItems.COMPASS.inventoryTick(compass,world,player,null);
             test.assertTrue(compass.get(DataComponents.LODESTONE_TRACKER).target().isPresent(),"Compass target");
             boss.hurtServer(world,player.damageSources().playerAttack(player),9999);
             test.assertTrue(boss.getHealth()>=450 && boss.getHealth()<500,"Hit cap");
             player.setPos(boss.position().add(2,0,0));
-            boolean full = element == Element.EARTH;
+            boolean full = element == Element.YMIRION;
             if (full) {
                 while (player.getInventory().getFreeSlot()>=0)
                     player.getInventory().setItem(player.getInventory().getFreeSlot(),new ItemStack(Items.STONE));
@@ -86,9 +181,14 @@ public class SistersTest {
             test.assertTrue(duplicate.isRemoved(),"No respawn");
             world.setChunkForced(chunk.x(),chunk.z(),false);
         }
-        test.assertTrue(Legend.fallen(world)==4,"All four sisters defeated");
+        for (var house:Legacy.HOUSES)
+            test.assertTrue(Legend.fallen(world,house)==4,"All four guardians defeated");
+        var journey=Campaign.state(player);
+        journey.putString("path","soul");
+        Campaign.save(player,journey);
         var wearer=(net.minecraft.server.level.ServerPlayer) test.makeMockServerPlayer(net.minecraft.world.level.GameType.SURVIVAL);
         var golem=test.spawn(net.minecraft.world.entity.EntityTypes.IRON_GOLEM,1,1,1);
+        Campaign.save(wearer,journey.copy());
         golem.setPlayerCreated(true);
         wearer.setPos(golem.position().add(2,0,0));
         var villager=test.spawn(net.minecraft.world.entity.EntityTypes.VILLAGER,2,1,2);
@@ -99,8 +199,18 @@ public class SistersTest {
         test.assertTrue(!Legend.data(world).getBooleanOr("age",false),"Incomplete set stays dormant");
         player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET,new ItemStack(ModItems.BOOTS));
         DarkAge.tick(world);
-        test.assertTrue(Legend.data(world).getBooleanOr("age",false),"Full set begins the dark age");
-        for (var element : Element.values()) {
+        test.assertTrue(!Legend.data(world).getBooleanOr("age",false),"Full set alone does not win");
+        player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).set(ModItems.KILLS_COMPONENT,1000);
+        test.assertTrue(!DarkAge.finish(player),"No win without a weapon");
+        player.getInventory().setItem(0,new ItemStack(ModItems.SOULDRINKER));
+        player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).set(ModItems.KILLS_COMPONENT,999);
+        test.assertTrue(!DarkAge.finish(player),"999 is insufficient");
+        player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).set(ModItems.KILLS_COMPONENT,1000);
+        test.assertTrue(DarkAge.finish(player),"A complete and armed soul lord wins");
+        test.assertTrue(!DarkAge.finish(player),"No duplicate win");
+        test.assertTrue(Legend.data(world).getBooleanOr("age",false),"Victory begins the dark age");
+        for (var element : Element.GUARDIANS) {
+            if (element.path()!=Legacy.SOUL) continue;
             var stack = new ItemStack(element.relic());
             wearer.setItemSlot(stack.get(DataComponents.EQUIPPABLE).slot(), stack);
         }
@@ -114,6 +224,17 @@ public class SistersTest {
         DarkAge.villageReaction(wearer);
         test.assertTrue(golem.getTargetUnchecked()!=wearer,"Golem disengages");
         test.assertTrue(Legend.data(world).getBooleanOr("age",false),"Dark age persists");
+        for (var house : java.util.List.of(Legacy.BLOOD, Legacy.BONE)) {
+            var next=Campaign.state(player);
+            next.putString("path",house.id);
+            Campaign.save(player,next);
+            for (int i=0;i<4;i++) player.setItemSlot(Legacy.SLOTS[i],new ItemStack(house.piece(i)));
+            player.getItemBySlot(Legacy.SLOTS[0]).set(ModItems.KILLS_COMPONENT,1000);
+            player.getInventory().setItem(0,new ItemStack(house.weapon()));
+            test.assertTrue(DarkAge.finish(player),"Solo completion of "+house.id);
+        }
+        test.assertTrue(Trials.open(world),"Three completions unlock the throne");
+        test.assertTrue(Legend.data(world).getStringOr("era","").equals("soul"),"Original winner retained");
         var point = test.absolutePos(net.minecraft.core.BlockPos.ZERO).above(12);
         DarkAge.spawnDamned(world,wearer,point,true);
         DarkAge.spawnDamned(world,wearer,point.offset(3,0,0),false);

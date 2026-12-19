@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.*;
 import net.minecraft.server.level.*;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.projectile.arrow.*;
 import net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball;
 import net.minecraft.world.item.*;
@@ -30,6 +31,10 @@ final class ElementalMagic {
         boolean strike = t%interval==0;
         boolean special = t%100==40;
         if (strike || special) level.broadcastEntityEvent(s,Sister.CAST);
+        if (s.element.path()!=Legacy.SOUL || !s.element.guardian()) {
+            ancient(level,s,p,t,phase,power,strike,special);
+            return;
+        }
         switch (s.element) {
             case FIRE -> {
                 if (strike) fireball(level,s,s.getEyePosition().add(aim.scale(1.5)),aim,phase ? 3 : 2);
@@ -101,6 +106,54 @@ final class ElementalMagic {
         projectiles(level,s,power);
         storms.removeIf(storm -> storm.until<=t);
         for (var storm : storms) vortex(level,s,storm.center,t,phase,power);
+    }
+
+    private static void ancient(ServerLevel level,Sister boss,ServerPlayer p,int tick,
+                                boolean phase,float power,boolean strike,boolean special) {
+        var dust=new DustParticleOptions(boss.element.color,1.4f);
+        if (strike) {
+            var ray=p.getEyePosition().subtract(boss.getEyePosition());
+            if (ray.lengthSqr()<35*35 && boss.hasLineOfSight(p)) {
+                for (int i=1;i<=16;i++) {
+                    var v=boss.getEyePosition().add(ray.scale(i/16.0));
+                    level.sendParticles(dust,v.x,v.y,v.z,3,.1,.1,.1,0);
+                }
+                p.hurtServer(level,boss.damageSources().mobAttack(boss),(phase ? 9 : 6)*power);
+            }
+        }
+        if (tick%100>=20 && tick%100<=40) {
+            double radius=4+(40-tick%100)*.3;
+            for (int i=0;i<16;i++) {
+                double a=i*Math.PI/8;
+                level.sendParticles(dust,boss.getX()+radius*Math.cos(a),boss.getY()+.25,
+                        boss.getZ()+radius*Math.sin(a),2,.15,.25,.15,0);
+            }
+        }
+        if (!special) return;
+        switch (boss.element) {
+            case AURELIUS,ASTRALIS -> fireball(level,boss,p.position().add(0,10,0),new Vec3(0,-1,0),2);
+            case LUMINA -> { boss.heal(phase ? 14 : 8); p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,45)); }
+            case CASSIAN -> { p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,70,2)); summon(level,EntityTypes.SKELETON,boss,p); }
+            case SERAPHIEL -> {
+                var bolt=EntityTypes.LIGHTNING_BOLT.create(level,EntitySpawnReason.TRIGGERED);
+                if (bolt!=null) { bolt.setPos(p.position()); level.addFreshEntity(bolt); }
+            }
+            case CHRONOS -> { p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,80,3)); p.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE,80)); }
+            case YMIRION -> { p.setTicksFrozen(180); p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,80,1)); }
+            case SERAPHINA,VALDRIAN -> {
+                if (p.hurtServer(level,boss.damageSources().mobAttack(boss),8*power)) boss.heal(10);
+                boss.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY,35));
+            }
+            case MALAKAR,MORDAIN -> { summon(level,EntityTypes.WITHER_SKELETON,boss,p); p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,70)); }
+            default -> {
+                for (var victim:level.players()) if (!victim.isSpectator() && victim.distanceToSqr(boss)<100) {
+                    victim.push(0,.9,0);
+                    victim.syncVelocity=true;
+                    victim.hurtServer(level,boss.damageSources().mobAttack(boss),10*power);
+                }
+                if (phase) summon(level,ModEntities.STONE_GOLEM,boss,p);
+            }
+        }
     }
 
     private void projectiles(ServerLevel level, Sister s, float power) {

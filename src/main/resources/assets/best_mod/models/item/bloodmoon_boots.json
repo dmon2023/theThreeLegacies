@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "best_mod:item/bloodmoon_boots"
+  }
+}

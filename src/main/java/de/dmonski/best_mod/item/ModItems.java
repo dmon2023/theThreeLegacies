@@ -38,12 +38,14 @@ public class ModItems {
     public static final DataComponentType<Integer> DESTINATION = registerComponent("destination",
             b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     public static final Item COMPASS = registerItem("damned_compass", new DamnedCompass(properties("damned_compass")));
-    public static final Item TABLET = registerItem("prophecy", new net.minecraft.world.item.WrittenBookItem(
+    public static final Item WANDERER_LANTERN = registerItem("wanderer_lantern",
+            new WandererLantern(properties("wanderer_lantern").stacksTo(1).fireResistant()));
+    public static final Item TABLET = registerItem("prophecy", new QuestTablet(
             properties("prophecy").stacksTo(1).fireResistant().component(
                     net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT, DamnedCompass.prophecy())));
 
     public static final Item BONECRUSHER = registerItem("bonecrusher", new Bonecrusher(properties("bonecrusher")));
-    public static final Item LEMON_NUKE = registerItem("lemon_nuke", new LemonBombItem(properties("lemon_nuke").stacksTo(4)));
+    public static final Item LEMON_NUKE = registerItem("lemon_nuke", new Item(properties("lemon_nuke").stacksTo(4)));
 
     public static final Item BLOODDRINKER = registerItem("blooddrinker",
         new BloodDrinkerItem(properties("blooddrinker")));
@@ -59,29 +61,31 @@ public class ModItems {
         return registerItem(name, new DamnedArmor(properties(name), type));
     }
 
-    public static final Item LEMON = registerItem("lemon",
-        new Item(properties("lemon").food(new FoodProperties.Builder()
-            .nutrition(2)
-            .saturationModifier(0.2f)
-            .alwaysEdible()
-            .build())));
+    // Keep old registry IDs readable without active consumables, weapons or recipes.
+    public static final Item LEMON = registerItem("lemon",new Item(properties("lemon")));
+    public static final Item LEMONADE = registerItem("lemonade",new Item(properties("lemonade").stacksTo(16)));
+    public static final Item SPLINTER = registerItem("forgetting_shard",new Item(properties("forgetting_shard").fireResistant()));
+    public static final DataComponentType<Integer> GENERATION = registerComponent("generation",
+            b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final Item[] BLOOD_SET = regalia("bloodmoon");
+    public static final Item[] BONE_SET = regalia("worldbreaker");
 
-    public static final Item LEMONADE = registerItem("lemonade",
-        new Lemonade(properties("lemonade").stacksTo(16).food(new FoodProperties.Builder()
-            .nutrition(6)
-            .saturationModifier(1.2f).alwaysEdible().build(), Consumables.defaultDrink()
-            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, LEMONADE_EFFECT_DURATION_TICKS, 1)))
-            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.RESISTANCE, LEMONADE_EFFECT_DURATION_TICKS, 1)))
-            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, LEMONADE_EFFECT_DURATION_TICKS, 1)))
-            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.STRENGTH, LEMONADE_EFFECT_DURATION_TICKS, 1)))
-            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.GLOWING, LEMONADE_EFFECT_DURATION_TICKS, 0)))
-            .build())));
+    private static Item[] regalia(String id) {
+        ArmorType[] types = {ArmorType.CHESTPLATE, ArmorType.HELMET, ArmorType.BOOTS, ArmorType.LEGGINGS};
+        String[] parts = {"chestplate","crown","boots","leggings"};
+        Item[] items = new Item[4];
+        for (int i=0;i<4;i++) {
+            String name=id+"_"+parts[i];
+            items[i]=registerItem(name,new Regalia(properties(name),types[i],id));
+        }
+        return items;
+    }
 
     public static final Item DMONSKI = registerItem("dmonski",
         new PocketDemonItem(properties("dmonski").stacksTo(1).fireResistant()));
 
     public static final Item LEMON_BOMB = registerItem("lemon_bomb",
-        new LemonBombItem(properties("lemon_bomb").stacksTo(16)));
+        new Item(properties("lemon_bomb").stacksTo(16)));
 
     private static <T> DataComponentType<T> registerComponent(String name, UnaryOperator<DataComponentType.Builder<T>> builderOperator) {
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Identifier.fromNamespaceAndPath("best_mod", name), (builderOperator.apply(DataComponentType.builder())).build());
@@ -101,8 +105,8 @@ public class ModItems {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(content -> {
             content.accept(SOULDRINKER);
             content.accept(BLOODDRINKER);
-            content.accept(LEMON_BOMB);
-            content.accept(LEMON_NUKE);
+            for (var item : BLOOD_SET) content.accept(item);
+            for (var item : BONE_SET) content.accept(item);
             content.accept(BONECRUSHER);
             content.accept(CROWN);
             content.accept(PLATE);
@@ -110,15 +114,12 @@ public class ModItems {
             content.accept(BOOTS);
         });
 
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(content -> {
-            content.accept(LEMON);
-            content.accept(LEMONADE);
-        });
-
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(content -> {
             content.accept(DMONSKI);
             content.accept(COMPASS);
+            content.accept(WANDERER_LANTERN);
             content.accept(TABLET);
+            content.accept(SPLINTER);
         });
     }
 }

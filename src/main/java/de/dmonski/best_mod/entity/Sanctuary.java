@@ -23,6 +23,7 @@ final class Sanctuary {
     // All coordinates stay inside the newly generated chunk.
     static BlockPos build(ServerLevel level, Element e, BlockPos site) {
         int surface = level.getHeight(Heightmap.Types.OCEAN_FLOOR, site.getX(), site.getZ());
+        if (e.path()!=Legacy.SOUL || !e.guardian()) return monument(level,e,site,surface);
         int y = switch (e) {
             case FIRE -> Math.min(level.getMaxY()-14, surface+5);
             case WATER -> Math.max(level.getMinY()+4, Math.min(level.getSeaLevel()-12, surface));
@@ -82,6 +83,66 @@ final class Sanctuary {
             }
         }
         return floor.above();
+    }
+
+    private record Palette(Block stone, Block inlay, Block glow) {}
+
+    private static BlockPos monument(ServerLevel level, Element e, BlockPos site, int surface) {
+        Palette style=switch(e) {
+            case AURELIUS -> new Palette(QUARTZ_BRICKS,GOLD_BLOCK,GLOWSTONE);
+            case LUMINA -> new Palette(SMOOTH_QUARTZ,AMETHYST_BLOCK,SEA_LANTERN);
+            case CASSIAN -> new Palette(STONE_BRICKS,DARK_OAK_LOG,SHROOMLIGHT);
+            case SERAPHIEL -> new Palette(CALCITE,CHISELED_QUARTZ_BLOCK,PEARLESCENT_FROGLIGHT);
+            case THORGRIM -> new Palette(DEEPSLATE_TILES,CHISELED_DEEPSLATE,OCHRE_FROGLIGHT);
+            case ASTRALIS -> new Palette(BASALT,CRYING_OBSIDIAN,SEA_LANTERN);
+            case CHRONOS -> new Palette(CUT_SANDSTONE,CHISELED_SANDSTONE,GLOWSTONE);
+            case YMIRION -> new Palette(PACKED_ICE,BLUE_ICE,SEA_LANTERN);
+            case MORDAIN -> new Palette(DEEPSLATE_BRICKS,CHISELED_POLISHED_BLACKSTONE,VERDANT_FROGLIGHT);
+            case SERAPHINA -> new Palette(RED_NETHER_BRICKS,POLISHED_BLACKSTONE,SHROOMLIGHT);
+            case KHARUM -> new Palette(TUFF_BRICKS,CHISELED_TUFF,OCHRE_FROGLIGHT);
+            case MALAKAR -> new Palette(OBSIDIAN,CRYING_OBSIDIAN,SEA_LANTERN);
+            default -> throw new IllegalArgumentException(e.id);
+        };
+        boolean underground=site.getY()==16;
+        boolean sky=site.getY()==210;
+        boolean chapel=e==Element.AURELIUS || e==Element.SERAPHINA;
+        int y=sky || underground ? site.getY() : Math.max(surface,level.getSeaLevel())+1;
+        var origin=new BlockPos(site.getX(),Math.clamp(y,level.getMinY()+4,level.getMaxY()-15),site.getZ());
+        for (int x=-7;x<=7;x++) for (int z=-7;z<=7;z++) {
+            var base=origin.offset(x,0,z);
+            int edge=Math.max(Math.abs(x),Math.abs(z));
+            double r=Math.hypot(x,z);
+            boolean axis=x==0 || z==0;
+            boolean post=Math.abs(x)==5 && (Math.abs(z)==5 || chapel && z==0);
+            boolean wall=edge==7 && Math.min(Math.abs(x),Math.abs(z))>1;
+            if (sky && r>8.5) continue;
+            for (int h=-2;h<=12;h++) {
+                Block b=h<0 ? style.stone : AIR;
+                if (h==0) b=axis || Math.abs(r-5)<.5 ? style.inlay : style.stone;
+                if (h==0 && (r<1 || post)) b=style.glow;
+                if (h>0) {
+                    if (wall && h<=(sky ? 1 : 3)) b=style.stone;
+                    if (post && h<=9) b=h%4==1 ? style.glow : style.inlay;
+                    if (underground && (edge==7 || h>=10 || r+h>15)) b=(x+z+h)%8==0 ? style.glow : style.stone;
+                    if (chapel && Math.abs(x)==6 && h<7) b=h>2 && z%3==0 ? TINTED_GLASS : style.stone;
+                    if (chapel && h==12-Math.abs(x)) b=style.inlay;
+                    if (e==Element.ASTRALIS && r>=5 && h<r-3) b=(x+z)%3==0 ? MAGMA_BLOCK : style.stone;
+                    if (e==Element.YMIRION && edge>=6 && !axis && h<=Math.floorMod(x*z,8)) b=BLUE_ICE;
+                    if (e==Element.CHRONOS && r>5 && r<6 && h<=6 && (axis || Math.abs(x)==Math.abs(z))) b=style.inlay;
+                    if (e==Element.CASSIAN && wall && h==4 && (x+z)%2==0) b=STONE_BRICKS;
+                    if (sky && edge==5 && h==8) b=axis ? style.glow : style.inlay;
+                    if (e==Element.MALAKAR && z==-4 && Math.abs(x)<=1 && h<=5-Math.abs(x)) b=GOLD_BLOCK;
+                }
+                put(level,base.above(h),b);
+            }
+        }
+        var center=origin.above();
+        if (e.trial()) {
+            put(level,center,e==Element.MORDAIN ? CHISELED_DEEPSLATE : e==Element.SERAPHINA ? CAULDRON : ANVIL);
+            if (e!=Element.SERAPHINA) for (var offset:Trials.RUNES)
+                put(level,center.offset(offset[0],0,offset[1]),e==Element.MORDAIN ? SOUL_SOIL : CHISELED_TUFF);
+        }
+        return center;
     }
 
     private static void put(ServerLevel level, BlockPos pos, Block block) {

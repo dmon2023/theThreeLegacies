@@ -21,6 +21,7 @@ abstract class LavaWalkMixin {
                              CallbackInfoReturnable<VoxelShape> result) {
         if (context instanceof EntityCollisionContext collision && collision.getEntity() instanceof Player p
                 && state.getFluidState().is(FluidTags.LAVA) && context.isAbove(Shapes.block(), pos, true)
+                && de.dmonski.best_mod.entity.Campaign.allowed(p,p.getItemBySlot(EquipmentSlot.FEET))
                 && p.getItemBySlot(EquipmentSlot.FEET).is(ModItems.BOOTS)) {
             result.setReturnValue(Shapes.block());
         }

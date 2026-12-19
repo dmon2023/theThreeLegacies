@@ -13,6 +13,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Player.class)
 abstract class BloodDrinkerMixin {
+    @Inject(method = "attack", at = @At("HEAD"), cancellable = true)
+    private void checkPath(Entity target, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+        Player p=(Player)(Object)this;
+        if (!de.dmonski.best_mod.entity.Campaign.allowed(p,p.getMainHandItem())) ci.cancel();
+    }
+
     // The vanilla critical flag is computed after the attack charge check.
     @ModifyVariable(method = "attack", at = @At("STORE"), index = 9)
     private boolean boneCritical(boolean critical) {
@@ -26,10 +32,14 @@ abstract class BloodDrinkerMixin {
         return BloodDrinkerItem.alwaysCrit(player.getItemBySlot(slot)) ? damage * 1.5F : damage;
     }
 
-    @Inject(method = "stabAttack", at = @At("HEAD"))
+    @Inject(method = "stabAttack", at = @At("HEAD"), cancellable = true)
     private void disableShield(EquipmentSlot slot, Entity target, float damage, boolean hurt,
                                boolean knockback, boolean dismount, CallbackInfoReturnable<Boolean> result) {
         Player player = (Player)(Object)this;
+        if (!de.dmonski.best_mod.entity.Campaign.allowed(player,player.getItemBySlot(slot))) {
+            result.setReturnValue(false);
+            return;
+        }
         if (hurt && !player.level().isClientSide() && target instanceof Player defender
                 && defender.isBlocking() && BloodDrinkerItem.breaksShield(player.getItemBySlot(slot))) {
             defender.getCooldowns().addCooldown(defender.getUseItem(), 100);

@@ -5,13 +5,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.fabricmc.fabric.api.biome.v1.*;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.npc.villager.Villager;
-import net.minecraft.world.level.biome.Biomes;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.entity.MobCategory;
 import de.dmonski.best_mod.Best_mod;
 
@@ -44,14 +40,7 @@ public class ModEntities {
     public static void registerModEntities() {
         FabricDefaultAttributeRegistry.register(STONE_GOLEM,net.minecraft.world.entity.animal.golem.IronGolem.createAttributes());
         FabricDefaultAttributeRegistry.register(SCHEINRIESE, Villager.createAttributes());
-        Scheinriese.registerUniqueness();
-        SpawnPlacements.register(SCHEINRIESE, SpawnPlacementTypes.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (type, level, reason, pos, random) ->
-                        random.nextInt(12) == 0 && level.canSeeSky(pos)
-                        && level.getBlockState(pos.below()).is(Blocks.SAND)
-                        && !Scheinriese.exists(level.getLevel()));
-        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.DESERT),
-                MobCategory.CREATURE, SCHEINRIESE, 1, 1, 1);
+        WandererVisits.register();
         Best_mod.LOGGER.info("Registering Mod Entities for " + Best_mod.MOD_ID);
     }
 }

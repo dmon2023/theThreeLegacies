@@ -40,7 +40,12 @@ public final class DamnedArmor extends Item {
                         Identifier.fromNamespaceAndPath("best_mod", "damned_" + stage))).build();
     }
 
+    private static boolean active(LivingEntity p, EquipmentSlot slot) {
+        return de.dmonski.best_mod.entity.Campaign.allowed(p,p.getItemBySlot(slot));
+    }
+
     public static boolean full(LivingEntity p) {
+        if (p instanceof ServerPlayer player) return de.dmonski.best_mod.entity.Legacy.SOUL.full(player);
         return p.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.PLATE)
                 && p.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.CROWN)
                 && p.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.GREAVES)
@@ -52,7 +57,7 @@ public final class DamnedArmor extends Item {
     }
 
     public static boolean immune(LivingEntity p, MobEffectInstance effect) {
-        if (effect.is(MobEffects.BLINDNESS)) return p.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.CROWN);
+        if (effect.is(MobEffects.BLINDNESS)) return active(p,EquipmentSlot.HEAD) && p.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.CROWN);
         return (effect.is(MobEffects.POISON) || effect.is(MobEffects.WITHER)) && souls(p) >= 250;
     }
 
@@ -62,7 +67,7 @@ public final class DamnedArmor extends Item {
             for (var player : server.getPlayerList().getPlayers()) tickArmor(player);
         });
         ServerLivingEntityEvents.AFTER_DEATH.register((victim, source) -> {
-            if (source.getEntity() instanceof ServerPlayer p && p != victim && full(p)) {
+            if (source.getEntity() instanceof ServerPlayer p && p != victim && full(p) && de.dmonski.best_mod.entity.Campaign.allowed(p,p.getMainHandItem())) {
                 var chest = p.getItemBySlot(EquipmentSlot.CHEST);
                 int count = souls(p) + (p.getMainHandItem().is(ModItems.SOULDRINKER) ? 2 : 1);
                 chest.set(ModItems.KILLS_COMPONENT, count);
@@ -70,7 +75,8 @@ public final class DamnedArmor extends Item {
             }
         });
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, source, amount) ->
-                !(source.is(DamageTypeTags.IS_FALL) && victim.getItemBySlot(EquipmentSlot.FEET).is(ModItems.BOOTS)));
+                !(source.is(DamageTypeTags.IS_FALL) && active(victim,EquipmentSlot.FEET) && (victim.getItemBySlot(EquipmentSlot.FEET).is(ModItems.BOOTS)
+                || victim instanceof ServerPlayer p && de.dmonski.best_mod.entity.Legacy.BONE.full(p))));
         ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, base, taken, blocked) -> {
             if (!blocked && taken > 0 && victim instanceof ServerPlayer p && souls(p) >= 100
                     && source.getEntity() instanceof LivingEntity attacker && attacker != p
@@ -110,7 +116,7 @@ public final class DamnedArmor extends Item {
         if (!p.isAlive()) return;
         int count = souls(p);
         boolean set = full(p);
-        boolean plate = p.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.PLATE);
+        boolean plate = active(p,EquipmentSlot.CHEST) && p.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.PLATE);
         int extraHearts = count >= 1000 ? 20 : count >= 500 ? 15 : count >= 250 ? 10 : count >= 50 ? 7 : plate ? 2 : 0;
         bonus(p, Attributes.MAX_HEALTH, HEALTH, extraHearts * 2);
         bonus(p, Attributes.MAX_ABSORPTION, SHIELD, set ? 10 : 0);
@@ -122,11 +128,11 @@ public final class DamnedArmor extends Item {
         updateAppearance(p, stage);
         if (p.tickCount % 10 != 0) return;
         if (plate) buff(p, MobEffects.FIRE_RESISTANCE, 1);
-        if (p.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.CROWN)) {
+        if (active(p,EquipmentSlot.HEAD) && p.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.CROWN)) {
             buff(p, MobEffects.WATER_BREATHING, 1);
             p.removeEffect(MobEffects.BLINDNESS);
         }
-        if (p.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.GREAVES)) {
+        if (active(p,EquipmentSlot.LEGS) && p.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.GREAVES)) {
             buff(p, MobEffects.SPEED, 2);
             buff(p, MobEffects.JUMP_BOOST, 2);
         }

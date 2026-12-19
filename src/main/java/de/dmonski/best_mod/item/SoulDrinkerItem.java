@@ -97,6 +97,7 @@ public class SoulDrinkerItem extends Item {
 
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel world, Entity entity, EquipmentSlot slot) {
+        if (!de.dmonski.best_mod.entity.Campaign.allowed(entity,stack)) return;
         if (entity instanceof ServerPlayer player && hasAscendedUpgrade(stack, ASCENDED_LEVEL_AURA)) {
             WeaponAdvancements.award(player, WeaponAdvancements.SOUL);
         }

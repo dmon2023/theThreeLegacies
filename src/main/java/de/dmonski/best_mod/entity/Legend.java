@@ -29,9 +29,10 @@ public final class Legend {
         return data(level).getBooleanOr(e.id + "_dead", false);
     }
 
-    static int fallen(ServerLevel level) {
+    static int fallen(ServerLevel level, Legacy path) {
+        var tag = data(level);
         int count = 0;
-        for (var e : Element.values()) if (dead(level, e)) count++;
+        for (var e : Element.GUARDIANS) if (e.path()==path && tag.getBooleanOr(e.id+"_dead",false)) count++;
         return count;
     }
 
@@ -45,10 +46,11 @@ public final class Legend {
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
             if (!(entity instanceof Sister sister)) return;
             var e = sister.element;
+            if (!e.guardian()) return;
             var tag = data(level);
             String owner = e.id + "_owner";
             String uuid = entity.getUUID().toString();
-            if (dead(level,e) || !uuid.equals(tag.getStringOr(owner, uuid))) {
+            if (tag.getBooleanOr(e.id+"_dead",false) || !uuid.equals(tag.getStringOr(owner, uuid))) {
                 entity.discard();
                 return;
             }
@@ -60,7 +62,7 @@ public final class Legend {
         ServerChunkEvents.CHUNK_LOAD.register((level, chunk, generated) -> {
             if (!generated || level.dimension() != Level.OVERWORLD) return;
             var tag = data(level);
-            for (var e : Element.values()) {
+            for (var e : Element.SITES) {
                 if (!tag.contains(e.id) || tag.contains(e.id + "_owner")) continue;
                 if (chunk.getPos().contains(BlockPos.of(tag.getLongOr(e.id, 0L)))) {
                     tag.putBoolean(e.id + "_fresh", true);
@@ -71,17 +73,19 @@ public final class Legend {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             var level = server.overworld();
             if (server.getTickCount() % 10 != 0) return;
-            for (var e : Element.values()) plan(level, e);
+            for (var e : Element.SITES) plan(level, e);
             DarkAge.tick(level);
         });
     }
 
     // Only the generation callback grants permission to build. A loaded old chunk
     // can never become an arena, even if it matches the seed and biome.
+    static void prepareThrone(ServerLevel world) { plan(world,Element.MALAKAR); }
+
     private static void plan(ServerLevel level, Element e) {
         var tag = data(level);
-        if (tag.contains(e.id + "_owner") || dead(level,e)) return;
-        var pos = site(level,e);
+        if (tag.contains(e.id + "_owner") || tag.getBooleanOr(e.id+"_dead",false)) return;
+        var pos = tag.contains(e.id) ? BlockPos.of(tag.getLongOr(e.id,0L)) : null;
         if (pos == null) {
             search(level,e,tag);
             return;
@@ -93,7 +97,7 @@ public final class Legend {
             return;
         }
         // Full chunks can become available before their entities have loaded.
-        if (!level.areEntitiesLoaded(ChunkPos.pack(pos))) return;
+        if (e.guardian() && !level.areEntitiesLoaded(ChunkPos.pack(pos))) return;
         if (e == Element.FIRE && !Sanctuary.dryVolcanoSite(level, pos)) {
             tag.remove(e.id);
             tag.remove(e.id + "_fresh");
@@ -101,6 +105,13 @@ public final class Legend {
             return;
         }
         BlockPos center = Sanctuary.build(level, e, pos);
+        if (!e.guardian()) {
+            tag.putLong(e.id,center.asLong());
+            tag.putString(e.id+"_owner","altar");
+            tag.remove(e.id+"_fresh");
+            save(level,tag);
+            return;
+        }
         var boss = e.type.create(level, EntitySpawnReason.STRUCTURE);
         if (boss == null) return;
         boss.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(center));
@@ -124,13 +135,16 @@ public final class Legend {
         for (int i = 0; i < 32; i++) {
             var rng = new Random(level.getSeed() ^ (e.ordinal()+1L)*0x9E3779B97F4A7C15L ^ attempt*7919L);
             double angle = (e.ordinal() + .1 + rng.nextDouble()*.8) * Math.PI / 2;
-            double radius = 1500 + rng.nextInt(2500) + Math.min(12000, attempt / 4);
+            double radius = (e.trial() ? 500 + rng.nextInt(750) : 1500 + rng.nextInt(2500)) + Math.min(12000, attempt / 4);
             var cp = ChunkPos.containing(spawn.offset((int)(radius*Math.cos(angle)),0,(int)(radius*Math.sin(angle))));
             var p = cp.getMiddleBlockPosition(switch(e) {
                 case FIRE -> 80;
                 case WATER -> 35;
                 case WIND -> 245;
                 case EARTH -> -32;
+                case LUMINA,SERAPHIEL,MALAKAR -> 210;
+                case MORDAIN,THORGRIM,KHARUM -> 16;
+                default -> 75;
             });
             tag.putInt(e.id + "_attempt", ++attempt);
             if (!level.getWorldBorder().isWithinBounds(p) || level.hasChunkAt(p)) continue;
@@ -143,6 +157,9 @@ public final class Legend {
                 if (error != null || chunk.isPresent() || level.hasChunkAt(p)) return;
                 var current = data(level);
                 if (current.contains(e.id)) return;
+                for (var other:Element.SITES) {
+                    if (current.contains(other.id) && cp.contains(BlockPos.of(current.getLongOr(other.id,0L)))) return;
+                }
                 current.putLong(e.id, p.asLong());
                 save(level,current);
             }, level.getServer());
@@ -154,10 +171,10 @@ public final class Legend {
     static void defeat(ServerLevel level, Sister sister, ServerPlayer winner) {
         var tag = data(level);
         var e = sister.element;
-        if (dead(level,e) || !sister.getUUID().toString().equals(tag.getStringOr(e.id + "_owner",""))) return;
+        if (tag.getBooleanOr(e.id+"_dead",false) || !sister.getUUID().toString().equals(tag.getStringOr(e.id + "_owner",""))) return;
         tag.putBoolean(e.id + "_dead", true);
         save(level,tag);
-        var reward = new ItemStack(e.relic());
+        var reward = Campaign.relic(level,e);
         // Creative inventory insertion can silently consume an item when full.
         int slot = winner == null ? -1 : winner.getInventory().getFreeSlot();
         if (slot >= 0) {

@@ -5,7 +5,8 @@
 
 ## Drei verbundene Legenden
 
-- [ ] Die Geschichten der drei Waffen und ihrer Rüstungen in einer gemeinsamen Mythologie verbinden.
+- [x] Die Geschichten der drei Waffen und ihrer Rüstungen in [STORY.md](STORY.md) verbinden und die Umsetzung in [ROADMAP.md](ROADMAP.md) planen.
+- [x] Die Mod in „Die drei Vermächtnisse“ umbenennen und Tur Tur unverwundbar machen.
 - [ ] Seelentrinker – Malakar, König der Verdammten, und die vier Schwestern der Elemente. Malakars mögliche Rückkehr weiterentwickeln.
 - [ ] Bluttrinker – Geschichte eines uralten Vampirfürsten und eigene Rüstung für den Speer.
 - [ ] Bonecrusher – Geschichte eines vergessenen Titanen und eigene Rüstung für den Streitkolben.

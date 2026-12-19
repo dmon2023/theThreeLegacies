@@ -1,4 +1,10 @@
-# Best Mod – Minecraft Fabric Mod
+# Die drei Vermächtnisse – Minecraft Fabric Mod
+
+**Neu dabei?** [Zum Spielerguide und zum Rennen um die schwarzen Flügel](SPIELERGUIDE.md)
+
+Seit 1.12.0 heißt Best Mod **Die drei Vermächtnisse**. Die interne Mod-ID bleibt `best_mod`. Ersetze beim Update die bisherige JAR durch `die-drei-vermaechtnisse-1.13.0.jar`, damit nur eine Version geladen wird.
+
+[Die Geschichte](STORY.md) verbindet die drei Waffen. Die [Roadmap](ROADMAP.md) trennt den spielbaren Stand von den geplanten Pfaden und Spielregeln.
 
 > **Vor jedem Release die Mod-Version hochzählen!**
 > Erhöhe `mod_version` in [gradle.properties](gradle.properties), bevor du die JAR baust.
@@ -18,17 +24,26 @@
 
 ### Scheinriese
 
-In der Wüste erscheint selten ein friedlicher Wanderer, der gelegentlich „Tur Tur!“ ruft.
+Seit 1.13.0 erscheint Tur Tur in der Oberwelt zwischen **18 und 6 Uhr** bei Spielern in der Wüste. Alle fünf Sekunden sucht er eine freie Stelle unter offenem Himmel in 30 bis 60 Blöcken Entfernung. Seine Ankunft kündigen eine Nachricht und sein Ruf an. Bei Sonnenaufgang verabschiedet er sich in goldenen Partikeln.
+
+Spieler im Umkreis von 150 Blöcken teilen sich die Begegnung. Weiter entfernte Gruppen können Tur Tur gleichzeitig treffen. Alte Spielstände brauchen keinen Neustart der Weltgenerierung.
+
 Seit Version 1.5.0 trägt er einen breiten Strohhut und blaue Kleidung. Sein langer weißer Flechtbart schwingt beim Gehen mit.
 Aus 64 Blöcken Entfernung wirkt er etwa 16 Blöcke groß. Je näher du kommst, desto kleiner erscheint er.
 Bei höchstens vier Blöcken Abstand hat er normale Größe. Jeder Spieler sieht ihn aus seiner eigenen Perspektive.
 
 Seit Version 1.6.0 erhalten alle Spieler im Umkreis von **8 Blöcken** Regeneration II, Sättigung II und Widerstand II. Die Aura wirkt alle 1,25 Sekunden. Sättigung wirkt sofort, die beiden anderen Effekte halten nach dem Verlassen der Aura noch bis zu 2,5 Sekunden an. Zuschauer sind ausgenommen.
 
-Pro Spielstand kann nur ein Scheinriese gleichzeitig existieren. Auch wenn sein Chunk entladen wird, bleibt sein Platz reserviert.
-Nach seinem Tod kann wieder einer erscheinen.
+Seit 1.12.0 ist Tur Tur unverwundbar. Das gilt auch für bereits vorhandene Scheinriesen.
 
-Zum Testen mit aktivierten Cheats kannst du ihn mit `/summon best_mod:scheinriese` beschwören, sofern noch keiner existiert.
+#### Laterne des Wanderers
+
+Sprich Tur Tur mit Rechtsklick an. Jeder Spieler erhält einmal eine goldene Laterne. Bei vollem Inventar kannst du nach dem Freiräumen eines Platzes erneut mit ihm sprechen. Für die Steintafel brauchst du einen weiteren Platz.
+
+Mit Rechtsklick auf die Laterne rufst du Tur Tur einmal pro Nacht in jedem Biom der Oberwelt. Die Laterne bleibt erhalten und ist nicht craftbar. Der Besuch dauert fünf Spielminuten, auch über Sonnenaufgang hinaus. Ist er bereits in der Nähe, nennt die Laterne seine Koordinaten. Ein fehlgeschlagener Ruf verbraucht die Gelegenheit für diese Nacht nicht.
+
+Zum Testen mit Cheats eignen sich `/time set night`, `/summon best_mod:scheinriese` und `/give @s best_mod:wanderer_lantern`.
+
 ### Seelentrinker – das Schwert
 
 Der Seelentrinker ist ein unzerbrechliches Netheritschwert. Mit jedem besiegten Gegner sammelt es eine Seele. Je fünf Seelen erhöhen den Angriffsschaden um einen Punkt.

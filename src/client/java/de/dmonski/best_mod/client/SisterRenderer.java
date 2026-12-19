@@ -12,7 +12,7 @@ public final class SisterRenderer extends MobRenderer<Sister,SisterRenderer.Stat
     private final Identifier texture;
 
     SisterRenderer(EntityRendererProvider.Context context, Element element) {
-        super(context,new Body(element),.75f);
+        super(context,new Body(element.style()),.75f);
         texture=Identifier.fromNamespaceAndPath("best_mod","textures/entity/"+element.id+".png");
     }
 
@@ -58,6 +58,7 @@ public final class SisterRenderer extends MobRenderer<Sister,SisterRenderer.Stat
                         case WATER -> 4+i;
                         case EARTH -> 3+(i%2)*4;
                         case WIND -> 5+i;
+                        default -> 4+i;
                     };
                     crown.texOffs(0,90).addBox(side*(1+2*i)-1,-9-length,-7,2,length,2);
                 }

@@ -49,6 +49,7 @@ public final class Bonecrusher extends MaceItem {
 
     @Override
     public void inventoryTick(ItemStack s, ServerLevel level, Entity owner, EquipmentSlot slot) {
+        if (!de.dmonski.best_mod.entity.Campaign.allowed(owner,s)) return;
         int n = power(s);
         if (n < 5) return;
         var registry = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);

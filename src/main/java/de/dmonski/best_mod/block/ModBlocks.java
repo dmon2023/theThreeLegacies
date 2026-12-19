@@ -30,8 +30,8 @@ public class ModBlocks {
             new TintedParticleLeavesBlock(0.01f, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Best_mod.MOD_ID, "lemon_leaves")))));
 
     public static final Block LEMON_SAPLING = registerBlock("lemon_sapling",
-            new SaplingBlock(new TreeGrower(WeightedList.of(ModConfiguredFeatures.LEMON_KEY), WeightedList.of(), WeightedList.of(), ModConfiguredFeatures.LEMON_KEY),
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Best_mod.MOD_ID, "lemon_sapling")))) {});
+            new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).setId(
+                    ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Best_mod.MOD_ID, "lemon_sapling")))));
 
     private static Block registerBlock(String name, Block block) {
         registerBlockItem(name, block);
@@ -46,10 +46,5 @@ public class ModBlocks {
     public static void registerModBlocks() {
         Best_mod.LOGGER.info("Registering Mod Blocks for " + Best_mod.MOD_ID);
 
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> {
-            content.accept(LEMON_LOG);
-            content.accept(LEMON_LEAVES);
-            content.accept(LEMON_SAPLING);
-        });
     }
 }

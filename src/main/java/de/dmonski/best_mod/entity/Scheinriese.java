@@ -1,14 +1,15 @@
 package de.dmonski.best_mod.entity;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.Identifier;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
@@ -16,7 +17,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 public class Scheinriese extends WanderingTrader {
-    private static final Identifier OWNER = Identifier.fromNamespaceAndPath("best_mod", "scheinriese");
+    private long visitEnd = -1;
+    private int fading;
 
     public Scheinriese(EntityType<? extends WanderingTrader> type, Level level) {
         super(type, level);
@@ -24,13 +26,28 @@ public class Scheinriese extends WanderingTrader {
     }
 
     private static final int AURA_RADIUS = 8;
+
+    @Override
+    public boolean isInvulnerableTo(ServerLevel level, DamageSource source) {
+        return true;
+    }
+
+    @Override public boolean fireImmune() { return true; }
+
     // Regeneration II heals every 25 ticks. Refresh on that same cadence.
     private static final int AURA_INTERVAL = 25;
 
     @Override
     public void tick() {
         super.tick();
-        if (!(level() instanceof ServerLevel server) || !isAlive() || tickCount % AURA_INTERVAL != 0) return;
+        if (!(level() instanceof ServerLevel server) || !isAlive()) return;
+        boolean expired = visitEnd >= 0 ? server.getLevelData().getGameTime() >= visitEnd
+                : server.dimension() != Level.OVERWORLD || !WandererVisits.night(server.getOverworldClockTime());
+        if (expired || fading > 0) {
+            depart(server);
+            return;
+        }
+        if (tickCount % AURA_INTERVAL != 0) return;
 
         for (Player player : server.players()) {
             if (!player.isAlive() || player.isSpectator() || distanceToSqr(player) > AURA_RADIUS * AURA_RADIUS) continue;
@@ -42,35 +59,38 @@ public class Scheinriese extends WanderingTrader {
         }
     }
 
-    static boolean exists(ServerLevel level) {
-        return level.getServer().getCommandStorage().get(OWNER).contains("uuid");
+    void visitUntil(long time) { visitEnd = time; }
+
+    @Override public boolean canUsePortal(boolean passengers) { return false; }
+
+    // Desert encounters are local to loaded chunks. Lantern visits keep their absolute deadline.
+    @Override public boolean shouldBeSaved() { return visitEnd >= 0 && fading == 0 && super.shouldBeSaved(); }
+
+    @Override protected void addAdditionalSaveData(ValueOutput out) {
+        super.addAdditionalSaveData(out);
+        out.putLong("VisitEnd",visitEnd);
     }
 
-    static void registerUniqueness() {
-        ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
-            if (!(entity instanceof Scheinriese)) return;
-            var storage = level.getServer().getCommandStorage();
-            String uuid = entity.getUUID().toString();
-            if (!exists(level)) {
-                var tag = new CompoundTag();
-                tag.putString("uuid", uuid);
-                storage.set(OWNER, tag);
-            } else if (!uuid.equals(storage.get(OWNER).getStringOr("uuid", ""))) {
-                entity.discard();
-            }
-        });
+    @Override protected void readAdditionalSaveData(ValueInput in) {
+        super.readAdditionalSaveData(in);
+        visitEnd = in.getLongOr("VisitEnd",-1);
     }
 
-    @Override
-    public void remove(RemovalReason reason) {
-        // Unloading a chunk or changing dimensions keeps the reservation.
-        if (reason.shouldDestroy() && level() instanceof ServerLevel level) {
-            var storage = level.getServer().getCommandStorage();
-            if (getUUID().toString().equals(storage.get(OWNER).getStringOr("uuid", ""))) {
-                storage.set(OWNER, new CompoundTag());
+    private void depart(ServerLevel server) {
+        if (fading == 0) {
+            setNoAi(true);
+            for (var player : server.players()) {
+                if (distanceToSqr(player) <= 100*100)
+                    player.sendSystemMessage(Component.translatable(visitEnd < 0 ? "wanderer.dawn" : "wanderer.farewell"));
             }
         }
-        super.remove(reason);
+        if (fading % 2 == 0) {
+            server.sendParticles(WandererVisits.GOLD,getX(),getY(fading/40.0),getZ(),8,.35,.3,.35,.035);
+        }
+        if (++fading >= 40) {
+            server.sendParticles(WandererVisits.GOLD,getX(),getY(.5),getZ(),55,.5,.75,.5,.07);
+            discard();
+        }
     }
 
     @Override
@@ -82,8 +102,10 @@ public class Scheinriese extends WanderingTrader {
     }
 
     @Override public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)
-            de.dmonski.best_mod.item.DamnedCompass.guide(serverPlayer);
+        if (fading == 0 && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+            WandererVisits.gift(serverPlayer);
+            Campaign.guide(serverPlayer);
+        }
         return InteractionResult.SUCCESS;
     }
     @Override public int getAmbientSoundInterval() { return 600; }

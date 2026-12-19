@@ -49,6 +49,7 @@ public class LemonBombEntity extends ThrowableItemProjectile {
 
     @Override
     public void tick() {
+        if (!level().isClientSide()) { discard(); return; }
         if (phase < 0 && !(level().isClientSide() && isNoGravity() && getItem().is(ModItems.LEMON_NUKE))) {
             super.tick();
             return;

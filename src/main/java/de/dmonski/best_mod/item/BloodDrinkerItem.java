@@ -54,6 +54,7 @@ public final class BloodDrinkerItem extends Item {
 
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel world, Entity entity, EquipmentSlot slot) {
+        if (!de.dmonski.best_mod.entity.Campaign.allowed(entity,stack)) return;
         super.inventoryTick(stack, world, entity, slot);
         if (!(entity instanceof ServerPlayer player)) return;
         ensureEnchantments(stack, player);

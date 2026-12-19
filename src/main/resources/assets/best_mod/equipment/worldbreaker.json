@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "best_mod:worldbreaker"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "best_mod:worldbreaker"
+      }
+    ]
+  }
+}
