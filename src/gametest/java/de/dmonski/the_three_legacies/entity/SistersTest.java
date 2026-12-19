@@ -13,6 +13,44 @@ import de.dmonski.the_three_legacies.item.ModItems;
 
 public class SistersTest {
     @GameTest
+    public void soulSmash(GameTestHelper test) {
+        var p=test.makeMockServerPlayerInLevel();
+        var state=Campaign.state(p);
+        state.putString("path",Legacy.SOUL.id);
+        Campaign.save(p,state);
+        var sword=new ItemStack(ModItems.SOULDRINKER);
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,sword);
+        var target=test.spawn(net.minecraft.world.entity.EntityTypes.IRON_GOLEM,1,1,1);
+        p.setPos(target.position().add(1,0,0));
+        var hit=p.damageSources().playerAttack(p);
+        p.fallDistance=5;
+        sword.set(ModItems.KILLS_COMPONENT,19);
+        test.assertTrue(ModItems.SOULDRINKER.getAttackDamageBonus(target,8,hit)==0,"No smash before 20");
+        sword.set(ModItems.KILLS_COMPONENT,20);
+        for (var pair:new double[][]{{0,0},{1.5,0},{2,8},{3,12},{5,16},{8,22},{10,24}}) {
+            p.fallDistance=pair[0];
+            test.assertTrue(ModItems.SOULDRINKER.getAttackDamageBonus(target,8,hit)==pair[1],"Fall bonus at "+pair[0]);
+        }
+        float before=target.getHealth();
+        p.attack(target);
+        test.assertTrue(before-target.getHealth()>=24,"Real sword hit includes fall bonus");
+        test.assertTrue(p.fallDistance==0,"Hit consumes the fall");
+        sword.set(ModItems.KILLS_COMPONENT,0);
+        sword.set(ModItems.ASCENSIONS_COMPONENT,1);
+        p.fallDistance=5;
+        test.assertTrue(ModItems.SOULDRINKER.getAttackDamageBonus(target,8,hit)==16,"Ascension keeps smash");
+        sword.enchant(p.level().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getOrThrow(net.minecraft.world.item.enchantment.Enchantments.DENSITY),10);
+        float enchanted=ModItems.SOULDRINKER.getAttackDamageBonus(target,8,hit);
+        test.assertTrue(enchanted>16 && enchanted==Items.MACE.getAttackDamageBonus(target,8,hit),"Density applies once");
+        state=Campaign.state(p);
+        state.putString("path",Legacy.BLOOD.id);
+        Campaign.save(p,state);
+        test.assertTrue(ModItems.SOULDRINKER.getAttackDamageBonus(target,8,hit)==0,"Foreign path blocked");
+        test.succeed();
+    }
+
+    @GameTest
     public void balance(GameTestHelper test) throws ReflectiveOperationException {
         var attacker=test.makeMockServerPlayerInLevel();
         var victim=test.makeMockServerPlayerInLevel();

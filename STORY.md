@@ -1,6 +1,6 @@
 # Die drei Vermächtnisse
 
-*Die Geschichte hinter Seelentrinker, Bluttrinker und Bonecrusher*
+*Die Geschichte hinter Seelentrinker, Bluttrinker und Bonecrusher · Kampagne 1.16.1*
 
 > Am Morgen nach dem großen Krieg ging Tur Tur über das Schlachtfeld. Er zählte zwölf Spuren, die von den Gräbern fortführten. Dann entdeckte er drei weitere. Sie führten zu den Betten der Schlafenden.
 
@@ -31,7 +31,7 @@ Sieben Tage und sieben Nächte kämpften die Schwestern gegen den König der Ver
 | Aelyra, Schwester des Windes | Wolkenfestung | Stiefel |
 | Terrana, Schwester der Erde | Kristallheiligtum | Beinschutz |
 
-Die Schwestern ließen ihre Warnung in Stein schlagen. Die [Legende der vier Schwestern](Schwestern_der_Elemente.md) erzählt, was geschehen soll, wenn sich die Fragmente wieder vereinen.
+Die Schwestern ließen ihre Warnung in Stein schlagen. Wer den Pfad der Seele wählt, kann ihre Prophezeiung auf der Steintafel lesen.
 
 ### Valdrian und der Orden der Morgenröte
 
@@ -59,43 +59,51 @@ Die zwölf nahmen die Rüstungen an sich. Die Waffen vertrauten sie dreien an, d
 
 ## Der erste Traum
 
-Du stehst auf einer Brücke. Unter dir fließt schwarzes Wasser. Drei Gestalten warten auf der anderen Seite. Jede kennt deinen Namen.
+Als du zum ersten Mal einschläfst, findest du den Weg zurück zu jener Brücke. Unter dir fließt schwarzes Wasser. Drei Gestalten warten auf der anderen Seite. Jede kennt deinen Namen.
 
 **Malakar** hebt eine Hand. Aus dem Wasser antwortet eine Stimme, die du seit Jahren vermisst.
 
-> „Sag mir, wen du zurückholen willst.“
+> „Gib mir die Toten. Ich gebe dir die Welt.“
 
 **Valdrian** legt zwei Finger an dein Handgelenk. Dein Herz schlägt einmal. Dann hörst du es überall im Tal.
 
-> „So viele Leben. Warum solltest du nur eines haben?“
+> „Trinke. Die Nacht wird dir gehören.“
 
 **Gorath** legt den Hammer vor dir ab. Ein Riss läuft bis zum Horizont.
 
-> „Zeig mir, was dir im Weg steht.“
+> „Heb die Faust. Berge werden knien.“
 
-Du kannst **Seele**, **Blut** oder **Knochen** wählen. Oder du drehst dich um und gehst. Hinter dir steht eine vierte Gestalt. Sie nimmt ihren Strohhut ab und macht dir Platz.
+Du kannst **Seele**, **Blut** oder **Knochen** wählen. Oder du wählst **Freiheit**, drehst dich um und gehst. Hinter dir steht eine vierte Gestalt. Sie nimmt ihren Strohhut ab und macht dir Platz. Als du erwachst, liegt dir die vierte Antwort noch auf der Zunge.
+
+> „Ich schulde euch nichts.“
 
 ## Die erste Mission
 
-Wer ein Angebot annimmt, findet beim Erwachen neben dem Bett eine Steintafel. Auf ihrer Rückseite steht eine Aufgabe in der eigenen Handschrift.
+Wer beim Erwachen eine der drei Stimmen wählt, erhält eine Steintafel. Auf ihrer Rückseite steht eine Aufgabe in der eigenen Handschrift.
 
-### Seele · Das flüsternde Grab
+### Seele · Die Flüsternde Krypta
 
-Sammle 50 Seelen von Untoten. Folge ihrem Flüstern in die vergessene Krypta und entzünde vier Seelenfeuer. **Mordain**, Malakars letzte Wache, bewacht das Schwert im Altar. Wenn du ihn besiegst und den Seelentrinker herausziehst, hörst du zum ersten Mal, wie eine Seele um ihre Freiheit bittet.
+Mit jedem Untoten, den du besiegst, ritzt sich ein Name in den Stein. Beim fünfzigsten hörst du den Chor auch im Schlaf. Er führt dich hinab in die **Flüsternde Krypta**.
 
-### Blut · Der erste Blutmond
+Du berührst mit der Tafel die vier Felder aus Seelenerde. Eines nach dem anderen brennt blau. Als der Stein den Altar in der Mitte berührt, tritt **Mordain**, Malakars letzte Wache, zwischen dich und das Schwert. Erst nach seinem Fall antwortet der Altar auf die nächste Berührung. Du ziehst **Seelentrinker** heraus und hörst zum ersten Mal, wie eine Seele um ihre Freiheit bittet.
 
-Sammle 30 Tropfen Blutessenz von feindlichen Kreaturen. Fülle bei Vollmond den Kelch in der verlassenen Kathedrale. **Seraphina**, die erste Vampirin, tritt aus dem Schatten des Altars. Sie war die Erste, der Valdrian mit seinem Blut das Leben rettete. Nach ihrem Fall ragt die Spitze des Bluttrinkers aus dem Kelch.
+### Blut · Der Kelch des Blutmonds
 
-### Knochen · Das Herz des Titanen
+Dreißig feindliche Monster hast du erschlagen. Dreißig rote Tropfen glänzen auf der Tafel. Am **Kelch des Blutmonds** wartest du, bis der volle Mond über dem Rand des Kessels steht. Als du den Kelch mit der Tafel berührst, verschwinden die Tropfen im Dunkel.
 
-Sammle 64 uralte Knochen von Skeletten. Setze sie in die vier Runensteine am Grab des Titanen ein. **Kharum**, der letzte Schmied, wartet am Amboss. Er hat Bonecrusher einst geschmiedet und seine rechte Hand geopfert, um ihn wieder zu versiegeln. Wenn der Amboss birst, bewegt sich tief unter dir etwas im Schlaf.
+**Seraphina**, die erste Vampirin, tritt aus dem Schatten. Sie war die Erste, der Valdrian mit seinem Blut das Leben rettete. Als sie fällt, ragt eine Speerspitze aus dem Kelch. Du legst die Tafel noch einmal an den Rand und nimmst **Bluttrinker** an dich.
+
+### Knochen · Der Amboss des Titanen
+
+Für jedes besiegte Skelett erscheint das Zeichen eines uralten Knochens. Beim vierundsechzigsten führt dich die Tafel zum **Amboss des Titanen**. Du berührst mit ihr vier gemeißelte Tuffsteine und zuletzt den Amboss. Ein Hammerschlag fährt durch die Tiefe.
+
+**Kharum**, der letzte Schmied, wartet dort. Er hat Bonecrusher einst geschmiedet und seine rechte Hand geopfert, um ihn wieder zu versiegeln. Nach dem Kampf legst du die Tafel erneut auf den Amboss. Als sich **Bonecrusher** löst, bewegt sich tief unter dir etwas im Schlaf.
 
 ## Der Splitter des Vergessens
 
-Lege eine Echoscherbe und einen Netherstern auf den Altar. Sobald das Licht des Sterns erlischt, hörst du aus dem Glas die Antwort, die du damals auf der Brücke gegeben hast.
+Du hältst eine Echoscherbe in der Haupthand und einen Netherstern in der anderen. Als du mit der Scherbe den Zaubertisch berührst, erlischt das Licht des Sterns. Aus dem **Splitter des Vergessens** hörst du die Antwort, die du damals auf der Brücke gegeben hast.
 
-Tur Tur hält den Splitter gegen seine Laterne.
+Du suchst Tur Tur auf und reichst ihm den Splitter. Er hält ihn gegen seine Laterne.
 
 > „Du fragst dich, was du vergessen wirst? Gar nichts. Die Stimme, die dich damals gerufen hat, wird für einen Augenblick deinen Namen vergessen. Das reicht, um noch einmal zu wählen.“
 
@@ -107,12 +115,14 @@ Kehrst du eines Tages zu deinem alten Pfad zurück, steht auf deiner Steintafel 
 
 Die Geschwister haben in derselben Nacht viele Menschen besucht. Selbst wer dieselbe Stimme gehört hat, kann dir die Krone streitig machen. Jeder Hüter bewacht genau ein Stück. Wer es verliert, muss es zurückerobern, ertauschen oder den Besitzer überzeugen, es freiwillig herzugeben.
 
-Sobald jemand die Waffe seines aktiven Pfades führt, alle vier zugehörigen Rüstungsteile trägt und 1.000 Essenzen dieses Pfades gesammelt hat, erwacht das erste Vermächtnis. Die ganze Welt erfährt, wer gewonnen hat.
+Die Essenzen ruhen im Brustpanzer. Wer ihn dir abnimmt, erbt jede einzelne davon.
+
+Das erste Vermächtnis erwacht, sobald jemand alle vier Teile des eigenen Pfades trägt, die passende Waffe im Inventar hat und im Brustpanzer mindestens 1.000 Essenzen vereint. Die ganze Welt erfährt, wer gewonnen hat.
 
 | Erster Sieger | Zeitalter | Was sich verändert |
 | --- | --- | --- |
 | Seelenfürst | Zerstörung | Verdammte Ritter und Seelenjäger durchstreifen die Nacht. Dörfer fürchten den Träger. |
-| Vampirfürst | Ewige Nacht | Die Tage werden kürzer. Bei Blutmond verlassen Vampire ihre Grüfte. |
+| Vampirfürst | Ewige Nacht | Die Tage werden kürzer. Vampire jagen nachts. Bei Blutmond kommen sie häufiger. |
 | Urtitan | Titanen | Die Erde bebt. Knochenriesen steigen aus den Spalten empor. |
 
 Die übrigen Vermächtnisse können weiterhin erwachen. Wer allein spielt, kann nacheinander alle drei Stimmen erhören. Die Welt erinnert sich, welche zuerst geantwortet hat.
@@ -129,22 +139,28 @@ Er dreht seine Laterne um. In ihren Boden sind vier Zeichen geritzt. Eine Seele,
 
 > „Die drei erzählen dir immer nur, was sie dir geben können. Frag sie einmal, was sie von dir brauchen.“
 
-Damit öffnet sich der geheime **Pfad des Gleichgewichts**. Tur Tur kennt den Weg zu den zwölf Hütern. Vielleicht gelingt es dir, ihren Eid zu erfüllen, selbst wenn ihre Wachen längst gefallen sind.
+Damit öffnet sich der geheime **Pfad des Gleichgewichts**. Du lauschst am Vulkan von Ignara, in der Kathedrale des Lichts von Aurelius, in Thorgrims Zwergenfestung und in Chronos’ Tempel der Zeit. Auch wo die Wache längst gefallen ist, antwortet der Stein.
+
+Erst als du alle vier Stimmen kennst, erkennst du das Geräusch. Es ist der Herzschlag der Menschen, die damals über die Brücke liefen. Von nun an heilen in deiner Nähe die Wunden derer, die neben dir gehen, solange du der Freiheit treu bleibst.
 
 ## Der Thron der Ewigkeit
 
-Wenn alle drei Vermächtnisse erwacht sind, erscheint auf jeder Steintafel dieselbe letzte Zeile.
+Als das dritte Vermächtnis erwacht, hebt Tur Tur die Laterne. Auf deiner Tafel erscheinen drei Worte.
 
-> „Bringt uns über die Brücke.“
+> „Zum Thron“
 
-Das Portal öffnet sich. Auf der anderen Seite steht ein einziger Thron. In seiner Lehne stecken drei leere Fassungen. Wer die Waffen hineinlegt, sieht im schwarzen Wasser zum ersten Mal, wer während all der Kämpfe hinter ihm stand.
+Du berührst die Schrift. Für einen Augenblick riecht die Wüstenluft nach kaltem Flusswasser. Dann stehst du hoch über der Welt vor einem einzigen Thron. In seiner Lehne spiegeln sich drei Gesichter.
 
 Malakar. Valdrian. Gorath.
 
-Die Geschwister brauchten lebende Hände, um ihre Siegel zu brechen. Nun liegt die Entscheidung bei euch. Kämpft ihr um den Thron, oder stellt ihr euch gemeinsam den dreien, die euch bis hierher geführt haben?
+Die Brüder brauchten lebende Hände, um ihre Siegel zu brechen. Jetzt genügt die erste Antwort am Thron, um das Schicksal aller zu bestimmen.
+
+**Thron beanspruchen.** Gorath stellt sich vor die Stufen. Wer ihm den letzten Schlag versetzt, herrscht. Als sich die Krone senkt, hörst du aus der Tiefe das Knarren der alten Brücke. Das erste Zeitalter dauert an.
+
+**Widerstand leisten.** Zuerst kommt Malakar. Als sein Heer verstummt, tritt Valdrian aus dem Schatten. Zuletzt hebt Gorath den Hammer. Wenn auch er fällt, enden die neuen Heimsuchungen. Die Welt erinnert sich noch daran, wer das erste Zeitalter eingeläutet hat.
 
 Am anderen Ende der Brücke wartet Tur Tur. Diesmal hält er die Laterne so tief, dass ihr den vierten Pfeiler sehen könnt.
 
 ---
 
-Der [Entwicklungsplan](ROADMAP.md) zeigt, welche Kapitel bereits spielbar sind.
+[Zum Spielerguide](SPIELERGUIDE.md) · [Spielregeln und Werte](README.md) · [Roadmap](ROADMAP.md)

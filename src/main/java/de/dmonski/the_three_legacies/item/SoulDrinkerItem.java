@@ -30,7 +30,7 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -154,6 +154,18 @@ public class SoulDrinkerItem extends Item {
     }
 
     @Override
+    public float getAttackDamageBonus(Entity target, float damage, DamageSource source) {
+        if (!(source.getDirectEntity() instanceof LivingEntity attacker)) return 0;
+        ItemStack weapon = attacker.getWeaponItem();
+        if (!weapon.is(this) || !hasUpgrade(weapon, LEVEL_MACE_SMASH)
+                || !de.dmonski.the_three_legacies.entity.Campaign.allowed(attacker, weapon)) return 0;
+
+        // Vanilla reads fall distance and enchantments from the actual weapon.
+        // Keep this in the original hit so armor and duel limits apply once.
+        return Items.MACE.getAttackDamageBonus(target, damage, source);
+    }
+
+    @Override
     public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         if (hasUpgrade(stack, LEVEL_SHIELD_BREAK) && target instanceof Player targetPlayer && targetPlayer.isBlocking()) {
             targetPlayer.getCooldowns().addCooldown(targetPlayer.getUseItem(), 100);
@@ -202,28 +214,6 @@ public class SoulDrinkerItem extends Item {
 
     private static int getEffectiveUpgradeLevel(ItemStack stack) {
         return getKills(stack) + getAscensions(stack) * LEVEL_ASCEND;
-    }
-
-    private static float getMaceSmashDamage(Entity target, DamageSource damageSource, LivingEntity attacker) {
-        if (!MaceItem.canSmashAttack(attacker)) {
-            return 0.0F;
-        }
-
-        float fallDistance = (float) attacker.fallDistance;
-        float smashDamage;
-        if (fallDistance <= 3.0F) {
-            smashDamage = 4.0F * fallDistance;
-        } else if (fallDistance <= 8.0F) {
-            smashDamage = 12.0F + 2.0F * (fallDistance - 3.0F);
-        } else {
-            smashDamage = 22.0F + fallDistance - 8.0F;
-        }
-
-        if (attacker.level() instanceof ServerLevel serverWorld) {
-            smashDamage += EnchantmentHelper.modifyFallBasedDamage(serverWorld, attacker.getWeaponItem(), target, damageSource, 0.0F) * fallDistance;
-        }
-
-        return smashDamage;
     }
 
     private static void appendUpgradeTooltip(java.util.function.Consumer<Component> tooltip, int kills) {

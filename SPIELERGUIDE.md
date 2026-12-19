@@ -2,7 +2,7 @@
 
 ## Zwölf Hüter. Drei Vermächtnisse. Wer von euch schreibt Geschichte?
 
-*Spielerguide für Version 1.16.0 · Minecraft Java 26.4.1 · Fabric*
+*Spielerguide für Version 1.16.1 · Minecraft Java 26.4.1 · Fabric*
 
 Dein bester Freund hat gerade einen halben Ozean durchquert, um dir im Kampf gegen Nerith zu helfen. Er hat dir seinen letzten Trank der Wasseratmung gegeben. Jetzt hat die Hüterin noch drei Herzen.
 
@@ -12,39 +12,15 @@ Und dein bester Freund holt mit dem Streitkolben aus.
 
 Willkommen bei *Die drei Vermächtnisse*.
 
-> **Dein erstes Ziel ist ein Bett.** Beim Aufwachen sprechen drei Stimmen zu dir. Du darfst auch alle drei abblitzen lassen.
+> **Dein erstes Ziel ist ein Bett.** Nach deinem ersten Schlaf liest du die Worte von Malakar, Valdrian und Gorath. Wähle Seele, Blut, Knochen oder Freiheit und bestätige. Menü geschlossen? Mit `/legacy` kommst du zurück.
 
 ## Das Rennen um die Welt
 
-**Wer zuerst seine Waffe im Inventar hat, alle vier Teile seines Sets trägt und 1.000 Essenzen auf dem Brustpanzer hat, gewinnt.** Der Server verkündet den Sieger. Ab jetzt lebt ihr alle mit den Folgen.
+**Wer zuerst alle vier Teile des aktiven Pfades trägt, die passende Waffe im Inventar hat und mindestens 1.000 Essenzen im Brustpanzer vereint, gewinnt.** Der Server verkündet den Sieger. Ab jetzt lebt ihr alle mit den Folgen.
 
 Ihr dürft denselben Pfad wählen. Aber jeder Hüter hinterlässt in dieser Welt genau ein Teil. Klärt vor dem Start, ob PvP erlaubt ist. Sonst wird plötzlich interessant, was jemand für ein Paar Stiefel zahlen würde. Beim Tod gelten die normalen Inventarregeln.
 
-Öffne die **Steintafel** mit Rechtsklick oder tippe `/legacy`. Dort siehst du deinen nächsten Schritt und wie viele Hüter auf jedem Pfad gefallen sind. Wer welchen Pfad gewählt hat, verrät die Tafel vor dem ersten Abschluss nicht.
-
-## Deine erste Waffe verdient man sich
-
-| Pfad | Jagd | Ritual mit der Steintafel | Deine Beute |
-| --- | --- | --- | --- |
-| Seele | 50 Untote | In der Krypta vier Seelenböden berühren, dann den Altar. Besiege Mordain. | Seelentrinker |
-| Blut | 30 feindliche Monster | Bei Vollmond nachts den Kessel berühren. Besiege Seraphina. | Bluttrinker |
-| Knochen | 64 Skelette | Vier gemeißelte Tuffsteine berühren, dann den Amboss. Besiege Kharum. | Bonecrusher |
-
-Nimm die Tafel in die Haupthand. Die vier Siegel liegen jeweils vier Blöcke von der Mitte entfernt. **Nach dem Sieg erneut mit der Tafel auf die Mitte rechtsklicken.** Die Waffe gibt es einmal pro Spieler und Pfad. Deine Jagd zählt für den Auftrag. Die 1.000 Essenzen sammelst du später mit der Rüstung.
-
-## 🏮 Folge dem Lachen
-
-Zwischen **18 und 6 Uhr** erscheint in der Wüste ein Mann mit Strohhut. Er ist ungefähr so groß wie ein vierstöckiges Haus. Geh ruhig näher. Du wirst sehen.
-
-1. Schau dich unter freiem Himmel um. **Tur Tur** erscheint etwa 30 bis 60 Blöcke entfernt. Achte auf seinen Ruf und die Nachricht im Chat.
-2. Sprich ihn mit **Rechtsklick** an. Er gibt dir Hinweise zu deinem Pfad und ersetzt verlorene Steintafeln.
-3. Beim ersten Gespräch bekommst du außerdem die **Laterne des Wanderers**. Damit kannst du Tur Tur einmal pro Nacht für fünf Minuten an deine Seite rufen, überall in der Oberwelt.
-
-Bleib kurz bei ihm, wenn du angeschlagen bist. Im Umkreis von acht Blöcken bekommst du Regeneration, Sättigung und Widerstand. Bei Sonnenaufgang verabschiedet sich der Wüstenwanderer. Hast du ihn mit der Laterne gerufen, bleibt er die vollen fünf Minuten.
-
-### Falscher Traum?
-
-Nimm eine **Echoscherbe in die Haupthand** und einen **Netherstern in die Zweithand**. Rechtsklick auf einen Zaubertisch schmiedet einen Splitter des Vergessens. Halte ihn beim Gespräch mit Tur Tur. Erst wenn der Wechsel klappt, ist der Splitter weg. Dein alter Fortschritt wartet auf dich. Fremde Waffen und Rüstungen kannst du weitergeben, ihre Kräfte bleiben dir verschlossen.
+Bei Seele, Blut oder Knochen bekommst du eine **Steintafel** direkt ins Inventar. Bei Freiheit kannst du später eine von Tur Tur bekommen. Öffne die Tafel mit Rechtsklick oder tippe `/legacy`. Dort siehst du deinen nächsten Schritt und wie viele Hüter auf jedem Pfad gefallen sind. Wer welchen Pfad gewählt hat, verrät die Tafel vor dem ersten Abschluss nicht.
 
 ## Wohin jetzt?
 
@@ -56,11 +32,41 @@ Für den **Kompass der Verdammten** brauchst du einen normalen Kompass und vier 
 | Echoscherbe | Kompass | Echoscherbe |
 | – | Echoscherbe | – |
 
-Die Nadel zeigt in der Oberwelt zuerst zur offenen Waffenprüfung, danach zum nächsten lebenden Hüter deines Pfades. **Rechtsklick** zeigt Name und Koordinaten. Mit **Schleichen + Rechtsklick** wechselst du das Ziel. In älteren Welten kann die Reise länger dauern, denn die Heiligtümer entstehen nur in neu erkundeten Gebieten.
+Im Automatikmodus zeigt die Nadel in der Oberwelt zuerst zur offenen Waffenprüfung, danach zum nächsten lebenden Hüter deines Pfades. **Rechtsklick** zeigt Name und Koordinaten. Mit **Schleichen + Rechtsklick** wechselst du das Ziel. Die Heiligtümer entstehen nur in neu generierten Gebieten. Auch ohne Kompass zeigt die Tafel das nächste Ziel, sobald es feststeht.
 
-## 🔥 Wen forderst du zuerst heraus?
+## So verdienst du dir deine Waffe
 
-Die Schwestern lassen dich in Ruhe, bis du angreifst. Hör dir ihre Warnung an. Dann wirf einen Blick auf den Rückweg.
+Deine legendäre Waffe bekommst du bei der Prüfung. Jage mit deiner normalen Ausrüstung, bis deine Tafel genug Siege anzeigt. Die Seelen, Blutessenzen und uralten Knochen für die Prüfung zählt sie automatisch. Du brauchst dafür keinen Platz in der Truhe.
+
+| Pfad | Jagd | Ritual mit der Steintafel | Deine Beute |
+| --- | --- | --- | --- |
+| Seele | 50 Untote | Flüsternde Krypta · Vier Blöcke Seelenerde berühren, dann den Altar. Besiege Mordain. | Seelentrinker |
+| Blut | 30 feindliche Monster | Kelch des Blutmonds · In einer Vollmondnacht den Kessel berühren. Besiege Seraphina. | Bluttrinker |
+| Knochen | 64 Skelette | Amboss des Titanen · Vier gemeißelte Tuffsteine berühren, dann den Amboss. Besiege Kharum. | Bonecrusher |
+
+Nimm die Tafel in die **Haupthand** und klicke mit rechts auf die Ritualblöcke. Bei Seele und Knochen liegen die vier Siegel jeweils vier Blöcke nördlich, südlich, östlich und westlich der Mitte. Für Blut zählt der normale Vollmond. Den späteren Blutmond brauchst du dafür nicht.
+
+**Deinen Prüfungsboss musst du selbst besiegen.** Bleib auf deinem Pfad. Schaffe einen Inventarplatz und klicke danach mit der Tafel erneut auf Altar, Kessel oder Amboss. So holst du die Waffe einmal pro Spieler und Pfad ab. Die Prüfung kannst du auch dann machen, wenn ein anderer Spieler seine Waffe schon hat.
+
+## 🏮 Folge dem Lachen
+
+Zwischen **18 und 6 Uhr Spielzeit** erscheint in der Wüste der Oberwelt ein Mann mit Strohhut. Er ist ungefähr so groß wie ein vierstöckiges Haus. Geh ruhig näher. Du wirst sehen.
+
+1. Schau dich unter freiem Himmel um. **Tur Tur** erscheint etwa 30 bis 60 Blöcke entfernt. Achte auf seinen Ruf und die Nachricht im Chat.
+2. Sprich ihn mit **Rechtsklick** an. Er gibt dir Hinweise zu deinem Pfad und ersetzt verlorene Steintafeln.
+3. Lass einen Platz frei. Beim ersten Gespräch bekommst du außerdem die **Laterne des Wanderers**. Damit kannst du Tur Tur einmal pro Nacht für fünf Minuten an deine Seite rufen, überall in der Oberwelt.
+
+Bleib kurz bei ihm, wenn du angeschlagen bist. Im Umkreis von acht Blöcken bekommst du Regeneration, Sättigung und Widerstand. Bei Sonnenaufgang verabschiedet sich der Wüstenwanderer. Hast du ihn mit der Laterne gerufen, bleibt er die vollen fünf Minuten.
+
+### Falscher Traum?
+
+Nimm eine **Echoscherbe in die Haupthand** und einen **Netherstern in die Zweithand**. Mit einem freien Inventarplatz geht’s los. Ein Rechtsklick auf einen Zaubertisch schmiedet einen Splitter des Vergessens. Halte ihn beim Gespräch mit Tur Tur. Bleib bis zur Bestätigung höchstens sechs Blöcke von ihm entfernt. Lass für jedes abzulegende Rüstungsteil einen Platz frei. Auch der Wechsel zur Freiheit oder zurück kostet einen Splitter. Erst wenn der Wechsel klappt, ist der Splitter weg. Dein alter Fortschritt wartet auf dich. Fremde Waffen und Rüstungen kannst du weitergeben, ihre Kräfte bleiben dir verschlossen.
+
+## Die zwölf Hüter
+
+Du darfst die vier Hüter deines Pfades in beliebiger Reihenfolge herausfordern, sogar vor deiner Waffenprüfung. Die Hüter lassen dich in Ruhe, bis jemand angreift. Hör dir ihre Warnung an. Dann wirf einen Blick auf den Rückweg. Ihre Angriffe können Bauwerke zerstören.
+
+### Seele · Die Schwestern der Elemente
 
 | Hüterin | Wo du sie findest | Was du einpacken solltest | Was du gewinnst |
 | --- | --- | --- | --- |
@@ -71,37 +77,70 @@ Die Schwestern lassen dich in Ruhe, bis du angreifst. Hör dir ihre Warnung an. 
 
 **Mein Tipp fürs erste Rennen:** Hol dir Aelyras Stiefel vor dem Besuch bei Ignara. Wer über Lava laufen kann, hat am Vulkan ziemlich gute Karten. Und wenn sich der Rest des Servers gerade um die Krone prügelt, hast du vielleicht die ganze Wolkenfestung für dich.
 
-Jede Schwester hat **500 Lebenspunkte**. Bei halber Gesundheit beginnt die zweite Kampfphase. Mit jeder gefallenen Schwester schlagen die übrigen schneller und härter zu. Das gilt auch, wenn jemand am anderen Ende des Servers den Kampf gewonnen hat.
+### Blut · Der Orden der Morgenröte
 
-Nach dem letzten Treffer landet das Teil direkt im Inventar. **Inventar voll?** Schau zu deinen Füßen. Die Beute leuchtet, und die Koordinaten stehen im Chat.
+| Hüter | Zuflucht | Gefahr | Beute |
+| --- | --- | --- | --- |
+| Aurelius | Kathedrale des Lichts | Feuerball von oben | Brustpanzer |
+| Lumina | Schwebender Sonnentempel | Blindheit und Selbstheilung | Krone |
+| Cassian | Verlassene Jägerfestung | Skelette und Langsamkeit | Stiefel |
+| Seraphiel | Himmlisches Heiligtum | Blitze | Beinschutz |
+
+### Knochen · Die Wächter der Schöpfung
+
+| Hüter | Zuflucht | Gefahr | Beute |
+| --- | --- | --- | --- |
+| Thorgrim | Zwergenfestung | Schleudert dich hoch und ruft später Steingolems | Brustpanzer |
+| Astralis | Meteoritenkrater | Feuerball von oben | Krone |
+| Chronos | Tempel der Zeit | Langsamkeit und Abbaulähmung | Stiefel |
+| Ymirion | Gletscherpalast | Frost und Langsamkeit | Beinschutz |
+
+### Wer bekommt die Beute?
+
+Alle zwölf Hüter haben je **500 Lebenspunkte**. Bei 250 beginnt die zweite Phase. Mit jedem gefallenen Hüter greifen die übrigen desselben Pfades schneller und härter an. Das gilt auch, wenn jemand am anderen Ende des Servers den Kampf gewonnen hat.
+
+Wer den letzten Treffer landet, bekommt das Teil direkt ins Inventar. **Inventar voll?** Schau zu deinen Füßen. Die Beute leuchtet, und die Koordinaten stehen im Chat.
 
 ## Der Endspurt
 
-Auf dem **Blutpfad** jagst du Aurelius, Lumina, Cassian und Seraphiel. Die Rüstung des Blutmondes stiehlt Leben und lässt dich im Blutnebel verschwinden. Gewinnt ein Vampirfürst, werden die Tage kürzer. Bei Blutmond kommen die Vampire.
+Behalte drei Zähler im Blick. Die **Jagd** öffnet die Waffenprüfung. Die **Kills deiner Waffe** schalten Angriffe frei. Für das Rennen zählen die **Essenzen im Brustpanzer**. Mit vollständigem Set bringt dir ein besiegter Gegner eine Essenz, mit der passenden Waffe in der Haupthand zwei.
+
+**Der fieseste Trick im Rennen?** Wer dir den Brustpanzer mit 999 Essenzen abnimmt, bekommt auch die 999 Essenzen. Für den Sieg selbst reicht die Waffe im Inventar.
+
+Auf dem **Blutpfad** jagst du Aurelius, Lumina, Cassian und Seraphiel. Die Rüstung des Blutmondes stiehlt Leben und lässt dich im Blutnebel verschwinden. Gewinnt ein Vampirfürst, werden die Tage kürzer. Vampire jagen nachts, bei Blutmond besonders häufig.
 
 Auf dem **Knochenpfad** stehen Thorgrim, Astralis, Chronos und Ymirion zwischen dir und der Rüstung des Weltenbrechers. Spring wie ein Titan und lass die Erde beben. Gewinnt ein Urtitan, erwachen die Knochenriesen.
 
-**Schleichen + Rechtsklick mit der Tafel** entfesselt Blutnebel oder Erdbeben. Nach zwölf Sekunden kannst du die Kraft erneut einsetzen.
+**Schleichen + Rechtsklick mit der Tafel** entfesselt mit vollständigem Blutmondset den Blutnebel und mit vollständigem Weltenbrecherset das Erdbeben. Nach zwölf Sekunden kannst du die Kraft erneut einsetzen. Der Bonecrusher hat zusätzlich ab 50 Kills sein eigenes Beben. Dafür klickst du mit der Waffe rechts und wartest nur vier Sekunden.
 
-Auf dem **Seelenpfad** kannst du mit dem vollständigen Set in der Luft die Sprungtaste drücken und gleiten. Zweimal schnell drücken gibt dir ungefähr zehn Blöcke Auftrieb. Gewinnt ein Seelenfürst, ziehen nachts Verdammte Ritter und Seelenjäger los. Pass in Dörfern auf die Eisengolems auf.
-
-**Der fieseste Trick im Rennen?** Wer dir den Brustpanzer mit 999 Essenzen abnimmt, bekommt auch die 999 Essenzen. Trage alle vier Teile, um weitere zu sammeln. Mit der passenden Waffe in der Haupthand bekommst du zwei pro besiegtem Gegner. Für den Sieg selbst reicht die Waffe im Inventar.
+Auf dem **Seelenpfad** kannst du mit dem vollständigen Set **ab 1.000 Seelen** in der Luft die Sprungtaste drücken und gleiten. Zweimal schnell drücken gibt dir ungefähr zehn Blöcke Auftrieb. Gewinnt ein Seelenfürst, ziehen nachts Verdammte Ritter und Seelenjäger los. Pass in Dörfern auf die Eisengolems auf.
 
 ## Wen greifst du zuerst an?
 
 **Seele jagt Knochen, Knochen jagt Blut, Blut jagt Seele.** Gegen das vollständige Set deines Rivalen verursachst du in dieser Paarung mit deiner legendären Waffe 15 % mehr Schaden. Du musst selbst noch kein vollständiges Set tragen.
 
-- **Seele** hat am Ende 30 Herzen. Halte den Titanen auf Abstand. Ab 100 Seelen lädt sich dein Schild auf.
+- **Seele** hat am Ende 30 Herzen. Ab 20 Kills mit Seelentrinker kannst du dich von oben auf dein Ziel stürzen. Falle mehr als 1,5 Blöcke und triff vor der Landung. Beim Gleiten gibt es keinen Schmetterbonus. Ab 100 Seelen im Brustpanzer lädt sich dein Schild auf.
 - **Blut** hat 20 Herzen. Kämpfe im Schatten. Sonne halbiert deinen Lebensraub. Ab 50 Essenzen lässt der Blutnebel einen Angriff ins Leere gehen, ab 100 springst du dabei in Blickrichtung. Bleib vor Wänden und Abgründen vorsichtig.
 - **Knochen** hat 40 Herzen. Du gehst langsam, springst hoch und heilst ab 50 Essenzen alle fünf Sekunden ein halbes Herz.
 
-Ab 500 Essenzen rettet dich jedes vollständige Set einmal alle fünf Minuten. Nach dem Aufstieg bleibt der Schadensbonus deiner Waffe erhalten. Bei 1.800 Kills ist mit +50 Schluss.
+Ab 500 Essenzen rettet dich das vollständige Set bei einem tödlichen Treffer mit einem halben Herz. Danach braucht der Brustpanzer fünf Minuten zum Aufladen.
+
+**100 Kills auf der Waffe?** Zeit für den Aufstieg. Waffe in die Mitte, acht Netheritbarren außen herum. Der Aufstieg verbraucht 100 Kills. Der Schadensbonus und überzählige Kills bleiben erhalten. Bei insgesamt 1.800 Kills ist mit +50 Schluss.
 
 ## Der vierte Pfeiler und der letzte Kampf
 
-Du hast **Freiheit** gewählt? Sprich mit Tur Tur ohne Splitter. Folge deinem Kompass zu vier Zufluchten und wähle dort auf der Tafel „Lauschen“. Auch verlassene Orte antworten. Danach heilt deine Nähe andere Spieler und dich.
+Du hast **Freiheit** gewählt? Sprich mit Tur Tur ohne Splitter. Folge deinem Kompass zum Vulkan, zur Kathedrale des Lichts, zur Zwergenfestung und zum Tempel der Zeit. Wähle jeweils höchstens 16 Blöcke von der Mitte entfernt auf der Tafel **„Lauschen“**. Die Reihenfolge ist egal. Auch verlassene Orte antworten. Bleibst du auf dem Pfad der Freiheit, heilt deine Nähe danach dich und andere Spieler.
 
-Sobald alle drei Pfade vollendet sind, führt Tur Tur euch zum **Thron der Ewigkeit**. Solo kannst du dafür zweimal den Pfad wechseln. Die erste Entscheidung am Thron gilt für alle. Beansprucht ihr den Thron, entscheidet der letzte Schlag gegen Gorath. Leistet ihr Widerstand, müsst ihr alle drei Brüder besiegen, um die Weltereignisse zu beenden. Über die Tafel geht es zurück.
+### Wer sitzt am Ende auf dem Thron der Ewigkeit?
+
+Sobald **Seele, Blut und Knochen** in derselben Welt jeweils mindestens einmal vollendet wurden, geht es weiter. Solo kannst du dafür nach deinem ersten Sieg zweimal den Pfad wechseln. Der erste Sieg bleibt in der Chronik. Du musst weder alle drei Waffen mitbringen noch alle drei Sieger gleichzeitig versammeln.
+
+Stell dich in der Oberwelt neben Tur Tur und wähle auf der Tafel **„Zum Thron“**. Oben öffnest du die Tafel erneut. Besprich dich vorher mit deiner Gruppe. **Die erste Wahl gilt für die ganze Welt.**
+
+- **„Thron beanspruchen“** ruft Gorath. Wer den letzten Schlag landet, herrscht. Die Gefahren des Zeitalters bleiben.
+- **„Widerstand leisten“** ruft nacheinander Malakar, Valdrian und Gorath. Nach dem dritten Sieg enden die zusätzlichen Weltereignisse. Im Zeitalter der Zerstörung fürchten Dörfer den Träger der Verdammtenrüstung weiterhin.
+
+Mit **„Zurückreisen“** kehrst du zu einem sicheren Platz nahe deinem Ausgangspunkt zurück.
 
 Und jetzt überleg noch mal, wem du deinen letzten Trank der Wasseratmung gibst.
 
