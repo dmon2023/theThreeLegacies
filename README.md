@@ -99,15 +99,32 @@ Alle vier Teile sind unzerbrechlich und haben die Schutzwerte von Netherit. Die 
 | Beinschutz | Schnelligkeit II und Sprungkraft II | `best_mod:damned_leggings` |
 | Stiefel | Über Lava laufen und Fallschaden vermeiden | `best_mod:damned_boots` |
 
-#### Herstellung pro Teil
+#### Die vier Schwestern der Elemente
 
-| Links | Mitte | Rechts |
-| --- | --- | --- |
-| Weinender Obsidian | Netherstern | Weinender Obsidian |
-| Echoscherbe | Passendes Netherit-Rüstungsteil | Echoscherbe |
-| Weinender Obsidian | Witherskelettschädel | Weinender Obsidian |
+Seit **1.11.0** lässt sich die Rüstung nur noch bei den vier Hüterinnen erbeuten. Vorhandene Teile behalten ihre Werte und Seelen. Jede Schwester existiert nur einmal pro Spielstand und hinterlässt ihr Teil garantiert. Im Mehrspieler zählt der Sieg für die ganze Welt. Die Reihenfolge ist frei.
 
-Für die Krone verwendest du einen Netherithelm. Die Werkbank erzeugt ein neues Teil. Verzauberungen und Verzierungen des Ausgangsteils werden nicht übernommen.
+| Hüterin | Ort in der Oberwelt | Beute | Gefahren |
+| --- | --- | --- | --- |
+| Ignara | Basaltvulkan | Brustpanzer | Feuerbälle, Feuerring, Meteore und Blazes |
+| Nerith | Versunkener Prismarintempel | Krone | Wasserspeere, Strudel, Ertrunkene und Dreizack |
+| Aelyra | Wolkenfestung auf Höhe 245 | Stiefel | Windstöße, Tornados, Gewitter und Blitze |
+| Terrana | Kristallheiligtum auf Höhe −32 | Beinschutz | Felsbrocken, Steinwände, Beben, Kristallstacheln und Steingolems |
+
+Die Bauwerke entstehen nur in neu generierten Chunks, auch in älteren Welten. Die Suche beginnt etwa 1.500 bis 4.000 Blöcke vom Weltspawn entfernt und weicht bei Bedarf in unerforschtes Gebiet aus. Die Höhenangabe im Kompass ist vor der Entdeckung bei Vulkan und Tempel ein Richtwert.
+
+**Kompass der Verdammten** – Lege einen Kompass in die Mitte der Werkbank und je eine Echoscherbe darüber, darunter, links und rechts. Die Nadel zeigt in der Oberwelt zur nächsten unbesiegten Schwester. Rechtsklick zeigt den Namen und die Koordinaten. Mit Schleichen und Rechtsklick wechselst du zwischen einzelnen Zielen und der automatischen Suche.
+
+**Steintafel der Prophezeiung** – Sprich den Scheinriesen mit Rechtsklick an. Er überreicht die Tafel und verrät dir den Weg. Öffne sie mit Rechtsklick. Die Geschichte findest du auch in [Schwestern der Elemente](Schwestern_der_Elemente.md).
+
+Die Schwestern warnen dich zuerst. Erst ein Angriff beginnt den Kampf. Jede hat 500 Lebenspunkte. Pro Treffer werden vor Rüstung höchstens 50 Punkte angerechnet. Bei 250 Lebenspunkten beginnt die zweite Phase. Jede gefallene Schwester erhöht den direkten Schaden der übrigen um 20 Prozent des Grundwerts und verkürzt ihre Angriffspausen. **Explosionen, Feuer und Blitze können die Umgebung zerstören.**
+
+#### Das Zeitalter der Zerstörung
+
+Das erste vollständige Set löst einmal pro Welt ein Gewitter und eine Ankündigung aus. Das gilt auch für bereits getragene Sets beim Update. Ab dann können nachts in der Oberwelt Verdammte Ritter und Seelenjäger auftauchen, auch wenn niemand mehr die Rüstung trägt. Solange du das vollständige Set im Überlebens- oder Abenteuermodus trägst, fliehen Dorfbewohner und Eisengolems greifen dich an.
+
+Die Verwandlung zum Seelenfürsten bei 1.000 Seelen mit dem Seelentrinker bleibt ein eigenes Ereignis.
+
+Mit Cheats erhältst du den Kompass über `/give @s best_mod:damned_compass` und die Tafel über `/give @s best_mod:prophecy`. Teste Kämpfe am besten in einer eigenen Welt, da die Schwestern nach dem Tod nicht wiederkehren.
 
 #### Seelenbindung
 

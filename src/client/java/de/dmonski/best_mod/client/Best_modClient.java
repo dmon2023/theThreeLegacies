@@ -21,6 +21,18 @@ public class Best_modClient implements ClientModInitializer {
                 (EntityRendererProvider<LemonBombEntity>) ThrownItemRenderer::new);
         Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.SCHEINRIESE.builtInRegistryHolder().key().identifier(),
                 (EntityRendererProvider<de.dmonski.best_mod.entity.Scheinriese>) ScheinrieseRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.STONE_GOLEM.builtInRegistryHolder().key().identifier(),
+                (EntityRendererProvider<net.minecraft.world.entity.animal.golem.IronGolem>) context ->
+                        new net.minecraft.client.renderer.entity.IronGolemRenderer(context) {
+                            @Override public net.minecraft.resources.Identifier getTextureLocation(
+                                    net.minecraft.client.renderer.entity.state.IronGolemRenderState state) {
+                                return net.minecraft.resources.Identifier.fromNamespaceAndPath("best_mod","textures/entity/stone_golem.png");
+                            }
+                        });
+        for (var element : de.dmonski.best_mod.entity.Element.values()) {
+            Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, element.type.builtInRegistryHolder().key().identifier(),
+                    (EntityRendererProvider<de.dmonski.best_mod.entity.Sister>) context -> new SisterRenderer(context, element));
+        }
         ClientTickEvents.END_CLIENT_TICK.register(Best_modClient::spawnPocketDemonParticles);
     }
 

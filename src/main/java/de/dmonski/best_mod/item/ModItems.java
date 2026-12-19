@@ -35,6 +35,13 @@ public class ModItems {
             .fireResistant()
             .stacksTo(1)));
 
+    public static final DataComponentType<Integer> DESTINATION = registerComponent("destination",
+            b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final Item COMPASS = registerItem("damned_compass", new DamnedCompass(properties("damned_compass")));
+    public static final Item TABLET = registerItem("prophecy", new net.minecraft.world.item.WrittenBookItem(
+            properties("prophecy").stacksTo(1).fireResistant().component(
+                    net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT, DamnedCompass.prophecy())));
+
     public static final Item BONECRUSHER = registerItem("bonecrusher", new Bonecrusher(properties("bonecrusher")));
     public static final Item LEMON_NUKE = registerItem("lemon_nuke", new LemonBombItem(properties("lemon_nuke").stacksTo(4)));
 
@@ -110,6 +117,8 @@ public class ModItems {
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(content -> {
             content.accept(DMONSKI);
+            content.accept(COMPASS);
+            content.accept(TABLET);
         });
     }
 }

@@ -81,7 +81,11 @@ public class Scheinriese extends WanderingTrader {
         goalSelector.addGoal(3, new RandomLookAroundGoal(this));
     }
 
-    @Override public InteractionResult mobInteract(Player player, InteractionHand hand) { return InteractionResult.PASS; }
+    @Override public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)
+            de.dmonski.best_mod.item.DamnedCompass.guide(serverPlayer);
+        return InteractionResult.SUCCESS;
+    }
     @Override public int getAmbientSoundInterval() { return 600; }
     @Override protected SoundEvent getAmbientSound() { return ModEntities.TUR_TUR; }
 }

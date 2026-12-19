@@ -21,11 +21,15 @@ loom {
     }
 }
 
-/*
 fabricApi {
-    // configureDataGeneration()
+    configureTests {
+        createSourceSet = true
+        modId = "best_mod_test"
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = false
+    }
 }
-*/
 
 repositories {
     // Add repositories to retrieve artifacts from in here.

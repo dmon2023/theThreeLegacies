@@ -2,3 +2,10 @@
 - [x] "Bonecrusher" Mace, genauso krass wie Seelentrinker und Bluttrinker, Funktionen ähnlich
 - [x] Rüstung der Verdammten komplett und das Schwert zum ersten Mal gibt geile Animation wo der Spieler sich verwandelt
 - [x] Aus 4 Zitronenbomben und 5 Schwarzpulver kann man eine Zitronenatombombe craften. Großer Boom und danach regnet es Zitronenbomben
+
+## Drei verbundene Legenden
+
+- [ ] Die Geschichten der drei Waffen und ihrer Rüstungen in einer gemeinsamen Mythologie verbinden.
+- [ ] Seelentrinker – Malakar, König der Verdammten, und die vier Schwestern der Elemente. Malakars mögliche Rückkehr weiterentwickeln.
+- [ ] Bluttrinker – Geschichte eines uralten Vampirfürsten und eigene Rüstung für den Speer.
+- [ ] Bonecrusher – Geschichte eines vergessenen Titanen und eigene Rüstung für den Streitkolben.

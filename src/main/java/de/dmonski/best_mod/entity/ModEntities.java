@@ -24,6 +24,13 @@ public class ModEntities {
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(Best_mod.MOD_ID, "lemon_bomb")))
     );
 
+    private static final Identifier STONE = Identifier.fromNamespaceAndPath(Best_mod.MOD_ID, "stone_golem");
+    public static final EntityType<net.minecraft.world.entity.animal.golem.IronGolem> STONE_GOLEM =
+            Registry.register(BuiltInRegistries.ENTITY_TYPE, STONE,
+                    EntityType.Builder.<net.minecraft.world.entity.animal.golem.IronGolem>of(
+                            net.minecraft.world.entity.animal.golem.IronGolem::new, MobCategory.CREATURE)
+                            .sized(1.4f, 2.7f).build(ResourceKey.create(Registries.ENTITY_TYPE, STONE)));
+
     private static final Identifier ID = Identifier.fromNamespaceAndPath(Best_mod.MOD_ID, "scheinriese");
     public static final EntityType<Scheinriese> SCHEINRIESE = Registry.register(
             BuiltInRegistries.ENTITY_TYPE, ID,
@@ -35,6 +42,7 @@ public class ModEntities {
             BuiltInRegistries.SOUND_EVENT, CALL, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(CALL));
 
     public static void registerModEntities() {
+        FabricDefaultAttributeRegistry.register(STONE_GOLEM,net.minecraft.world.entity.animal.golem.IronGolem.createAttributes());
         FabricDefaultAttributeRegistry.register(SCHEINRIESE, Villager.createAttributes());
         Scheinriese.registerUniqueness();
         SpawnPlacements.register(SCHEINRIESE, SpawnPlacementTypes.ON_GROUND,

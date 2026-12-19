@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "best_mod_test",
+  "version": "1.0.0",
+  "name": "Best Mod Tests",
+  "entrypoints": {
+    "fabric-gametest": ["de.dmonski.best_mod.entity.SistersTest"]
+  }
+}
