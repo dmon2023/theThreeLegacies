@@ -2,7 +2,7 @@
 
 ## Zwölf Hüter. Drei Vermächtnisse. Wer von euch schreibt Geschichte?
 
-*Spielerguide für Version 1.14.0 · Minecraft Java 26.4.1 · Fabric*
+*Spielerguide für Version 1.15.0 · Minecraft Java 26.4.1 · Fabric*
 
 Dein bester Freund hat gerade einen halben Ozean durchquert, um dir im Kampf gegen Nerith zu helfen. Er hat dir seinen letzten Trank der Wasseratmung gegeben. Jetzt hat die Hüterin noch drei Herzen.
 

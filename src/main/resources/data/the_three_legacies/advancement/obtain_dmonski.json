@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:story/root",
+  "criteria": {
+    "has_dmonski": {
+      "conditions": {
+        "items": [
+          {
+            "items": "the_three_legacies:dmonski"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.the_three_legacies.obtain_dmonski.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "the_three_legacies:dmonski"
+    },
+    "title": {
+      "translate": "advancements.the_three_legacies.obtain_dmonski.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_dmonski"
+    ]
+  ]
+}

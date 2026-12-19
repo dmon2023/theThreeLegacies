@@ -1,0 +1,45 @@
+{
+  "lemon_bomb_throw": {
+    "sounds": [
+      "the_three_legacies:lemon_bomb_throw"
+    ]
+  },
+  "tur_tur": {
+    "subtitle": "subtitles.the_three_legacies.tur_tur",
+    "sounds": [
+      "the_three_legacies:tur_tur"
+    ]
+  },
+  "ignara_battle": {
+    "sounds": [
+      {
+        "name": "the_three_legacies:ignara_battle",
+        "stream": true
+      }
+    ]
+  },
+  "nerith_battle": {
+    "sounds": [
+      {
+        "name": "the_three_legacies:nerith_battle",
+        "stream": true
+      }
+    ]
+  },
+  "aelyra_battle": {
+    "sounds": [
+      {
+        "name": "the_three_legacies:aelyra_battle",
+        "stream": true
+      }
+    ]
+  },
+  "terrana_battle": {
+    "sounds": [
+      {
+        "name": "the_three_legacies:terrana_battle",
+        "stream": true
+      }
+    ]
+  }
+}

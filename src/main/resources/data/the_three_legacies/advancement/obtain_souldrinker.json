@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:story/root",
+  "criteria": {
+    "has_souldrinker": {
+      "conditions": {
+        "items": [
+          {
+            "items": "the_three_legacies:souldrinker"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.the_three_legacies.obtain_souldrinker.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "the_three_legacies:souldrinker"
+    },
+    "title": {
+      "translate": "advancements.the_three_legacies.obtain_souldrinker.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_souldrinker"
+    ]
+  ]
+}

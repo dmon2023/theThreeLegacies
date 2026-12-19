@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "the_three_legacies:bloodmoon"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "the_three_legacies:bloodmoon"
+      }
+    ]
+  }
+}

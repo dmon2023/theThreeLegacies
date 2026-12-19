@@ -2,7 +2,7 @@
 
 **Neu dabei?** [Zum Spielerguide und zum Rennen um die schwarzen Flügel](SPIELERGUIDE.md)
 
-Seit 1.12.0 heißt Best Mod **Die drei Vermächtnisse**. Die interne Mod-ID bleibt `best_mod`. Ersetze beim Update die bisherige JAR durch `die-drei-vermaechtnisse-1.14.0.jar`, damit nur eine Version geladen wird.
+Ab 1.15.0 lautet die Mod-ID `the_three_legacies`. Installiere `the_three_legacies-1.15.0.jar` auf Client und Server und entferne die frühere JAR. Starte eine neue Welt. Für ältere Testwelten gibt es keine Migration.
 
 [Spielerguide](SPIELERGUIDE.md) · [Geschichte](STORY.md) · [Roadmap](ROADMAP.md)
 
@@ -16,7 +16,7 @@ Seit 1.12.0 heißt Best Mod **Die drei Vermächtnisse**. Die interne Mod-ID blei
 ## Projekt-Übersicht
 
 * Minecraft 26.4.1
-* Mod-ID `best_mod`
+* Mod-ID `the_three_legacies`
 * Java 25 und Gradle
 * Fabric Loader 0.20.1 und Fabric API 0.170.0+26.4.1
 
@@ -34,7 +34,7 @@ Nach allen drei Abschlüssen öffnet Tur Tur den Weg zum Thron. Die erste Wahl z
 
 Seit 1.13.0 erscheint Tur Tur in der Oberwelt zwischen **18 und 6 Uhr** bei Spielern in der Wüste. Alle fünf Sekunden sucht er eine freie Stelle unter offenem Himmel in 30 bis 60 Blöcken Entfernung. Seine Ankunft kündigen eine Nachricht und sein Ruf an. Bei Sonnenaufgang verabschiedet er sich in goldenen Partikeln.
 
-Spieler im Umkreis von 150 Blöcken teilen sich die Begegnung. Weiter entfernte Gruppen können Tur Tur gleichzeitig treffen. Alte Spielstände brauchen keinen Neustart der Weltgenerierung.
+Spieler im Umkreis von 150 Blöcken teilen sich die Begegnung. Weiter entfernte Gruppen können Tur Tur gleichzeitig treffen.
 
 Seit Version 1.5.0 trägt er einen breiten Strohhut und blaue Kleidung. Sein langer weißer Flechtbart schwingt beim Gehen mit.
 Aus 64 Blöcken Entfernung wirkt er etwa 16 Blöcke groß. Je näher du kommst, desto kleiner erscheint er.
@@ -50,7 +50,7 @@ Sprich Tur Tur mit Rechtsklick an. Jeder Spieler erhält einmal eine goldene Lat
 
 Mit Rechtsklick auf die Laterne rufst du Tur Tur einmal pro Nacht in jedem Biom der Oberwelt. Die Laterne bleibt erhalten und ist nicht craftbar. Der Besuch dauert fünf Spielminuten, auch über Sonnenaufgang hinaus. Ist er bereits in der Nähe, nennt die Laterne seine Koordinaten. Ein fehlgeschlagener Ruf verbraucht die Gelegenheit für diese Nacht nicht.
 
-Zum Testen mit Cheats eignen sich `/time set night`, `/summon best_mod:scheinriese` und `/give @s best_mod:wanderer_lantern`.
+Zum Testen mit Cheats eignen sich `/time set night`, `/summon the_three_legacies:scheinriese` und `/give @s the_three_legacies:wanderer_lantern`.
 
 ### Seelentrinker – das Schwert
 
@@ -99,10 +99,10 @@ Alle vier Teile sind unzerbrechlich und haben die Schutzwerte von Netherit. Die 
 
 | Teil | Einzelbonus | Item-ID |
 | --- | --- | --- |
-| Krone | Wasseratmung und Immunität gegen Blindheit | `best_mod:damned_crown` |
-| Brustpanzer | Zwei zusätzliche Herzen und Feuerresistenz | `best_mod:damned_chestplate` |
-| Beinschutz | Schnelligkeit II und Sprungkraft II | `best_mod:damned_leggings` |
-| Stiefel | Über Lava laufen und Fallschaden vermeiden | `best_mod:damned_boots` |
+| Krone | Wasseratmung und Immunität gegen Blindheit | `the_three_legacies:damned_crown` |
+| Brustpanzer | Zwei zusätzliche Herzen und Feuerresistenz | `the_three_legacies:damned_chestplate` |
+| Beinschutz | Schnelligkeit II und Sprungkraft II | `the_three_legacies:damned_leggings` |
+| Stiefel | Über Lava laufen und Fallschaden vermeiden | `the_three_legacies:damned_boots` |
 
 #### Die vier Schwestern der Elemente
 
@@ -117,7 +117,7 @@ Seit **1.11.0** lässt sich die Rüstung nur noch bei den vier Hüterinnen erbeu
 | Aelyra | Wolkenfestung auf Höhe 245 | Stiefel | Windstöße, Tornados, Gewitter und Blitze |
 | Terrana | Kristallheiligtum auf Höhe −32 | Beinschutz | Felsbrocken, Steinwände, Beben, Kristallstacheln und Steingolems |
 
-Die Bauwerke entstehen nur in neu generierten Chunks, auch in älteren Welten. Die Suche beginnt etwa 1.500 bis 4.000 Blöcke vom Weltspawn entfernt und weicht bei Bedarf in unerforschtes Gebiet aus. Die Höhenangabe im Kompass ist vor der Entdeckung bei Vulkan und Tempel ein Richtwert.
+Die Bauwerke entstehen nur in neu generierten Chunks, auch nach der Erkundung des Startgebiets. Die Suche beginnt etwa 1.500 bis 4.000 Blöcke vom Weltspawn entfernt und weicht bei Bedarf in unerforschtes Gebiet aus. Die Höhenangabe im Kompass ist vor der Entdeckung bei Vulkan und Tempel ein Richtwert.
 
 **Kompass der Verdammten** – Lege einen Kompass in die Mitte der Werkbank und je eine Echoscherbe darüber, darunter, links und rechts. Die Nadel zeigt in der Oberwelt zuerst zur offenen Waffenprüfung und danach zum nächsten lebenden Hüter deines Pfades. Rechtsklick zeigt den Namen und die Koordinaten. Mit Schleichen und Rechtsklick wechselst du zwischen einzelnen Zielen und der automatischen Suche.
 
@@ -129,7 +129,7 @@ Die Schwestern warnen dich zuerst. Erst ein Angriff beginnt den Kampf. Jede hat 
 
 Gewinnt Seele den Wettlauf, beginnt ein Gewitter. Nachts erscheinen Verdammte Ritter und Seelenjäger. Dorfbewohner fliehen vor dem Träger des vollständigen Sets und Eisengolems greifen ihn an.
 
-Mit Cheats erhältst du den Kompass über `/give @s best_mod:damned_compass` und die Tafel über `/give @s best_mod:prophecy`. Teste Kämpfe am besten in einer eigenen Welt, da die Schwestern nach dem Tod nicht wiederkehren.
+Mit Cheats erhältst du den Kompass über `/give @s the_three_legacies:damned_compass` und die Tafel über `/give @s the_three_legacies:prophecy`. Teste Kämpfe am besten in einer eigenen Welt, da die Schwestern nach dem Tod nicht wiederkehren.
 
 #### Seelenbindung
 
@@ -150,10 +150,10 @@ Die violetten Risse werden bei 100, 500 und 1.000 Seelen stärker. Mit dem **See
 Mit Cheats kannst du die letzte Stufe direkt ausprobieren. Lege alle vier Teile an.
 
 ```mcfunction
-/give @s best_mod:damned_crown
-/give @s best_mod:damned_chestplate[best_mod:kills=1000]
-/give @s best_mod:damned_leggings
-/give @s best_mod:damned_boots
+/give @s the_three_legacies:damned_crown
+/give @s the_three_legacies:damned_chestplate[the_three_legacies:kills=1000]
+/give @s the_three_legacies:damned_leggings
+/give @s the_three_legacies:damned_boots
 ```
 
 #### Verwandlung zum Seelenfürsten
@@ -179,11 +179,11 @@ Der unzerbrechliche Streitkolben gewinnt pro fünf Kills einen Punkt Angriffssch
 | 75 | Durchbruch X (Breach) |
 | 100 | Aufstieg zum Weltenbrecher |
 
-Umgib den Bonecrusher in der Werkbank mit acht Netheritbarren. Jeder Aufstieg verbraucht 100 Kills, erhält Fähigkeiten und Schadensbonus und erhöht den Erdbebenschaden um zwei Punkte. Testbefehl `/give @s best_mod:bonecrusher[best_mod:kills=100]`.
+Umgib den Bonecrusher in der Werkbank mit acht Netheritbarren. Jeder Aufstieg verbraucht 100 Kills, erhält Fähigkeiten und Schadensbonus und erhöht den Erdbebenschaden um zwei Punkte. Testbefehl `/give @s the_three_legacies:bonecrusher[the_three_legacies:kills=100]`.
 
-### Alte Spielstände
+### Pausierte Inhalte
 
-Zitronenbäume, Beute, Rezepte, Limonade und Bomben sind pausiert. Alte Blöcke und Gegenstände behalten ihre IDs. Vorhandene Waffen und Rüstungen behalten ihre Zähler. Wähle nach dem ersten Schlaf deinen Pfad. Fremde Rüstung wandert ins Inventar, bei Platzmangel wird sie bis zum nächsten freien Platz verwahrt. Ein früher ausgelöstes Zeitalter der Zerstörung bleibt bestehen.
+Zitronenbäume, Beute, Rezepte, Limonade und Bomben sind pausiert.
 
 Für eine verlorene Rüstung siehe [Wiederherstellung](ROADMAP.md#spielregeln-im-ersten-kampagnenrelease).
 
@@ -195,4 +195,4 @@ Um das Projekt lokal zu bauen, wird das JDK 25 benötigt. Da der Gradle Wrapper 
 ### Befehle
 *   Bauen: `gradle build`
 *   Client starten: `gradle runClient`
-*   Minecraft-Servertests mit `gradle runGameTest` prüfen unter anderem Tur Tur, Hüter, Beute, Ritualkämpfe, Siegbedingungen und beide Enden. Clientdarstellung, echte Verbindungsabbrüche und die Migration einer Welt aus 1.13 separat testen.
+*   Minecraft-Servertests mit `gradle runGameTest` prüfen unter anderem Tur Tur, Hüter, Beute, Ritualkämpfe, Siegbedingungen und beide Enden. Clientdarstellung und echte Verbindungsabbrüche separat testen.

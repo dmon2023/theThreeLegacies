@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "the_three_legacies:block/lemon_log"
+    },
+    "axis=z": {
+      "model": "the_three_legacies:block/lemon_log_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "the_three_legacies:block/lemon_log_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

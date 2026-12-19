@@ -10,4 +10,4 @@
 - [x] Seelentrinker – Malakar, König der Verdammten, und die vier Schwestern der Elemente. Malakars mögliche Rückkehr weiterentwickeln.
 - [x] Bluttrinker – Geschichte eines uralten Vampirfürsten und eigene Rüstung für den Speer.
 - [x] Bonecrusher – Geschichte eines vergessenen Titanen und eigene Rüstung für den Streitkolben.
-- [ ] Externe und interne Bezeichner von best_mod auf the_three_legacies ändern
+- [x] Externe und interne Bezeichner auf `the_three_legacies` umstellen.

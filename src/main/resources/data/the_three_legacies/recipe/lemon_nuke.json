@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LGL",
+    "GGG",
+    "LGL"
+  ],
+  "key": {
+    "L": "the_three_legacies:lemon_bomb",
+    "G": "minecraft:gunpowder"
+  },
+  "result": {
+    "id": "the_three_legacies:lemon_nuke",
+    "count": 1
+  }
+}

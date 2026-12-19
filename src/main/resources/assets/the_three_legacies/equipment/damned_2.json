@@ -1,0 +1,20 @@
+{
+    "layers":  {
+                   "humanoid":  [
+                                    {
+                                        "texture":  "the_three_legacies:damned"
+                                    },
+                                    {
+                                        "texture":  "the_three_legacies:soul_cracks_2"
+                                    }
+                                ],
+                   "humanoid_leggings":  [
+                                             {
+                                                 "texture":  "the_three_legacies:damned"
+                                             },
+                                             {
+                                                 "texture":  "the_three_legacies:soul_cracks_2"
+                                             }
+                                         ]
+               }
+}

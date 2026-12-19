@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "NMN",
+    "NBN"
+  ],
+  "key": {
+    "N": "minecraft:netherite_ingot",
+    "M": "minecraft:magma_block",
+    "B": "minecraft:breeze_rod"
+  },
+  "result": {
+    "count": 1,
+    "id": "the_three_legacies:souldrinker"
+  }
+}

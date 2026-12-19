@@ -14,7 +14,7 @@ loom {
     splitEnvironmentSourceSets()
 
     mods {
-        "best_mod" {
+        "the_three_legacies" {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
         }
@@ -24,7 +24,7 @@ loom {
 fabricApi {
     configureTests {
         createSourceSet = true
-        modId = "best_mod_test"
+        modId = "the_three_legacies_test"
         enableGameTests = true
         enableClientGameTests = false
         eula = false
@@ -53,9 +53,9 @@ dependencies {
 processResources {
     // Dormant legacy content remains available in source for a later reactivation.
     exclude 'data/minecraft/tags/worldgen/placed_feature/vegetal_decoration.json'
-    exclude 'data/best_mod/recipe/lemon*.json', 'data/best_mod/loot_table/blocks/lemon*.json',
-            'data/best_mod/worldgen/**/lemon*.json', 'data/best_mod/recipe/souldrinker.json',
-            'data/best_mod/recipe/blooddrinker.json', 'data/best_mod/recipe/bonecrusher.json'
+    exclude 'data/the_three_legacies/recipe/lemon*.json', 'data/the_three_legacies/loot_table/blocks/lemon*.json',
+            'data/the_three_legacies/worldgen/**/lemon*.json', 'data/the_three_legacies/recipe/souldrinker.json',
+            'data/the_three_legacies/recipe/blooddrinker.json', 'data/the_three_legacies/recipe/bonecrusher.json'
     inputs.property "version", project.version
     inputs.property "minecraft_version", project.minecraft_version
     inputs.property "loader_version", project.loader_version
@@ -91,6 +91,7 @@ java {
 }
 
 jar {
+    includeEmptyDirs = false
     from("LICENSE") {
         rename { "${it}_${project.archives_base_name}" }
     }

@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:story/root",
+  "criteria": {
+    "has_blooddrinker": {
+      "conditions": {
+        "items": [
+          {
+            "items": "the_three_legacies:blooddrinker"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.the_three_legacies.obtain_blooddrinker.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "the_three_legacies:blooddrinker"
+    },
+    "title": {
+      "translate": "advancements.the_three_legacies.obtain_blooddrinker.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_blooddrinker"
+    ]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "de.dmonski.the_three_legacies.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["SoulLightMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

@@ -1,5 +1,7 @@
 # Die drei Vermächtnisse · Roadmap
 
+Ab 1.15.0 gilt die Mod-ID `the_three_legacies`. Die Angaben zur Erhaltung des Fortschritts gelten innerhalb desselben Namensraums. Für frühere Testwelten gibt es keine Migration.
+
 Seit 1.14.0 sind alle fünf Etappen der [Geschichte](STORY.md) eingebaut. Der [Spielerguide](SPIELERGUIDE.md) erklärt den Einstieg. Die Prüfungen unten beschreiben die Abnahmekriterien. Der automatisierte Testumfang steht in der [README](README.md).
 
 ## Vereinbarte Spielregeln

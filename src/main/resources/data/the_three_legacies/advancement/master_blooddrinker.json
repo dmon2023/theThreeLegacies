@@ -1,0 +1,22 @@
+{
+  "parent": "the_three_legacies:obtain_blooddrinker",
+  "display": {
+    "icon": {
+      "id": "the_three_legacies:blooddrinker"
+    },
+    "title": {
+      "translate": "advancements.the_three_legacies.master_blooddrinker.title"
+    },
+    "description": {
+      "translate": "advancements.the_three_legacies.master_blooddrinker.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "mastery": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

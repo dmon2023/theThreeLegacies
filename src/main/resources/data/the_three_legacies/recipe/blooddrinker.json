@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " G ",
+    "RSR",
+    " G "
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "R": "minecraft:redstone_block",
+    "S": "minecraft:netherite_spear"
+  },
+  "result": {
+    "id": "the_three_legacies:blooddrinker"
+  }
+}
