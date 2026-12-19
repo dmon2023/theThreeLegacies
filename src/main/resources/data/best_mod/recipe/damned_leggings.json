@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["ONO", "EAE", "OWO"],
+  "key": {
+    "O": "minecraft:crying_obsidian",
+    "N": "minecraft:nether_star",
+    "E": "minecraft:echo_shard",
+    "A": "minecraft:netherite_leggings",
+    "W": "minecraft:wither_skeleton_skull"
+  },
+  "result": {"id": "best_mod:damned_leggings", "count": 1}
+}

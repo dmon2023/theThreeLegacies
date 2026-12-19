@@ -1,0 +1,183 @@
+package de.dmonski.best_mod.item;
+
+import java.util.function.Consumer;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Unit;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.equipment.*;
+
+public final class DamnedArmor extends Item {
+    private static final String FLIGHT = "best_mod.soul_flight";
+    private static final Identifier HEALTH = Identifier.fromNamespaceAndPath("best_mod", "soul_health");
+    private static final Identifier SHIELD = Identifier.fromNamespaceAndPath("best_mod", "soul_shield");
+    private final ArmorType type;
+
+    DamnedArmor(Properties properties, ArmorType type) {
+        super(properties.humanoidArmor(ArmorMaterials.NETHERITE, type).fireResistant()
+                .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)
+                .component(DataComponents.EQUIPPABLE, equipment(type, 0)));
+        this.type = type;
+    }
+
+    private static Equippable equipment(ArmorType type, int stage) {
+        return Equippable.builder(type.getSlot()).setEquipSound(ArmorMaterials.NETHERITE.equipSound())
+                .setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID,
+                        Identifier.fromNamespaceAndPath("best_mod", "damned_" + stage))).build();
+    }
+
+    public static boolean full(LivingEntity p) {
+        return p.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.PLATE)
+                && p.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.CROWN)
+                && p.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.GREAVES)
+                && p.getItemBySlot(EquipmentSlot.FEET).is(ModItems.BOOTS);
+    }
+
+    private static int souls(LivingEntity p) {
+        return full(p) ? p.getItemBySlot(EquipmentSlot.CHEST).getOrDefault(ModItems.KILLS_COMPONENT, 0) : 0;
+    }
+
+    public static boolean immune(LivingEntity p, MobEffectInstance effect) {
+        if (effect.is(MobEffects.BLINDNESS)) return p.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.CROWN);
+        return (effect.is(MobEffects.POISON) || effect.is(MobEffects.WITHER)) && souls(p) >= 250;
+    }
+
+    public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (var player : server.getPlayerList().getPlayers()) tickArmor(player);
+        });
+        ServerLivingEntityEvents.AFTER_DEATH.register((victim, source) -> {
+            if (source.getEntity() instanceof ServerPlayer p && p != victim && full(p)) {
+                var chest = p.getItemBySlot(EquipmentSlot.CHEST);
+                int count = souls(p) + (p.getMainHandItem().is(ModItems.SOULDRINKER) ? 2 : 1);
+                chest.set(ModItems.KILLS_COMPONENT, count);
+                p.sendSystemMessage(Component.translatable("best_mod.souls", count).withStyle(ChatFormatting.LIGHT_PURPLE), true);
+            }
+        });
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, source, amount) ->
+                !(source.is(DamageTypeTags.IS_FALL) && victim.getItemBySlot(EquipmentSlot.FEET).is(ModItems.BOOTS)));
+        ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, base, taken, blocked) -> {
+            if (!blocked && taken > 0 && victim instanceof ServerPlayer p && souls(p) >= 100
+                    && source.getEntity() instanceof LivingEntity attacker && attacker != p
+                    && !source.is(DamageTypes.THORNS)) {
+                attacker.hurtServer(p.level(), p.damageSources().thorns(p), 4);
+                p.level().sendParticles(ParticleTypes.SOUL, attacker.getX(), attacker.getY(0.5), attacker.getZ(), 6, .2, .3, .2, .02);
+            }
+        });
+        ServerLivingEntityEvents.ALLOW_DEATH.register((victim, source, amount) -> {
+            if (!(victim instanceof ServerPlayer p) || souls(p) < 500 || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return true;
+            var chest = p.getItemBySlot(EquipmentSlot.CHEST);
+            long now = p.level().getLevelData().getGameTime();
+            if (now < chest.getOrDefault(ModItems.RESCUE_TIME, 0L)) return true;
+            chest.set(ModItems.RESCUE_TIME, now + 6000L);
+            p.setHealth(1);
+            p.setInvulnerableTime(20);
+            p.level().sendParticles(ParticleTypes.TOTEM_OF_UNDYING, p.getX(), p.getY(0.5), p.getZ(), 45, .4, .6, .4, .12);
+            return false;
+        });
+    }
+
+    private static void bonus(ServerPlayer p, Holder<Attribute> attribute, Identifier id, int amount) {
+        var instance = p.getAttribute(attribute);
+        var old = instance.getModifier(id);
+        if (amount == 0) {
+            if (old != null) instance.removeModifier(id);
+        } else if (old == null || old.amount() != amount) {
+            instance.addOrUpdateTransientModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_VALUE));
+        }
+    }
+
+    private static void buff(ServerPlayer p, Holder<MobEffect> effect, int level) {
+        p.addEffect(new MobEffectInstance(effect, 100, level - 1, true, false, true));
+    }
+
+    private static void tickArmor(ServerPlayer p) {
+        if (!p.isAlive()) return;
+        int count = souls(p);
+        boolean set = full(p);
+        boolean plate = p.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.PLATE);
+        int extraHearts = count >= 1000 ? 20 : count >= 500 ? 15 : count >= 250 ? 10 : count >= 50 ? 7 : plate ? 2 : 0;
+        bonus(p, Attributes.MAX_HEALTH, HEALTH, extraHearts * 2);
+        bonus(p, Attributes.MAX_ABSORPTION, SHIELD, set ? 10 : 0);
+        if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
+        if (p.getAbsorptionAmount() > p.getMaxAbsorption()) p.setAbsorptionAmount(p.getMaxAbsorption());
+        updateFlight(p, count >= 1000);
+        if (p.tickCount % 10 != 0) return;
+        if (plate) buff(p, MobEffects.FIRE_RESISTANCE, 1);
+        if (p.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.CROWN)) {
+            buff(p, MobEffects.WATER_BREATHING, 1);
+            p.removeEffect(MobEffects.BLINDNESS);
+        }
+        if (p.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.GREAVES)) {
+            buff(p, MobEffects.SPEED, 2);
+            buff(p, MobEffects.JUMP_BOOST, 2);
+        }
+        // Refresh once per healing interval so the duration reset cannot speed up regeneration.
+        if (count >= 10 && (!p.hasEffect(MobEffects.REGENERATION) || p.tickCount % 50 == 0)) {
+            buff(p, MobEffects.REGENERATION, 1);
+        }
+        if (count >= 25) buff(p, MobEffects.RESISTANCE, 1);
+        if (count >= 250) {
+            p.removeEffect(MobEffects.POISON);
+            p.removeEffect(MobEffects.WITHER);
+        }
+        if (set) {
+            p.level().sendParticles(ParticleTypes.SOUL, p.getX(), p.getY(.4), p.getZ(), 1, .35, .45, .35, .01);
+            if (p.getInventory().contains(stack -> stack.is(ModItems.DMONSKI))) buff(p, MobEffects.LUCK, 2);
+        }
+        int stage = count >= 1000 ? 4 : count >= 500 ? 3 : count >= 100 ? 2 : count >= 10 ? 1 : 0;
+        for (var slot : ARMOR_SLOTS) {
+            var stack = p.getItemBySlot(slot);
+            if (stack.getItem() instanceof DamnedArmor armor) {
+                var current = stack.get(DataComponents.EQUIPPABLE);
+                if (current == null || current.assetId().isEmpty() ||
+                        !current.assetId().get().identifier().getPath().equals("damned_" + stage)) {
+                    stack.set(DataComponents.EQUIPPABLE, equipment(armor.type, stage));
+                }
+            }
+        }
+    }
+
+    private static final EquipmentSlot[] ARMOR_SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+
+    private static void updateFlight(ServerPlayer p, boolean unlocked) {
+        if (p.isCreative() || p.isSpectator()) {
+            p.removeTag(FLIGHT);
+            return;
+        }
+        var abilities = p.getAbilities();
+        if (unlocked && !abilities.mayfly) {
+            p.addTag(FLIGHT);
+            abilities.mayfly = true;
+            p.onUpdateAbilities();
+        } else if (!unlocked && p.removeTag(FLIGHT)) {
+            abilities.mayfly = false;
+            abilities.flying = false;
+            p.onUpdateAbilities();
+        }
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+                                Consumer<Component> tooltip, TooltipFlag flag) {
+        tooltip.accept(Component.translatable(getDescriptionId() + ".bonus").withStyle(ChatFormatting.LIGHT_PURPLE));
+        if (type == ArmorType.CHESTPLATE) {
+            tooltip.accept(Component.translatable("best_mod.souls", stack.getOrDefault(ModItems.KILLS_COMPONENT, 0))
+                    .withStyle(ChatFormatting.AQUA));
+        }
+    }
+}

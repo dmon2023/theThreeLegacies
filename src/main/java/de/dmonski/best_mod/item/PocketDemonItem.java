@@ -15,6 +15,8 @@ import net.minecraft.world.item.component.TooltipDisplay;
 
 public class PocketDemonItem extends Item {
     private static final int EFFECT_DURATION_TICKS = 5 * 20;
+    // Stay above the ten-second night vision flicker threshold.
+    private static final int NIGHT_VISION_TICKS = 12 * 20;
 
     public PocketDemonItem(Properties settings) {
         super(settings);
@@ -24,6 +26,7 @@ public class PocketDemonItem extends Item {
     public void inventoryTick(ItemStack stack, ServerLevel world, Entity entity, EquipmentSlot slot) {
         if (!world.isClientSide() && entity instanceof LivingEntity livingEntity) {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.HASTE, EFFECT_DURATION_TICKS, 0, true, false, true));
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, NIGHT_VISION_TICKS, 0, true, false, true));
         }
 
         super.inventoryTick(stack, world, entity, slot);

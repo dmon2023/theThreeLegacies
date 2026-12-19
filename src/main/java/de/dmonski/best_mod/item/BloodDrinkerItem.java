@@ -24,10 +24,13 @@ import net.minecraft.world.item.component.TooltipDisplay;
 public final class BloodDrinkerItem extends Item {
     private static final Identifier DAMAGE = Identifier.fromNamespaceAndPath("best_mod", "blooddrinker_damage");
     private static final int MAX_DRAIN_RITES = 4;
-    private static final int RUSH = 5;
+    private static final int SHARPNESS = 5;
     private static final int DRAIN = 10;
-    private static final int CRIPPLE = 25;
+    private static final int CRIPPLE = 20;
+    private static final int LUNGE = 30;
+    private static final int CRIT = 40;
     private static final int FURY = 50;
+    private static final int BREAK = 75;
     private static final int CONSECRATION = 100;
 
     public BloodDrinkerItem(Properties properties) {
@@ -52,8 +55,32 @@ public final class BloodDrinkerItem extends Item {
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel world, Entity entity, EquipmentSlot slot) {
         super.inventoryTick(stack, world, entity, slot);
-        if (entity instanceof ServerPlayer player && rites(stack) >= MAX_DRAIN_RITES) {
+        if (!(entity instanceof ServerPlayer player)) return;
+        ensureEnchantments(stack, player);
+        if (slot == EquipmentSlot.MAINHAND && power(stack) >= FURY) {
+            player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 10, 1, true, false));
+        }
+        if (rites(stack) >= MAX_DRAIN_RITES) {
             WeaponAdvancements.award(player, WeaponAdvancements.BLOOD);
+        }
+    }
+
+    public static boolean breaksShield(ItemStack stack) {
+        return stack.is(ModItems.BLOODDRINKER) && power(stack) >= BREAK;
+    }
+
+    public static boolean alwaysCrit(ItemStack stack) {
+        return stack.is(ModItems.BLOODDRINKER) && power(stack) >= CRIT;
+    }
+
+    private static void ensureEnchantments(ItemStack stack, ServerPlayer player) {
+        if (power(stack) < SHARPNESS) return;
+        var enchantments = player.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
+        var sharpness = enchantments.getOrThrow(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS);
+        if (stack.getEnchantments().getLevel(sharpness) < 10) stack.enchant(sharpness, 10);
+        if (power(stack) >= LUNGE) {
+            var lunge = enchantments.getOrThrow(net.minecraft.world.item.enchantment.Enchantments.LUNGE);
+            if (stack.getEnchantments().getLevel(lunge) < 5) stack.enchant(lunge, 5);
         }
     }
 
@@ -70,19 +97,19 @@ public final class BloodDrinkerItem extends Item {
     public static void onKill(ItemStack stack, ServerPlayer player) {
         stack.set(ModItems.KILLS_COMPONENT, kills(stack) + 1);
         WeaponDamage.update(stack, DAMAGE, kills(stack) / 5);
-        if (power(stack) >= RUSH) {
-            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 100, 1));
-        }
-        if (power(stack) >= FURY) {
-            player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 100, 1));
-        }
+        ensureEnchantments(stack, player);
         player.playSound(SoundEvents.WARDEN_HEARTBEAT, 0.7f, 1.2f);
     }
 
     public static void onHit(ItemStack stack, ServerPlayer player, LivingEntity target, float damage) {
         if (power(stack) < DRAIN) return;
         int healing = 2 + Math.min(rites(stack), MAX_DRAIN_RITES);
-        player.heal(Math.min(damage, healing));
+        float drain = Math.min(damage, healing);
+        float overflow = drain - (player.getMaxHealth() - player.getHealth());
+        player.heal(drain);
+        if (overflow > 0 && DamnedArmor.full(player)) {
+            player.setAbsorptionAmount(Math.min(player.getMaxAbsorption(), player.getAbsorptionAmount() + overflow));
+        }
         player.level().sendParticles(ParticleTypes.DAMAGE_INDICATOR, target.getX(), target.getY(0.6),
                 target.getZ(), 6, 0.2, 0.2, 0.2, 0.08);
         if (power(stack) >= CRIPPLE && target.isAlive()) {
@@ -98,7 +125,7 @@ public final class BloodDrinkerItem extends Item {
         tooltip.accept(Component.translatable(key + "oath").withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC));
         tooltip.accept(Component.translatable(key + "stats", kills(stack), kills(stack) / 5, rites(stack))
                 .withStyle(ChatFormatting.RED));
-        for (int threshold : new int[]{RUSH, DRAIN, CRIPPLE, FURY}) {
+        for (int threshold : new int[]{SHARPNESS, DRAIN, CRIPPLE, LUNGE, CRIT, FURY, BREAK}) {
             tooltip.accept(Component.translatable(key + threshold, 2 + Math.min(rites(stack), MAX_DRAIN_RITES))
                     .withStyle(power(stack) >= threshold ? ChatFormatting.GOLD : ChatFormatting.GRAY));
         }

@@ -19,6 +19,8 @@ public class Best_modClient implements ClientModInitializer {
     public void onInitializeClient() {
         Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.LEMON_BOMB.builtInRegistryHolder().key().identifier(),
                 (EntityRendererProvider<LemonBombEntity>) ThrownItemRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.SCHEINRIESE.builtInRegistryHolder().key().identifier(),
+                (EntityRendererProvider<de.dmonski.best_mod.entity.Scheinriese>) ScheinrieseRenderer::new);
         ClientTickEvents.END_CLIENT_TICK.register(Best_modClient::spawnPocketDemonParticles);
     }
 
@@ -34,6 +36,12 @@ public class Best_modClient implements ClientModInitializer {
         double y = center.y + Math.sin(time * 1.7D) * 0.25D;
         double z = center.z + Math.sin(time) * radius;
 
+        if (de.dmonski.best_mod.item.DamnedArmor.full(client.player)) {
+            var violet = new net.minecraft.core.particles.DustParticleOptions(0xAA42FF, 1.2f);
+            client.level.addParticle(violet, x, y, z, 0, 0.02, 0);
+            client.level.addParticle(violet, x, y + 0.12, z, 0, 0.02, 0);
+            return;
+        }
         client.level.addParticle(ParticleTypes.SOUL, x, y, z, 0.0D, 0.02D, 0.0D);
         client.level.addParticle(ParticleTypes.SOUL_FIRE_FLAME, x, y + 0.08D, z, 0.0D, 0.0D, 0.0D);
 
@@ -42,3 +50,5 @@ public class Best_modClient implements ClientModInitializer {
         }
     }
 }
+
+

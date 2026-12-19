@@ -1,0 +1,40 @@
+package de.dmonski.best_mod.mixin;
+
+import de.dmonski.best_mod.item.BloodDrinkerItem;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(Player.class)
+abstract class BloodDrinkerMixin {
+    @ModifyVariable(method = "stabAttack", at = @At("HEAD"), argsOnly = true, ordinal = 0)
+    private float criticalStab(float damage, EquipmentSlot slot) {
+        Player player = (Player)(Object)this;
+        return BloodDrinkerItem.alwaysCrit(player.getItemBySlot(slot)) ? damage * 1.5F : damage;
+    }
+
+    @Inject(method = "stabAttack", at = @At("HEAD"))
+    private void disableShield(EquipmentSlot slot, Entity target, float damage, boolean hurt,
+                               boolean knockback, boolean dismount, CallbackInfoReturnable<Boolean> result) {
+        Player player = (Player)(Object)this;
+        if (hurt && !player.level().isClientSide() && target instanceof Player defender
+                && defender.isBlocking() && BloodDrinkerItem.breaksShield(player.getItemBySlot(slot))) {
+            defender.getCooldowns().addCooldown(defender.getUseItem(), 100);
+            defender.stopUsingItem();
+        }
+    }
+
+    @Inject(method = "stabAttack", at = @At("RETURN"))
+    private void showCriticalHit(EquipmentSlot slot, Entity target, float damage, boolean hurt,
+                                 boolean knockback, boolean dismount, CallbackInfoReturnable<Boolean> result) {
+        Player player = (Player)(Object)this;
+        if (hurt && result.getReturnValue() && BloodDrinkerItem.alwaysCrit(player.getItemBySlot(slot))) {
+            player.crit(target);
+        }
+    }
+}

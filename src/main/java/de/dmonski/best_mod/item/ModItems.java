@@ -21,6 +21,7 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import com.mojang.serialization.Codec;
 
 import java.util.function.UnaryOperator;
+import net.minecraft.world.item.equipment.ArmorType;
 
 public class ModItems {
 
@@ -36,6 +37,17 @@ public class ModItems {
 
     public static final Item BLOODDRINKER = registerItem("blooddrinker",
         new BloodDrinkerItem(properties("blooddrinker")));
+
+    public static final DataComponentType<Long> RESCUE_TIME = registerComponent("rescue_time", b -> b.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
+    public static final Item CROWN = armor("crown", ArmorType.HELMET);
+    public static final Item PLATE = armor("chestplate", ArmorType.CHESTPLATE);
+    public static final Item GREAVES = armor("leggings", ArmorType.LEGGINGS);
+    public static final Item BOOTS = armor("boots", ArmorType.BOOTS);
+
+    private static Item armor(String piece, ArmorType type) {
+        String name = "damned_" + piece;
+        return registerItem(name, new DamnedArmor(properties(name), type));
+    }
 
     public static final Item LEMON = registerItem("lemon",
         new Item(properties("lemon").food(new FoodProperties.Builder()
@@ -80,6 +92,10 @@ public class ModItems {
             content.accept(SOULDRINKER);
             content.accept(BLOODDRINKER);
             content.accept(LEMON_BOMB);
+            content.accept(CROWN);
+            content.accept(PLATE);
+            content.accept(GREAVES);
+            content.accept(BOOTS);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(content -> {

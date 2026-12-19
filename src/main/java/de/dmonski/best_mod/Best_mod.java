@@ -23,6 +23,7 @@ public class Best_mod implements ModInitializer {
         ModEntities.registerModEntities();
         ModRecipes.registerRecipes();
         AttackHandler.register();
+        de.dmonski.best_mod.item.DamnedArmor.register();
         DmonskiSummonHandler.register();
         ModLootTableModifiers.modifyLootTables();
 

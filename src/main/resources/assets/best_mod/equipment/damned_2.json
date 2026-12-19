@@ -1,0 +1,20 @@
+{
+    "layers":  {
+                   "humanoid":  [
+                                    {
+                                        "texture":  "best_mod:damned"
+                                    },
+                                    {
+                                        "texture":  "best_mod:soul_cracks_2"
+                                    }
+                                ],
+                   "humanoid_leggings":  [
+                                             {
+                                                 "texture":  "best_mod:damned"
+                                             },
+                                             {
+                                                 "texture":  "best_mod:soul_cracks_2"
+                                             }
+                                         ]
+               }
+}
