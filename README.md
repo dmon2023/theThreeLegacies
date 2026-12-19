@@ -2,7 +2,7 @@
 
 **Neu dabei?** [Zum Spielerguide und zum Rennen um die schwarzen Flügel](SPIELERGUIDE.md)
 
-Ab 1.15.0 lautet die Mod-ID `the_three_legacies`. Installiere `the_three_legacies-1.15.0.jar` auf Client und Server und entferne die frühere JAR. Starte eine neue Welt. Für ältere Testwelten gibt es keine Migration.
+Ab 1.15.0 lautet die Mod-ID `the_three_legacies`. Installiere `the_three_legacies-1.16.0.jar` auf Client und Server und entferne die frühere JAR. Welten aus 1.15.0 verwenden bereits dieselbe Mod-ID. Für Testwelten vor 1.15.0 gibt es keine Migration.
 
 [Spielerguide](SPIELERGUIDE.md) · [Geschichte](STORY.md) · [Roadmap](ROADMAP.md)
 
@@ -52,9 +52,36 @@ Mit Rechtsklick auf die Laterne rufst du Tur Tur einmal pro Nacht in jedem Biom 
 
 Zum Testen mit Cheats eignen sich `/time set night`, `/summon the_three_legacies:scheinriese` und `/give @s the_three_legacies:wanderer_lantern`.
 
+### Kampfbalance ab 1.16.0
+
+Jeder Aufstieg oder jede Weihe wandelt genau 100 Kills in einen Rang um. Für den Schadensbonus zählen alle Ränge und die übrigen Kills zusammen. Vorhandene Waffen aktualisieren ihren Bonus beim Halten in der Haupthand. Bereits vor 1.16.0 beim Aufstieg gelöschte überschüssige Kills lassen sich nicht rekonstruieren.
+
+| Kills insgesamt | Kills je weiterem Schadenspunkt | Bonus am Ende der Stufe |
+| --- | --- | --- |
+| 0 bis 100 | 5 | +20 |
+| 100 bis 300 | 20 | +30 |
+| 300 bis 800 | 50 | +40 |
+| 800 bis 1.800 | 100 | +50 |
+| Ab 1.800 | Maximum erreicht | +50 |
+
+Im PvP zählen nach der Rüstung noch 60 % des Schadens direkter legendärer Waffentreffer und markierter Seelenfeuerbälle. Pro Schadensereignis gilt vor weiteren Schutzeffekten eine Grenze von 11 Lebenspunkten für Seele, 9 für Blut und 14 für Knochen. Gegen das vollständige gegnerische Set kommt nach der Begrenzung ein Konterbonus von 15 % hinzu. Seele kontert Knochen, Knochen kontert Blut und Blut kontert Seele. Für normale Waffen und Angriffe gegen Kreaturen gilt diese PvP-Regel nicht.
+
+| Essenzen | Blutmond | Weltenbrecher |
+| --- | --- | --- |
+| 0 | Lebensraub, Tempo im Schatten, Blutnebel | Titanensprung, Fallschutz, Erdbeben, Langsamkeit I |
+| 10 | 11 Herzen, Nachtsicht | 12 Herzen |
+| 25 | 12 Herzen, überschüssige Heilung lädt bis zu fünf Absorptionsherzen | 14 Herzen, Widerstand I |
+| 50 | 13 Herzen, Blutnebel weicht innerhalb von zwei Sekunden einem Angriff aus | 17 Herzen, alle fünf Sekunden ein halbes Herz Heilung |
+| 100 | 14 Herzen, Tempo II im Schatten, Nebelsprung bis sechs Blöcke | 20 Herzen |
+| 250 | 16 Herzen, Stärke I | 25 Herzen, Stärke I |
+| 500 | 18 Herzen, Rettung mit Fledermausschwarm und Unsichtbarkeit | 32 Herzen, Rettung mit fünf Sekunden Widerstand V |
+| 1.000 | 20 Herzen, mit Waffe Tempo III im Schatten und zehn Blöcke Nebelsprung | 40 Herzen, mit Waffe doppelte Größe, mehr Reichweite und Widerstand II |
+
+Herzen sind Gesamtwerte ohne Absorption. Jedes vollständige Set rettet ab 500 Essenzen einmal in fünf Minuten mit einem halben Herz. Die Abklingzeit liegt auf dem Brustpanzer. Direkte Sonne halbiert den Lebensraub des Blutmondsets und unterdrückt dessen passives Tempo. Gegen Spieler heilt der Lebensraub von Waffe und Set zusammen höchstens ein Herz je Treffer vor Sonnenabzug.
+
 ### Seelentrinker – das Schwert
 
-Der Seelentrinker ist ein unzerbrechliches Netheritschwert. Mit jedem besiegten Gegner sammelt es eine Seele. Je fünf Seelen erhöhen den Angriffsschaden um einen Punkt.
+Der Seelentrinker ist ein unzerbrechliches Netheritschwert. Mit jedem besiegten Gegner sammelt es eine Seele.
 
 Die Waffenprüfung steht im [Spielerguide](SPIELERGUIDE.md).
 
@@ -70,11 +97,11 @@ Die Waffenprüfung steht im [Spielerguide](SPIELERGUIDE.md).
 | 50 | Seelenspaltung |
 | 100 | Aufstieg möglich |
 
-Für den **Aufstieg** legst du das Schwert in die Mitte der Werkbank und umgibst es mit acht Netheritbarren. Danach sammelst du erneut Seelen und schaltest weitere Fähigkeiten frei, darunter Widerstand ab 70, Stärke ab 80, Regeneration ab 90 und eine Schadensaura ab 100 neuen Seelen.
+Für den **Aufstieg** legst du das Schwert in die Mitte der Werkbank und umgibst es mit acht Netheritbarren. Danach sammelst du erneut Seelen und schaltest weitere Fähigkeiten frei, darunter Widerstand II ab 70, Stärke II ab 80, Regeneration ab 90 und eine Schadensaura ab 100 neuen Seelen.
 
 ### Bluttrinker – der Speer
 
-Der Bluttrinker ist ein unzerbrechlicher Netheritspeer. Jeder besiegte Gegner zählt als Blutopfer. Je fünf Blutopfer erhöhen den Angriffsschaden um einen Punkt.
+Der Bluttrinker ist ein unzerbrechlicher Netheritspeer. Jeder besiegte Gegner zählt als Blutopfer.
 
 Die Waffenprüfung steht im [Spielerguide](SPIELERGUIDE.md).
 
@@ -91,7 +118,7 @@ Die Waffenprüfung steht im [Spielerguide](SPIELERGUIDE.md).
 | 75 | Schildbrecher deaktiviert den Schild eines blockenden Spielers für 5 Sekunden. |
 | 100 | Du kannst den Speer weihen. |
 
-Für die **Weihe** legst du den Speer in die Mitte der Werkbank und umgibst ihn mit acht Netheritbarren. Der Blutopferzähler und der Schadensbonus beginnen wieder bei null. Die freigeschalteten Fähigkeiten bleiben erhalten. Jede der ersten vier Weihen erhöht die maximale Heilung pro Treffer um einen Lebenspunkt auf bis zu 6 Lebenspunkte (3 Herzen).
+Für die **Weihe** legst du den Speer in die Mitte der Werkbank und umgibst ihn mit acht Netheritbarren. Die Weihe verbraucht 100 Blutopfer. Überschuss und Schadensbonus bleiben erhalten. Die freigeschalteten Fähigkeiten bleiben erhalten. Jede der ersten vier Weihen erhöht die maximale Heilung pro Treffer um einen Lebenspunkt auf bis zu 6 Lebenspunkte (3 Herzen).
 
 ### Rüstung der Verdammten
 
@@ -140,12 +167,12 @@ Trage alle vier Teile, um pro besiegtem Gegner eine Seele zu sammeln. Der Brustp
 | 10 | Regeneration I und erste leuchtende Risse |
 | 25 | Widerstand I |
 | 50 | Insgesamt 7 zusätzliche Herzen inklusive Brustpanzer |
-| 100 | Angreifer erleiden 4 Punkte Gegenschaden |
+| 100 | Angreifer erleiden 4 Punkte Gegenschaden. Alle zehn Sekunden lädt sich ein Absorptionsherz auf, bis zu drei Herzen. |
 | 250 | Insgesamt 10 zusätzliche Herzen und Immunität gegen Gift und Wither |
 | 500 | Insgesamt 15 zusätzliche Herzen. Ein tödlicher Treffer lässt dir ein halbes Herz. Danach muss sich der Brustpanzer fünf Spielminuten aufladen. Schaden, der Unverwundbarkeit umgeht, ist ausgenommen. |
 | 1.000 | Insgesamt 20 zusätzliche Herzen und schwarze Elytra-Flügel. Drücke in der Luft die Sprungtaste zum Gleiten. Zwei schnelle Tastendrücke geben dir auch im Flug etwa zehn Blöcke Auftrieb ohne Abklingzeit. Blickrichtung und Flugtempo beeinflussen die Höhe. |
 
-Die violetten Risse werden bei 100, 500 und 1.000 Seelen stärker. Mit dem **Seelentrinker** in der Haupthand erhältst du zwei Seelen pro Gegner. Überschüssige Heilung des **Bluttrinkers** füllt bis zu fünf zusätzliche Absorptionsherzen. **Dmonski** im Inventar verleiht zusätzlich Glück II und seine Partikel werden violett.
+Die violetten Risse werden bei 100, 500 und 1.000 Seelen stärker. Mit dem **Seelentrinker** in der Haupthand erhältst du zwei Seelen pro Gegner. **Dmonski** im Inventar verleiht zusätzlich Glück II und seine Partikel werden violett.
 
 Mit Cheats kannst du die letzte Stufe direkt ausprobieren. Lege alle vier Teile an.
 
@@ -166,7 +193,7 @@ Die abgeschlossene Verwandlung wird pro Spieler und Spielstand gespeichert. Rune
 
 Besiege Kharum nach der Prüfung mit 64 Skeletten und vier Runen. Hole Bonecrusher mit der Tafel am Amboss ab.
 
-Der unzerbrechliche Streitkolben gewinnt pro fünf Kills einen Punkt Angriffsschaden.
+Der Streitkolben ist unzerbrechlich.
 
 | Kills | Freischaltung |
 | ---: | --- |
@@ -179,7 +206,7 @@ Der unzerbrechliche Streitkolben gewinnt pro fünf Kills einen Punkt Angriffssch
 | 75 | Durchbruch X (Breach) |
 | 100 | Aufstieg zum Weltenbrecher |
 
-Umgib den Bonecrusher in der Werkbank mit acht Netheritbarren. Jeder Aufstieg verbraucht 100 Kills, erhält Fähigkeiten und Schadensbonus und erhöht den Erdbebenschaden um zwei Punkte. Testbefehl `/give @s the_three_legacies:bonecrusher[the_three_legacies:kills=100]`.
+Umgib den Bonecrusher in der Werkbank mit acht Netheritbarren. Jeder Aufstieg verbraucht 100 Kills, erhält Fähigkeiten und Schadensbonus und erhöht bei den ersten sechs Aufstiegen den Erdbebenschaden um je zwei Punkte. Testbefehl `/give @s the_three_legacies:bonecrusher[the_three_legacies:kills=100]`.
 
 ### Pausierte Inhalte
 

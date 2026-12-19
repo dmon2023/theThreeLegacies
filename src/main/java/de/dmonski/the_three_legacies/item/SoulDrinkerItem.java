@@ -39,7 +39,6 @@ import java.util.List;
 
 public class SoulDrinkerItem extends Item {
 
-    private static final int SOULS_PER_DAMAGE_UPGRADE = 5;
     public static final int LEVEL_SHIELD_BREAK = 5;
     public static final int LEVEL_ALWAYS_CRIT = 10;
     public static final int LEVEL_MACE_SMASH = 20;
@@ -75,8 +74,9 @@ public class SoulDrinkerItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag type) {
         int kills = getKills(stack);
         int ascensions = getAscensions(stack);
-        int damageBonus = getDamageBonus(kills);
-        int nextUpgradeProgress = kills % SOULS_PER_DAMAGE_UPGRADE;
+        int total = getEffectiveUpgradeLevel(stack);
+        int damageBonus = WeaponDamage.bonus(total);
+        int step = WeaponDamage.step(total);
 
         tooltip.accept(Component.translatable("item.the_three_legacies.souldrinker.kills", kills).withStyle(ChatFormatting.DARK_PURPLE));
         if (ascensions > 0) {
@@ -85,7 +85,7 @@ public class SoulDrinkerItem extends Item {
         if (damageBonus > 0) {
             tooltip.accept(Component.translatable("item.the_three_legacies.souldrinker.damage_bonus", damageBonus).withStyle(ChatFormatting.RED));
         }
-        tooltip.accept(Component.translatable("item.the_three_legacies.souldrinker.next_upgrade", nextUpgradeProgress, SOULS_PER_DAMAGE_UPGRADE).withStyle(ChatFormatting.GRAY));
+        if (damageBonus < 50) tooltip.accept(Component.translatable("item.the_three_legacies.souldrinker.next_upgrade", total % step, step).withStyle(ChatFormatting.GRAY));
         if (isReadyToAscend(stack)) {
             tooltip.accept(Component.translatable("item.the_three_legacies.souldrinker.ready_to_ascend").withStyle(ChatFormatting.AQUA));
         }
@@ -98,6 +98,10 @@ public class SoulDrinkerItem extends Item {
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel world, Entity entity, EquipmentSlot slot) {
         if (!de.dmonski.the_three_legacies.entity.Campaign.allowed(entity,stack)) return;
+        if (slot==EquipmentSlot.MAINHAND) {
+            WeaponDamage.update(stack,ATTACK_DAMAGE_MODIFIER_ID,WeaponDamage.bonus(getEffectiveUpgradeLevel(stack)));
+            if (getAscensions(stack)>0 && entity.tickCount%20==0) applyAscendedEnchantments(stack,world.registryAccess());
+        }
         if (entity instanceof ServerPlayer player && hasAscendedUpgrade(stack, ASCENDED_LEVEL_AURA)) {
             WeaponAdvancements.award(player, WeaponAdvancements.SOUL);
         }
@@ -134,6 +138,7 @@ public class SoulDrinkerItem extends Item {
             Vec3 direction = user.getLookAngle().normalize();
             Vec3 position = user.getEyePosition().add(direction.scale(1.4D));
             LargeFireball fireball = new LargeFireball(world, user, direction.scale(2.0D), FIREBALL_EXPLOSION_POWER);
+            fireball.entityTags().add("the_three_legacies.soul_fireball");
             fireball.setPos(position);
             world.addFreshEntity(fireball);
 
@@ -153,10 +158,6 @@ public class SoulDrinkerItem extends Item {
         if (hasUpgrade(stack, LEVEL_SHIELD_BREAK) && target instanceof Player targetPlayer && targetPlayer.isBlocking()) {
             targetPlayer.getCooldowns().addCooldown(targetPlayer.getUseItem(), 100);
             targetPlayer.stopUsingItem();
-        }
-
-        if (hasUpgrade(stack, LEVEL_ALWAYS_CRIT) && attacker instanceof ServerPlayer serverPlayer) {
-            serverPlayer.crit(target);
         }
 
         if (hasUpgrade(stack, LEVEL_MACE_SMASH) && MaceItem.canSmashAttack(attacker)) {
@@ -182,25 +183,21 @@ public class SoulDrinkerItem extends Item {
     }
 
     public static boolean hasAscendedUpgrade(ItemStack stack, int requiredKills) {
-        return getAscensions(stack) > 0 && getKills(stack) >= requiredKills;
+        return getAscensions(stack) > 0 && getEffectiveUpgradeLevel(stack) >= LEVEL_ASCEND + requiredKills;
     }
 
     public static void addKill(ItemStack stack, HolderLookup.Provider registries) {
         int newKills = getKills(stack) + 1;
         stack.set(ModItems.KILLS_COMPONENT, newKills);
 
-        WeaponDamage.update(stack, ATTACK_DAMAGE_MODIFIER_ID, getDamageBonus(newKills));
+        WeaponDamage.update(stack, ATTACK_DAMAGE_MODIFIER_ID, WeaponDamage.bonus(getEffectiveUpgradeLevel(stack)));
         applyAscendedEnchantments(stack, registries);
     }
 
     public static void ascend(ItemStack stack) {
-        stack.set(ModItems.KILLS_COMPONENT, 0);
+        stack.set(ModItems.KILLS_COMPONENT, getKills(stack) - LEVEL_ASCEND);
         stack.set(ModItems.ASCENSIONS_COMPONENT, getAscensions(stack) + 1);
-        WeaponDamage.update(stack, ATTACK_DAMAGE_MODIFIER_ID, 0);
-    }
-
-    private static int getDamageBonus(int kills) {
-        return kills / SOULS_PER_DAMAGE_UPGRADE;
+        WeaponDamage.update(stack, ATTACK_DAMAGE_MODIFIER_ID, WeaponDamage.bonus(getEffectiveUpgradeLevel(stack)));
     }
 
     private static int getEffectiveUpgradeLevel(ItemStack stack) {
@@ -279,20 +276,22 @@ public class SoulDrinkerItem extends Item {
 
     private static void addEnchantmentIfUnlocked(ItemStack stack, HolderLookup.RegistryLookup<Enchantment> enchantments, int requiredKills, ResourceKey<Enchantment> enchantment, int level) {
         if (hasAscendedUpgrade(stack, requiredKills)) {
-            stack.enchant(enchantments.getOrThrow(enchantment), level);
+            var holder=enchantments.getOrThrow(enchantment);
+            if (stack.getEnchantments().getLevel(holder)<level) stack.enchant(holder,level);
         }
     }
 
     private static void addAscendedPassiveEffects(ItemStack stack, LivingEntity livingEntity) {
         if (hasAscendedUpgrade(stack, ASCENDED_LEVEL_RESISTANCE)) {
-            livingEntity.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, PASSIVE_EFFECT_DURATION_TICKS, 3, true, false, true));
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, PASSIVE_EFFECT_DURATION_TICKS, 1, true, false, true));
         }
 
         if (hasAscendedUpgrade(stack, ASCENDED_LEVEL_STRENGTH)) {
-            livingEntity.addEffect(new MobEffectInstance(MobEffects.STRENGTH, PASSIVE_EFFECT_DURATION_TICKS, 3, true, false, true));
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.STRENGTH, PASSIVE_EFFECT_DURATION_TICKS, 1, true, false, true));
         }
 
-        if (hasAscendedUpgrade(stack, ASCENDED_LEVEL_REGENERATION)) {
+        var current=livingEntity.getEffect(MobEffects.REGENERATION);
+        if (hasAscendedUpgrade(stack, ASCENDED_LEVEL_REGENERATION) && (current==null || current.getAmplifier()<1)) {
             livingEntity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, PASSIVE_EFFECT_DURATION_TICKS, 1, true, false, true));
         }
     }

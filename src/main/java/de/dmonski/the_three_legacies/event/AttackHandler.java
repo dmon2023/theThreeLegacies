@@ -56,8 +56,9 @@ public class AttackHandler {
         });
 
         ServerLivingEntityEvents.AFTER_DAMAGE.register((target, source, base, taken, blocked) -> {
-            if (!blocked && taken > 0 && source.getDirectEntity() instanceof ServerPlayer player
-                    && Campaign.allowed(player,player.getMainHandItem()) && player.getMainHandItem().is(ModItems.BLOODDRINKER)) {
+            if (!blocked && taken > 0 && !source.is(net.minecraft.world.damagesource.DamageTypes.THORNS)
+                    && source.getDirectEntity() instanceof ServerPlayer player
+                    && Campaign.allowed(player,player.getMainHandItem()) && (player.getMainHandItem().is(ModItems.BLOODDRINKER) || de.dmonski.the_three_legacies.entity.Legacy.BLOOD.full(player))) {
                 BloodDrinkerItem.onHit(player.getMainHandItem(), player, target, taken);
             }
         });

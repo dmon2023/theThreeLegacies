@@ -1,6 +1,7 @@
 package de.dmonski.the_three_legacies.item;
 
 import java.util.function.Consumer;
+import de.dmonski.the_three_legacies.entity.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -58,6 +59,7 @@ public final class BloodDrinkerItem extends Item {
         super.inventoryTick(stack, world, entity, slot);
         if (!(entity instanceof ServerPlayer player)) return;
         ensureEnchantments(stack, player);
+        if (slot == EquipmentSlot.MAINHAND) WeaponDamage.update(stack,DAMAGE,WeaponDamage.bonus(power(stack)));
         if (slot == EquipmentSlot.MAINHAND && power(stack) >= FURY) {
             player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 10, 1, true, false));
         }
@@ -91,29 +93,36 @@ public final class BloodDrinkerItem extends Item {
 
     public static void consecrate(ItemStack stack) {
         stack.set(ModItems.ASCENSIONS_COMPONENT, rites(stack) + 1);
-        stack.set(ModItems.KILLS_COMPONENT, 0);
-        WeaponDamage.update(stack, DAMAGE, 0);
+        stack.set(ModItems.KILLS_COMPONENT, kills(stack) - CONSECRATION);
+        WeaponDamage.update(stack, DAMAGE, WeaponDamage.bonus(power(stack)));
     }
 
     public static void onKill(ItemStack stack, ServerPlayer player) {
         stack.set(ModItems.KILLS_COMPONENT, kills(stack) + 1);
-        WeaponDamage.update(stack, DAMAGE, kills(stack) / 5);
+        WeaponDamage.update(stack, DAMAGE, WeaponDamage.bonus(power(stack)));
         ensureEnchantments(stack, player);
         player.playSound(SoundEvents.WARDEN_HEARTBEAT, 0.7f, 1.2f);
     }
 
     public static void onHit(ItemStack stack, ServerPlayer player, LivingEntity target, float damage) {
-        if (power(stack) < DRAIN) return;
-        int healing = 2 + Math.min(rites(stack), MAX_DRAIN_RITES);
-        float drain = Math.min(damage, healing);
-        float overflow = drain - (player.getMaxHealth() - player.getHealth());
+        boolean spear=stack.is(ModItems.BLOODDRINKER);
+        boolean set=Legacy.BLOOD.full(player);
+        float healing=spear && power(stack)>=DRAIN ? 2 + Math.min(rites(stack),MAX_DRAIN_RITES) : 0;
+        if (set) healing+=Math.min(damage*.25f,Legacy.BLOOD.ready(player) ? 6 : 3);
+        if (healing<=0) return;
+        float drain=Math.min(damage,healing);
+        if (target instanceof ServerPlayer) drain=Math.min(2,drain);
+        if (set && Powers.sunlit(player)) drain*=.5f;
+        float overflow=drain-(player.getMaxHealth()-player.getHealth());
         player.heal(drain);
-        if (overflow > 0 && DamnedArmor.full(player)) {
-            player.setAbsorptionAmount(Math.min(player.getMaxAbsorption(), player.getAbsorptionAmount() + overflow));
+        if (overflow>0 && set && Legacy.BLOOD.essence(player)>=25) {
+            float cap=Math.min(10,player.getMaxAbsorption());
+            if (player.getAbsorptionAmount()<cap)
+                player.setAbsorptionAmount(Math.min(cap,player.getAbsorptionAmount()+overflow));
         }
         player.level().sendParticles(ParticleTypes.DAMAGE_INDICATOR, target.getX(), target.getY(0.6),
                 target.getZ(), 6, 0.2, 0.2, 0.2, 0.08);
-        if (power(stack) >= CRIPPLE && target.isAlive()) {
+        if (spear && power(stack) >= CRIPPLE && target.isAlive()) {
             target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1));
         }
     }
@@ -124,7 +133,7 @@ public final class BloodDrinkerItem extends Item {
         super.appendHoverText(stack, context, display, tooltip, type);
         String key = "item.the_three_legacies.blooddrinker.";
         tooltip.accept(Component.translatable(key + "oath").withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC));
-        tooltip.accept(Component.translatable(key + "stats", kills(stack), kills(stack) / 5, rites(stack))
+        tooltip.accept(Component.translatable(key + "stats", kills(stack), WeaponDamage.bonus(power(stack)), rites(stack))
                 .withStyle(ChatFormatting.RED));
         for (int threshold : new int[]{SHARPNESS, DRAIN, CRIPPLE, LUNGE, CRIT, FURY, BREAK}) {
             tooltip.accept(Component.translatable(key + threshold, 2 + Math.min(rites(stack), MAX_DRAIN_RITES))

@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 public final class Powers {
     private static final Identifier TITAN=Identifier.fromNamespaceAndPath("the_three_legacies","titan");
     private static final AttachmentType<Long> READY=AttachmentRegistry.create(Identifier.fromNamespaceAndPath("the_three_legacies","next_power"));
+    private static final AttachmentType<Long> DODGE=AttachmentRegistry.create(Identifier.fromNamespaceAndPath("the_three_legacies","mist_dodge"));
     private static final AttachmentType<Boolean> HELD=AttachmentRegistry.create(Identifier.fromNamespaceAndPath("the_three_legacies","titan_jump"));
 
     private static void bonus(ServerPlayer p, Holder<Attribute> attribute,double amount) {
@@ -26,11 +27,44 @@ public final class Powers {
         }
     }
 
+    public static float duelDamage(Legacy attack,ServerPlayer victim,float damage) {
+        Legacy defense=Campaign.path(victim);
+        boolean counter=(attack==Legacy.SOUL && defense==Legacy.BONE
+                || attack==Legacy.BONE && defense==Legacy.BLOOD
+                || attack==Legacy.BLOOD && defense==Legacy.SOUL) && defense.full(victim);
+        float cap=switch(attack) {
+            case BONE -> 14;
+            case BLOOD -> 9;
+            default -> 11;
+        };
+        return Math.min(cap,damage*.60f)*(counter ? 1.15f : 1);
+    }
+
+    static boolean dodge(ServerPlayer p) {
+        if (p.getAttachedOrElse(DODGE,0L)<=p.level().getLevelData().getGameTime() || !Legacy.BLOOD.full(p)) return false;
+        p.removeAttached(DODGE);
+        p.level().sendParticles(ParticleTypes.SMOKE,p.getX(),p.getY(.5),p.getZ(),40,.35,.6,.35,.04);
+        return true;
+    }
+
+    public static boolean sunlit(ServerPlayer p) {
+        var world=p.level();
+        return world.dimension()==net.minecraft.world.level.Level.OVERWORLD && world.isBrightOutside()
+                && !world.isRaining() && world.canSeeSky(p.blockPosition()) && !p.isInWater();
+    }
+
+    public static int hearts(Legacy path,int n) {
+        if (path==Legacy.BLOOD) return n>=1000 ? 10 : n>=500 ? 8 : n>=250 ? 6 : n>=100 ? 4 : n>=50 ? 3 : n>=25 ? 2 : n>=10 ? 1 : 0;
+        if (path==Legacy.BONE) return n>=1000 ? 30 : n>=500 ? 22 : n>=250 ? 15 : n>=100 ? 10 : n>=50 ? 7 : n>=25 ? 4 : n>=10 ? 2 : 0;
+        return 0;
+    }
+
     static void tick(ServerPlayer p) {
         var path=Campaign.path(p);
         boolean bone=path==Legacy.BONE && path.full(p);
         boolean blood=path==Legacy.BLOOD && path.full(p);
-        boolean awakened=(bone || blood) && path.essence(p)>=1000 && path.armed(p);
+        int n=(bone || blood) ? path.essence(p) : 0;
+        boolean awakened=n>=1000 && path.armed(p);
         boolean titan=bone && awakened;
         bonus(p,Attributes.SCALE,titan ? 1 : 0);
         bonus(p,Attributes.ENTITY_INTERACTION_RANGE,titan ? 2 : 0);
@@ -50,9 +84,13 @@ public final class Powers {
         }
         if (p.tickCount%10!=0) return;
         if (blood) {
-            p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION,240,0,true,false));
-            p.addEffect(new MobEffectInstance(MobEffects.SPEED,30,awakened ? 2 : 0,true,false));
-        } else p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE,30,awakened ? 1 : 0,true,false));
+            if (n>=10) p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION,240,0,true,false));
+            if (!sunlit(p)) p.addEffect(new MobEffectInstance(MobEffects.SPEED,30,awakened ? 2 : n>=100 ? 1 : 0,true,false));
+        } else {
+            p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,30,0,true,false));
+            if (n>=25) p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE,30,awakened ? 1 : 0,true,false));
+            if (n>=50 && p.tickCount%100==0) p.heal(1);
+        }
         if (path.essence(p)>=250) p.addEffect(new MobEffectInstance(MobEffects.STRENGTH,30,awakened ? 1 : 0,true,false));
         if (!awakened) return;
         var dust=new DustParticleOptions(blood ? 0xD01442 : 0xFFCA61,1.3f);
@@ -63,6 +101,22 @@ public final class Powers {
             p.level().sendParticles(dust,p.getX()+x*Math.cos(a)+.5*Math.sin(a),p.getY()+y,
                     p.getZ()+x*Math.sin(a)-.5*Math.cos(a),4,.15,.18,.15,0);
         }
+    }
+
+    // Walk the collision box along the sight line. Never cross a wall or land in midair.
+    private static void blink(ServerPlayer p,int range) {
+        var world=p.level();
+        var direction=p.getLookAngle().multiply(1,0,1).normalize();
+        var destination=p.position();
+        for (int step=1;step<=range*4;step++) {
+            var offset=direction.scale(step*.25);
+            var box=p.getBoundingBox().move(offset);
+            if (!world.noCollision(p,box) || !world.getWorldBorder().isWithinBounds(box)) break;
+            var point=p.position().add(offset);
+            var pos=net.minecraft.core.BlockPos.containing(point);
+            if (WandererVisits.safe(world,pos) && !world.noCollision(p,box.move(0,-.15,0))) destination=point;
+        }
+        p.teleportTo(destination.x,destination.y,destination.z);
     }
 
     public static void activate(ServerPlayer p) {
@@ -76,6 +130,8 @@ public final class Powers {
         boolean blood=path==Legacy.BLOOD;
         boolean lord=path.ready(p);
         if (blood) {
+            if (path.essence(p)>=50) p.setAttached(DODGE,now+40);
+            if (path.essence(p)>=100) blink(p,lord ? 10 : 6);
             p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY,120,0,false,false));
             p.addEffect(new MobEffectInstance(MobEffects.SPEED,120,3,false,false));
         }

@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "de.dmonski.the_three_legacies.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["IronGolemMixin", "BombProtectionMixin", "BloodDrinkerMixin", "ArmorEffectsMixin", "LavaWalkMixin"
+  "mixins": ["DuelMixin", "IronGolemMixin", "BombProtectionMixin", "BloodDrinkerMixin", "ArmorEffectsMixin", "LavaWalkMixin"
   ],
   "injectors": {
     "defaultRequire": 1

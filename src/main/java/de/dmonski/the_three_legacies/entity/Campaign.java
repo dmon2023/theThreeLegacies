@@ -109,12 +109,13 @@ public final class Campaign {
         ServerLivingEntityEvents.AFTER_DEATH.register((target,source) -> {
             if (source.getEntity() instanceof ServerPlayer p && p!=target) killed(p,target);
         });
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((target,source,amount) ->
+                !(amount>0 && target instanceof ServerPlayer p && source.getEntity() instanceof LivingEntity
+                  && source.getEntity()!=target && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)
+                  && Powers.dodge(p)));
         ServerLivingEntityEvents.AFTER_DAMAGE.register((target,source,base,taken,blocked) -> {
             if (!blocked && taken>0 && source.getDirectEntity() instanceof Mob mob && mob.entityTags().contains("the_three_legacies.blood"))
                 mob.heal(taken/2);
-            if (!blocked && taken>0 && source.getDirectEntity() instanceof ServerPlayer p
-                    && Legacy.BLOOD.full(p) && allowed(p,p.getMainHandItem()))
-                p.heal(Math.min(taken*.25f, Legacy.BLOOD.ready(p) ? 6 : 3));
         });
         UseItemCallback.EVENT.register((user,world,hand) -> {
             if (user instanceof ServerPlayer p && !allowed(p,p.getItemInHand(hand))) {

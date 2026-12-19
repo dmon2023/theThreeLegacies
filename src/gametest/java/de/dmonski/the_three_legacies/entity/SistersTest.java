@@ -13,6 +13,89 @@ import de.dmonski.the_three_legacies.item.ModItems;
 
 public class SistersTest {
     @GameTest
+    public void balance(GameTestHelper test) throws ReflectiveOperationException {
+        var attacker=test.makeMockServerPlayerInLevel();
+        var victim=test.makeMockServerPlayerInLevel();
+        var world=test.getLevel();
+        var armor=net.minecraft.world.entity.LivingEntity.class.getDeclaredMethod("getDamageAfterArmorAbsorb",
+                net.minecraft.world.damagesource.DamageSource.class,float.class);
+        armor.setAccessible(true);
+        for (var entry:new int[][]{{0,0},{5,1},{99,19},{100,20},{119,20},{120,21},{300,30},{800,40},{1800,50},{5000,50}})
+            test.assertTrue(de.dmonski.the_three_legacies.item.WeaponDamage.bonus(entry[0])==entry[1],"Damage at "+entry[0]);
+        for (var path:Legacy.HOUSES) {
+            var data=Campaign.state(attacker);
+            data.putString("path",path.id);
+            Campaign.save(attacker,data);
+            var stack=new ItemStack(path.weapon());
+            attacker.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,stack);
+            stack.set(ModItems.KILLS_COMPONENT,350);
+            switch (path) {
+                case SOUL -> de.dmonski.the_three_legacies.item.SoulDrinkerItem.ascend(stack);
+                case BLOOD -> de.dmonski.the_three_legacies.item.BloodDrinkerItem.consecrate(stack);
+                case BONE -> de.dmonski.the_three_legacies.item.Bonecrusher.ascend(stack);
+            }
+            test.assertTrue(stack.getOrDefault(ModItems.KILLS_COMPONENT,0)==250,"Surplus kills retained");
+            test.assertTrue(stack.get(DataComponents.ATTRIBUTE_MODIFIERS).modifiers().stream()
+                    .anyMatch(entry -> entry.modifier().amount()==31),"Bonus retained "+path.id);
+            float hit=(float)armor.invoke(victim,attacker.damageSources().playerAttack(attacker),1000f);
+            test.assertTrue(hit==(path==Legacy.BONE ? 14 : path==Legacy.SOUL ? 11 : 9),"Duel cap "+path.id+" got "+hit);
+            var rival=path==Legacy.BONE ? Legacy.BLOOD : path==Legacy.SOUL ? Legacy.BONE : Legacy.SOUL;
+            var target=Campaign.state(victim);
+            target.putString("path",rival.id);
+            Campaign.save(victim,target);
+            for (int i=0;i<4;i++) victim.setItemSlot(Legacy.SLOTS[i],new ItemStack(rival.piece(i)));
+            float counter=(float)armor.invoke(victim,attacker.damageSources().playerAttack(attacker),1000f);
+            test.assertTrue(counter>hit && counter<20,"Counter bonus and survival");
+            for (var slot:Legacy.SLOTS) victim.setItemSlot(slot,ItemStack.EMPTY);
+            var mob=test.spawn(net.minecraft.world.entity.EntityTypes.ZOMBIE,1,1,1);
+            test.assertTrue((float)armor.invoke(mob,attacker.damageSources().playerAttack(attacker),1000f)>100,"PvE uncapped");
+            mob.discard();
+        }
+        attacker.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Items.STICK));
+        test.assertTrue((float)armor.invoke(victim,attacker.damageSources().playerAttack(attacker),1000f)==1000,"Vanilla PvP");
+        test.succeed();
+    }
+
+    @GameTest
+    public void protection(GameTestHelper test) throws ReflectiveOperationException {
+        var p=test.makeMockServerPlayerInLevel();
+        var other=test.makeMockServerPlayerInLevel();
+        var tick=de.dmonski.the_three_legacies.item.DamnedArmor.class.getDeclaredMethod("tickArmor",net.minecraft.server.level.ServerPlayer.class);
+        tick.setAccessible(true);
+        var death=net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.invoker();
+        for (var path:Legacy.HOUSES) {
+            var data=Campaign.state(p);
+            data.putString("path",path.id);
+            Campaign.save(p,data);
+            for (int i=0;i<4;i++) p.setItemSlot(Legacy.SLOTS[i],new ItemStack(path.piece(i)));
+            var chest=p.getItemBySlot(Legacy.SLOTS[0]);
+            var hit=p.damageSources().playerAttack(other);
+            chest.set(ModItems.KILLS_COMPONENT,499);
+            test.assertTrue(death.allowDeath(p,hit,200),"No early rescue");
+            chest.set(ModItems.KILLS_COMPONENT,500);
+            test.assertTrue(!death.allowDeath(p,hit,200) && p.getHealth()==1,"Saved "+path.id);
+            test.assertTrue(death.allowDeath(p,hit,200),"Rescue cooldown");
+            chest.set(ModItems.KILLS_COMPONENT,1000);
+            tick.invoke(null,p);
+            test.assertTrue(p.getMaxHealth()==(path==Legacy.SOUL ? 60 : path==Legacy.BLOOD ? 40 : 80),"Max health "+path.id);
+            if (path==Legacy.BLOOD) {
+                var spear=new ItemStack(path.weapon());
+                spear.set(ModItems.KILLS_COMPONENT,100);
+                p.setHealth(p.getMaxHealth());
+                p.setAbsorptionAmount(0);
+                de.dmonski.the_three_legacies.item.BloodDrinkerItem.onHit(spear,p,other,50);
+                test.assertTrue(p.getAbsorptionAmount()>0 && p.getAbsorptionAmount()<=2,"Blood shield capped in PvP");
+                Powers.activate(p);
+                test.assertTrue(Powers.dodge(p) && !Powers.dodge(p),"Dodge once");
+            }
+        }
+        for (var slot:Legacy.SLOTS) p.setItemSlot(slot,ItemStack.EMPTY);
+        tick.invoke(null,p);
+        test.assertTrue(p.getMaxHealth()==20,"Health reset");
+        test.succeed();
+    }
+
+    @GameTest
     public void turTur(GameTestHelper test) {
         var world = test.getLevel();
         var guide = test.spawn(ModEntities.SCHEINRIESE, 1, 1, 1);

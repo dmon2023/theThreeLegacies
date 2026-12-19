@@ -12,6 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
+import de.dmonski.the_three_legacies.entity.*;
 import net.minecraft.util.Unit;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.*;
@@ -86,13 +87,31 @@ public final class DamnedArmor extends Item {
             }
         });
         ServerLivingEntityEvents.ALLOW_DEATH.register((victim, source, amount) -> {
-            if (!(victim instanceof ServerPlayer p) || souls(p) < 500 || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return true;
+            if (!(victim instanceof ServerPlayer p) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return true;
+            var path=Campaign.path(p);
+            if (!path.full(p) || path.essence(p)<500) return true;
             var chest = p.getItemBySlot(EquipmentSlot.CHEST);
             long now = p.level().getLevelData().getGameTime();
             if (now < chest.getOrDefault(ModItems.RESCUE_TIME, 0L)) return true;
             chest.set(ModItems.RESCUE_TIME, now + 6000L);
             p.setHealth(1);
+            p.sendSystemMessage(Component.translatable("path.rescued."+path.id),true);
             p.setInvulnerableTime(20);
+            if (path==Legacy.BLOOD) {
+                buff(p,MobEffects.INVISIBILITY,1);
+                buff(p,MobEffects.SPEED,4);
+                for (int i=0;i<6;i++) {
+                    var bat=net.minecraft.world.entity.EntityTypes.BAT.create(p.level(),net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+                    if (bat!=null) {
+                        bat.setPos(p.position().add(0,1,0));
+                        bat.setPermanentlyInvulnerable(true);
+                        bat.entityTags().add("the_three_legacies.rescue_bat");
+                        p.level().addFreshEntity(bat);
+                    }
+                }
+            } else if (path==Legacy.BONE) {
+                buff(p,MobEffects.RESISTANCE,5);
+            }
             p.level().sendParticles(ParticleTypes.TOTEM_OF_UNDYING, p.getX(), p.getY(0.5), p.getZ(), 45, .4, .6, .4, .12);
             return false;
         });
@@ -118,10 +137,15 @@ public final class DamnedArmor extends Item {
         boolean set = full(p);
         boolean plate = active(p,EquipmentSlot.CHEST) && p.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.PLATE);
         int extraHearts = count >= 1000 ? 20 : count >= 500 ? 15 : count >= 250 ? 10 : count >= 50 ? 7 : plate ? 2 : 0;
+        var path=Campaign.path(p);
+        boolean blood=path==Legacy.BLOOD && path.full(p);
+        if (blood || path==Legacy.BONE && path.full(p)) extraHearts=Powers.hearts(path,path.essence(p));
         bonus(p, Attributes.MAX_HEALTH, HEALTH, extraHearts * 2);
-        bonus(p, Attributes.MAX_ABSORPTION, SHIELD, set ? 10 : 0);
+        bonus(p, Attributes.MAX_ABSORPTION, SHIELD, blood && path.essence(p)>=25 ? 10 : set ? 6 : 0);
         if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
         if (p.getAbsorptionAmount() > p.getMaxAbsorption()) p.setAbsorptionAmount(p.getMaxAbsorption());
+        if (count>=100 && p.tickCount%200==0 && p.getAbsorptionAmount()<6)
+            p.setAbsorptionAmount(Math.min(6,p.getAbsorptionAmount()+2));
         updateFlight(p, count >= 1000);
         boolean lord = SoulLord.tick(p, count >= 1000);
         int stage = lord ? 5 : count >= 1000 ? 4 : count >= 500 ? 3 : count >= 100 ? 2 : count >= 10 ? 1 : 0;

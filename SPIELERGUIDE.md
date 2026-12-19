@@ -2,7 +2,7 @@
 
 ## Zwölf Hüter. Drei Vermächtnisse. Wer von euch schreibt Geschichte?
 
-*Spielerguide für Version 1.15.0 · Minecraft Java 26.4.1 · Fabric*
+*Spielerguide für Version 1.16.0 · Minecraft Java 26.4.1 · Fabric*
 
 Dein bester Freund hat gerade einen halben Ozean durchquert, um dir im Kampf gegen Nerith zu helfen. Er hat dir seinen letzten Trank der Wasseratmung gegeben. Jetzt hat die Hüterin noch drei Herzen.
 
@@ -86,6 +86,16 @@ Auf dem **Knochenpfad** stehen Thorgrim, Astralis, Chronos und Ymirion zwischen 
 Auf dem **Seelenpfad** kannst du mit dem vollständigen Set in der Luft die Sprungtaste drücken und gleiten. Zweimal schnell drücken gibt dir ungefähr zehn Blöcke Auftrieb. Gewinnt ein Seelenfürst, ziehen nachts Verdammte Ritter und Seelenjäger los. Pass in Dörfern auf die Eisengolems auf.
 
 **Der fieseste Trick im Rennen?** Wer dir den Brustpanzer mit 999 Essenzen abnimmt, bekommt auch die 999 Essenzen. Trage alle vier Teile, um weitere zu sammeln. Mit der passenden Waffe in der Haupthand bekommst du zwei pro besiegtem Gegner. Für den Sieg selbst reicht die Waffe im Inventar.
+
+## Wen greifst du zuerst an?
+
+**Seele jagt Knochen, Knochen jagt Blut, Blut jagt Seele.** Gegen das vollständige Set deines Rivalen verursachst du in dieser Paarung mit deiner legendären Waffe 15 % mehr Schaden. Du musst selbst noch kein vollständiges Set tragen.
+
+- **Seele** hat am Ende 30 Herzen. Halte den Titanen auf Abstand. Ab 100 Seelen lädt sich dein Schild auf.
+- **Blut** hat 20 Herzen. Kämpfe im Schatten. Sonne halbiert deinen Lebensraub. Ab 50 Essenzen lässt der Blutnebel einen Angriff ins Leere gehen, ab 100 springst du dabei in Blickrichtung. Bleib vor Wänden und Abgründen vorsichtig.
+- **Knochen** hat 40 Herzen. Du gehst langsam, springst hoch und heilst ab 50 Essenzen alle fünf Sekunden ein halbes Herz.
+
+Ab 500 Essenzen rettet dich jedes vollständige Set einmal alle fünf Minuten. Nach dem Aufstieg bleibt der Schadensbonus deiner Waffe erhalten. Bei 1.800 Kills ist mit +50 Schluss.
 
 ## Der vierte Pfeiler und der letzte Kampf
 

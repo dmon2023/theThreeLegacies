@@ -33,13 +33,13 @@ public final class Bonecrusher extends MaceItem {
 
     public static void addKill(ItemStack s) {
         s.set(ModItems.KILLS_COMPONENT, kills(s) + 1);
-        WeaponDamage.update(s, DAMAGE, power(s) / 5);
+        WeaponDamage.update(s, DAMAGE, WeaponDamage.bonus(power(s)));
     }
 
     public static void ascend(ItemStack s) {
         s.set(ModItems.ASCENSIONS_COMPONENT, rank(s) + 1);
         s.set(ModItems.KILLS_COMPONENT, kills(s) - 100);
-        WeaponDamage.update(s, DAMAGE, power(s) / 5);
+        WeaponDamage.update(s, DAMAGE, WeaponDamage.bonus(power(s)));
     }
 
     @Override
@@ -51,6 +51,7 @@ public final class Bonecrusher extends MaceItem {
     public void inventoryTick(ItemStack s, ServerLevel level, Entity owner, EquipmentSlot slot) {
         if (!de.dmonski.the_three_legacies.entity.Campaign.allowed(owner,s)) return;
         int n = power(s);
+        if (slot==EquipmentSlot.MAINHAND) WeaponDamage.update(s,DAMAGE,WeaponDamage.bonus(n));
         if (n < 5) return;
         var registry = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
         var density = registry.getOrThrow(Enchantments.DENSITY);
@@ -89,7 +90,7 @@ public final class Bonecrusher extends MaceItem {
         var stack = player.getItemInHand(hand);
         if (power(stack) < 50) return InteractionResult.PASS;
         if (world instanceof ServerLevel level) {
-            quake(level, player, player, 8, 12 + rank(stack) * 2);
+            quake(level, player, player, 8, 12 + Math.min(rank(stack), 6) * 2);
             player.getCooldowns().addCooldown(stack, 80);
         }
         return InteractionResult.SUCCESS;
@@ -99,6 +100,7 @@ public final class Bonecrusher extends MaceItem {
     public void appendHoverText(ItemStack s, TooltipContext context, TooltipDisplay display,
                                 Consumer<Component> tooltip, TooltipFlag flag) {
         tooltip.accept(Component.translatable("the_three_legacies.bones", kills(s), rank(s)));
+        tooltip.accept(Component.translatable("item.the_three_legacies.souldrinker.damage_bonus",WeaponDamage.bonus(power(s))));
         if (kills(s) >= 100) tooltip.accept(Component.translatable("the_three_legacies.ascend"));
     }
 }

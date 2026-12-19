@@ -2,6 +2,8 @@ package de.dmonski.the_three_legacies.mixin;
 
 import de.dmonski.the_three_legacies.item.BloodDrinkerItem;
 import de.dmonski.the_three_legacies.item.Bonecrusher;
+import de.dmonski.the_three_legacies.item.SoulDrinkerItem;
+import de.dmonski.the_three_legacies.item.ModItems;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -21,9 +23,11 @@ abstract class BloodDrinkerMixin {
 
     // The vanilla critical flag is computed after the attack charge check.
     @ModifyVariable(method = "attack", at = @At("STORE"), index = 9)
-    private boolean boneCritical(boolean critical) {
+    private boolean legacyCritical(boolean critical) {
         var stack = ((Player)(Object)this).getMainHandItem();
-        return critical || (stack.getItem() instanceof Bonecrusher && Bonecrusher.power(stack) >= 40);
+        return critical || (stack.is(ModItems.SOULDRINKER)
+                && SoulDrinkerItem.hasUpgrade(stack,SoulDrinkerItem.LEVEL_ALWAYS_CRIT))
+                || (stack.getItem() instanceof Bonecrusher && Bonecrusher.power(stack) >= 40);
     }
 
     @ModifyVariable(method = "stabAttack", at = @At("HEAD"), argsOnly = true, ordinal = 0)
