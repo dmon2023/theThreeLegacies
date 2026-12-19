@@ -13,6 +13,22 @@ import de.dmonski.the_three_legacies.item.ModItems;
 
 public class SistersTest {
     @GameTest
+    public void farmingLimits(GameTestHelper test) {
+        var p = test.makeMockServerPlayerInLevel();
+        var other = test.makeMockServerPlayerInLevel();
+        de.dmonski.the_three_legacies.event.DmonskiSummonHandler.summon(p);
+        de.dmonski.the_three_legacies.event.DmonskiSummonHandler.summon(p);
+        de.dmonski.the_three_legacies.event.DmonskiSummonHandler.summon(other);
+        test.assertTrue(p.getInventory().countItem(ModItems.DMONSKI) == 1, "Repeated summon");
+        test.assertTrue(other.getInventory().countItem(ModItems.DMONSKI) == 1, "Independent cooldown");
+        test.assertTrue(!Campaign.grantsEssence(p, test.spawn(net.minecraft.world.entity.EntityTypes.COW,1,1,1)), "Cow");
+        test.assertTrue(!Campaign.grantsEssence(p, test.spawn(net.minecraft.world.entity.EntityTypes.COD,1,1,1)), "Cod");
+        test.assertTrue(Campaign.grantsEssence(p, test.spawn(net.minecraft.world.entity.EntityTypes.ZOMBIE,1,1,1)), "Zombie");
+        test.assertTrue(Campaign.grantsEssence(p, other) && !Campaign.grantsEssence(p, p), "PvP");
+        test.succeed();
+    }
+
+    @GameTest
     public void soulSmash(GameTestHelper test) {
         var p=test.makeMockServerPlayerInLevel();
         var state=Campaign.state(p);

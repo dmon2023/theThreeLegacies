@@ -141,6 +141,10 @@ public final class Campaign {
         });
     }
 
+    public static boolean grantsEssence(ServerPlayer player, LivingEntity victim) {
+        return victim instanceof Enemy || victim instanceof ServerPlayer && victim != player;
+    }
+
     static void killed(ServerPlayer p,LivingEntity target) {
         var path=path(p);
         if (path.required==0 || !allowed(p,p.getMainHandItem())) return;
@@ -160,7 +164,7 @@ public final class Campaign {
             if (n+1==path.required) say(p,"ritual."+path.id);
         }
         // The original soul armor already counts its own kills.
-        if (path!=Legacy.SOUL && path.full(p)) {
+        if (path!=Legacy.SOUL && grantsEssence(p,target) && path.full(p)) {
             int value=path.essence(p)+(p.getMainHandItem().is(path.weapon()) ? 2 : 1);
             p.getItemBySlot(EquipmentSlot.CHEST).set(ModItems.KILLS_COMPONENT,value);
             p.sendSystemMessage(Component.translatable("path.essence",value),true);

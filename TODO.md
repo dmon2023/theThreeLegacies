@@ -11,3 +11,6 @@
 - [x] Bluttrinker – Geschichte eines uralten Vampirfürsten und eigene Rüstung für den Speer.
 - [x] Bonecrusher – Geschichte eines vergessenen Titanen und eigene Rüstung für den Streitkolben.
 - [x] Externe und interne Bezeichner auf `the_three_legacies` umstellen.
+
+- [x] Dmonski-Beschwörung auf einmal pro Spieler und Stunde Spielweltzeit begrenzen.
+- [x] Essenzen nur für feindliche Kreaturen und andere Spieler vergeben.

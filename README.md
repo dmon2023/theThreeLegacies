@@ -1,4 +1,4 @@
-# Die drei Vermächtnisse · 1.16.1
+# Die drei Vermächtnisse · 1.16.2
 
 **Neu dabei?** Der [Spielerguide](SPIELERGUIDE.md) führt vom ersten Traum bis zum Thron. Die [Geschichte](STORY.md) erzählt von Tur Turs Rolle an der Brücke. Die [Roadmap](ROADMAP.md) hält die Entwicklung der Kampagne fest.
 
@@ -6,7 +6,7 @@
 
 Minecraft Java 26.4.1 · Java 25 · Fabric Loader 0.20.1 · Fabric API 0.170.0+26.4.1
 
-Ab 1.15.0 lautet die Mod-ID `the_three_legacies`. Installiere `the_three_legacies-1.16.1.jar` auf Client und Server und entferne die frühere JAR. Welten aus 1.15.0 verwenden bereits dieselbe Mod-ID. Für Testwelten vor 1.15.0 gibt es keine Migration.
+Ab 1.15.0 lautet die Mod-ID `the_three_legacies`. Installiere `the_three_legacies-1.16.2.jar` auf Client und Server und entferne die frühere JAR. Welten aus 1.15.0 verwenden bereits dieselbe Mod-ID. Für Testwelten vor 1.15.0 gibt es keine Migration.
 
 ## Kampagne und Fortschritt
 
@@ -199,7 +199,7 @@ Die folgenden Einzelboni gelten auf dem Seelenpfad auch ohne vollständiges Set.
 
 #### Seelenbindung
 
-Trage alle vier Teile, um pro besiegtem Gegner eine Seele zu sammeln. Der Brustpanzer speichert den Zähler und zeigt ihn im Tooltip an. Beim Ablegen bleibt der Fortschritt erhalten. Die Setboni sind nur mit dem vollständigen Set aktiv.
+Trage alle vier Teile, um pro besiegter feindlicher Kreatur oder besiegtem Mitspieler eine Seele zu sammeln. Der Brustpanzer speichert den Zähler und zeigt ihn im Tooltip an. Beim Ablegen bleibt der Fortschritt erhalten. Die Setboni sind nur mit dem vollständigen Set aktiv.
 
 | Seelen | Neuer Setbonus |
 | ---: | --- |
@@ -235,7 +235,7 @@ Weitere Beispiele sind `/give @s the_three_legacies:damned_compass`, `/give @s t
 
 **Unikate wiederherstellen.** Ein Spielleiter im Kreativmodus kann nach dem Tod des jeweiligen Hüters beispielsweise `/legacy restore_ignara` ausführen. Dafür muss ein Inventarplatz frei sein. Das neue Teil hat keine Essenzen und entwertet alle früheren Exemplare dieses Teils in der Welt.
 
-**Weitere Inhalte.** Die Chatnachricht `dmonski dmonski dmonski` gibt dir Dmonski. Im Inventar verleiht er Eile I und Nachtsicht. Die Zitroneninhalte sind pausiert.
+**Weitere Inhalte.** Die Chatnachricht `dmonski dmonski dmonski` gibt dir Dmonski einmal pro Stunde Spielweltzeit. Die Wartezeit gilt pro Spieler und bleibt nach Tod und Serverneustart erhalten. Im Inventar verleiht er Eile I und Nachtsicht. Die Zitroneninhalte sind pausiert.
 
 ### Build und Tests
 

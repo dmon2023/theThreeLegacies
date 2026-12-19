@@ -98,6 +98,7 @@
     "block.the_three_legacies.lemon_sapling": "Zitronensetzling",
     "item.the_three_legacies.dmonski": "dmonski",
     "item.the_three_legacies.dmonski.description": "Ein frecher Begleiter, der dir Eile und Nachtsicht verleiht.",
+    "message.the_three_legacies.dmonski_wait": "Dmonski ist in %s Min. wieder bereit.",
     "message.the_three_legacies.dmonski_summoned": "dmonski flattert los und begleitet dich!",
     "advancements.the_three_legacies.obtain_dmonski.title": "dmonski erwacht",
     "advancements.the_three_legacies.obtain_dmonski.description": "Beschwoere deinen kleinen Daemonenfreund.",

@@ -68,7 +68,7 @@ public final class DamnedArmor extends Item {
             for (var player : server.getPlayerList().getPlayers()) tickArmor(player);
         });
         ServerLivingEntityEvents.AFTER_DEATH.register((victim, source) -> {
-            if (source.getEntity() instanceof ServerPlayer p && p != victim && full(p) && de.dmonski.the_three_legacies.entity.Campaign.allowed(p,p.getMainHandItem())) {
+            if (source.getEntity() instanceof ServerPlayer p && de.dmonski.the_three_legacies.entity.Campaign.grantsEssence(p, victim) && full(p) && de.dmonski.the_three_legacies.entity.Campaign.allowed(p,p.getMainHandItem())) {
                 var chest = p.getItemBySlot(EquipmentSlot.CHEST);
                 int count = souls(p) + (p.getMainHandItem().is(ModItems.SOULDRINKER) ? 2 : 1);
                 chest.set(ModItems.KILLS_COMPONENT, count);

@@ -98,6 +98,7 @@
     "block.the_three_legacies.lemon_sapling": "Lemon Sapling",
     "item.the_three_legacies.dmonski": "dmonski",
     "item.the_three_legacies.dmonski.description": "A cheeky little companion who grants Haste and Night Vision.",
+    "message.the_three_legacies.dmonski_wait": "You can summon Dmonski again in %s min.",
     "message.the_three_legacies.dmonski_summoned": "dmonski flutters out and follows you!",
     "advancements.the_three_legacies.obtain_dmonski.title": "dmonski awakens",
     "advancements.the_three_legacies.obtain_dmonski.description": "Summon your tiny demon friend.",

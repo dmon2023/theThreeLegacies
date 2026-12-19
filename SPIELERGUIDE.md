@@ -2,7 +2,7 @@
 
 ## Zwölf Hüter. Drei Vermächtnisse. Wer von euch schreibt Geschichte?
 
-*Spielerguide für Version 1.16.1 · Minecraft Java 26.4.1 · Fabric*
+*Spielerguide für Version 1.16.2 · Minecraft Java 26.4.1 · Fabric*
 
 Dein bester Freund hat gerade einen halben Ozean durchquert, um dir im Kampf gegen Nerith zu helfen. Er hat dir seinen letzten Trank der Wasseratmung gegeben. Jetzt hat die Hüterin noch drei Herzen.
 
@@ -103,7 +103,7 @@ Wer den letzten Treffer landet, bekommt das Teil direkt ins Inventar. **Inventar
 
 ## Der Endspurt
 
-Behalte drei Zähler im Blick. Die **Jagd** öffnet die Waffenprüfung. Die **Kills deiner Waffe** schalten Angriffe frei. Für das Rennen zählen die **Essenzen im Brustpanzer**. Mit vollständigem Set bringt dir ein besiegter Gegner eine Essenz, mit der passenden Waffe in der Haupthand zwei.
+Behalte drei Zähler im Blick. Die **Jagd** öffnet die Waffenprüfung. Die **Kills deiner Waffe** schalten Angriffe frei. Für das Rennen zählen die **Essenzen im Brustpanzer**. Mit vollständigem Set bringt dir der Sieg gegen eine feindliche Kreatur oder einen Mitspieler eine Essenz, mit der passenden Waffe in der Haupthand zwei.
 
 **Der fieseste Trick im Rennen?** Wer dir den Brustpanzer mit 999 Essenzen abnimmt, bekommt auch die 999 Essenzen. Für den Sieg selbst reicht die Waffe im Inventar.
 
