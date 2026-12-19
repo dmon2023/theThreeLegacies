@@ -7,6 +7,19 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import static net.minecraft.world.level.block.Blocks.*;
 
 final class Sanctuary {
+    static boolean dryVolcanoSite(ServerLevel level, BlockPos site) {
+        for (int x=-7; x<=7; x++) for (int z=-7; z<=7; z++) {
+            int bx=site.getX()+x, bz=site.getZ()+z;
+            int floor=level.getHeight(Heightmap.Types.OCEAN_FLOOR,bx,bz);
+            int top=level.getHeight(Heightmap.Types.WORLD_SURFACE,bx,bz);
+            if (floor<=level.getMinY() || floor>level.getMaxY()-14) return false;
+            for (int y=floor-1; y<top; y++) {
+                if (!level.getFluidState(new BlockPos(bx,y,bz)).isEmpty()) return false;
+            }
+        }
+        return true;
+    }
+
     // All coordinates stay inside the newly generated chunk.
     static BlockPos build(ServerLevel level, Element e, BlockPos site) {
         int surface = level.getHeight(Heightmap.Types.OCEAN_FLOOR, site.getX(), site.getZ());

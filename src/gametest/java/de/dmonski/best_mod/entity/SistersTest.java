@@ -4,6 +4,8 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.core.component.DataComponents;
@@ -50,16 +52,36 @@ public class SistersTest {
             var list = world.getEntitiesOfClass(Sister.class,new AABB(actual).inflate(4));
             test.assertTrue(list.size()==1,"Single guardian in " + element.id);
             var boss = list.getFirst();
+            if (element == Element.FIRE) {
+                var land = actual.offset(6,15,0);
+                world.setBlockAndUpdate(land,Blocks.STONE.defaultBlockState());
+                world.setBlockAndUpdate(land.above(),Blocks.WATER.defaultBlockState());
+                test.assertTrue(!Sanctuary.dryVolcanoSite(world,actual),"Water at rim disqualifies volcano");
+                world.setBlockAndUpdate(land.above(),Blocks.AIR.defaultBlockState());
+            }
             test.assertTrue(boss.getHealth()==500,"Initial health");
             player.tickCount=20;
             ModItems.COMPASS.inventoryTick(compass,world,player,null);
             test.assertTrue(compass.get(DataComponents.LODESTONE_TRACKER).target().isPresent(),"Compass target");
             boss.hurtServer(world,player.damageSources().playerAttack(player),9999);
             test.assertTrue(boss.getHealth()>=450 && boss.getHealth()<500,"Hit cap");
+            player.setPos(boss.position().add(2,0,0));
+            boolean full = element == Element.EARTH;
+            if (full) {
+                while (player.getInventory().getFreeSlot()>=0)
+                    player.getInventory().setItem(player.getInventory().getFreeSlot(),new ItemStack(Items.STONE));
+            }
             boss.die(player.damageSources().playerAttack(player));
+            Legend.defeat(world,boss,player);
             test.assertTrue(Legend.dead(world,element),"Permanent defeat");
-            test.assertTrue(world.getEntitiesOfClass(ItemEntity.class,boss.getBoundingBox().inflate(3),
-                    item -> item.getItem().is(element.relic())).size()==1,"One relic per sister");
+            var drops=world.getEntitiesOfClass(ItemEntity.class,boss.getBoundingBox().inflate(4),
+                    item -> item.getItem().is(element.relic()));
+            int count=0;
+            for (int i=0;i<player.getInventory().getContainerSize();i++)
+                if (player.getInventory().getItem(i).is(element.relic())) count++;
+            test.assertTrue(count==(full ? 0 : 1) && drops.size()==(full ? 1 : 0),"Exactly one relic");
+            if (full) test.assertTrue(drops.getFirst().hasGlowingTag() && drops.getFirst().distanceToSqr(player)<1,
+                    "Visible fallback at winner");
             var duplicate = test.spawn(element.type,1,1,1);
             test.assertTrue(duplicate.isRemoved(),"No respawn");
             world.setChunkForced(chunk.x(),chunk.z(),false);

@@ -92,7 +92,8 @@ public final class Sister extends PathfinderMob {
     }
 
     @Override public void die(DamageSource source) {
-        if (level() instanceof ServerLevel level && !isRemoved()) Legend.defeat(level,this);
+        if (level() instanceof ServerLevel level && !isRemoved())
+            Legend.defeat(level, this, source.getEntity() instanceof ServerPlayer player ? player : null);
         bar.removeAllPlayers();
         super.die(source);
     }

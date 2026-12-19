@@ -7,6 +7,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.*;
@@ -91,6 +94,12 @@ public final class Legend {
         }
         // Full chunks can become available before their entities have loaded.
         if (!level.areEntitiesLoaded(ChunkPos.pack(pos))) return;
+        if (e == Element.FIRE && !Sanctuary.dryVolcanoSite(level, pos)) {
+            tag.remove(e.id);
+            tag.remove(e.id + "_fresh");
+            save(level,tag);
+            return;
+        }
         BlockPos center = Sanctuary.build(level, e, pos);
         var boss = e.type.create(level, EntitySpawnReason.STRUCTURE);
         if (boss == null) return;
@@ -127,7 +136,7 @@ public final class Legend {
             if (!level.getWorldBorder().isWithinBounds(p) || level.hasChunkAt(p)) continue;
             var biome = level.getUncachedBiome(p.getX(), 60, p.getZ());
             if (e == Element.WATER && oceanWorld && !biome.is(BiomeTags.IS_DEEP_OCEAN)) continue;
-            if (e == Element.FIRE && attempt < 512 && (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER))) continue;
+            if (e == Element.FIRE && (biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER))) continue;
             pending.add(e);
             level.getChunkSource().chunkMap.read(cp).whenCompleteAsync((chunk, error) -> {
                 pending.remove(e);
@@ -142,16 +151,29 @@ public final class Legend {
         save(level,tag);
     }
 
-    static void defeat(ServerLevel level, Sister sister) {
+    static void defeat(ServerLevel level, Sister sister, ServerPlayer winner) {
         var tag = data(level);
         var e = sister.element;
         if (dead(level,e) || !sister.getUUID().toString().equals(tag.getStringOr(e.id + "_owner",""))) return;
         tag.putBoolean(e.id + "_dead", true);
         save(level,tag);
-        var drop = sister.spawnAtLocation(level, e.relic());
-        if (drop != null) {
+        var reward = new ItemStack(e.relic());
+        // Creative inventory insertion can silently consume an item when full.
+        int slot = winner == null ? -1 : winner.getInventory().getFreeSlot();
+        if (slot >= 0) {
+            winner.getInventory().setItem(slot, reward);
+            winner.sendSystemMessage(Component.translatable("legend.reward", reward.getHoverName()));
+        } else {
+            var pos = winner == null ? sister.position() : winner.position();
+            var drop = new ItemEntity(level, pos.x, pos.y + .5, pos.z, reward, 0, 0, 0);
             drop.setUnlimitedLifetime();
             drop.setPermanentlyInvulnerable(true);
+            drop.setGlowingTag(true);
+            drop.setNoGravity(true);
+            drop.setNoPickUpDelay();
+            level.addFreshEntity(drop);
+            if (winner != null) winner.sendSystemMessage(Component.translatable("legend.reward_full",
+                    reward.getHoverName(), winner.getBlockX(), winner.getBlockY(), winner.getBlockZ()));
         }
         level.getServer().getPlayerList().broadcastSystemMessage(Component.translatable("legend.fallen",
                 e.title(), Component.translatable("legend.verse." + e.id)), false);

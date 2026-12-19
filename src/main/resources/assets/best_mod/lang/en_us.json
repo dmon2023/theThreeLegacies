@@ -1,4 +1,6 @@
 {
+    "legend.reward": "You received %s.",
+    "legend.reward_full": "Inventory full! Look for the glowing %s at X %s Y %s Z %s.",
     "item.best_mod.damned_compass": "Compass of the Damned",
     "item.best_mod.prophecy": "Tablet of Prophecy",
     "entity.best_mod.ignara": "Ignara, Sister of Fire",

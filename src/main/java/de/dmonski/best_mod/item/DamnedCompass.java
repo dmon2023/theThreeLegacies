@@ -5,7 +5,6 @@ import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.*;
 import net.minecraft.server.network.Filterable;
 import net.minecraft.world.*;
@@ -17,7 +16,7 @@ import net.minecraft.world.level.Level;
 
 public final class DamnedCompass extends Item {
     DamnedCompass(Properties properties) {
-        super(properties.stacksTo(1).component(DataComponents.ITEM_MODEL, Identifier.withDefaultNamespace("compass")));
+        super(properties.stacksTo(1));
     }
 
     static WrittenBookContent prophecy() {

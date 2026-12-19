@@ -1,4 +1,6 @@
 {
+    "legend.reward": "Du hast %s erhalten.",
+    "legend.reward_full": "Inventar voll! %s leuchtet bei X %s Y %s Z %s.",
     "item.best_mod.damned_compass": "Kompass der Verdammten",
     "item.best_mod.prophecy": "Steintafel der Prophezeiung",
     "entity.best_mod.ignara": "Ignara, Schwester des Feuers",

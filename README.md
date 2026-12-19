@@ -101,6 +101,8 @@ Alle vier Teile sind unzerbrechlich und haben die Schutzwerte von Netherit. Die 
 
 #### Die vier Schwestern der Elemente
 
+Seit **1.11.2** erhält der Spieler mit dem letzten Treffer das Rüstungsteil direkt ins Inventar. Bei vollem Inventar erscheint es leuchtend an seiner Position. Die Koordinaten stehen im Chat. Ohne Spieler als Verursacher erscheint das Teil am Todesort der Schwester.
+
 Seit **1.11.0** lässt sich die Rüstung nur noch bei den vier Hüterinnen erbeuten. Vorhandene Teile behalten ihre Werte und Seelen. Jede Schwester existiert nur einmal pro Spielstand und hinterlässt ihr Teil garantiert. Im Mehrspieler zählt der Sieg für die ganze Welt. Die Reihenfolge ist frei.
 
 | Hüterin | Ort in der Oberwelt | Beute | Gefahren |
