@@ -1,0 +1,16 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:flat",
+        "settings": {
+          "biome": "minecraft:desert",
+          "layers": [{"height": 68, "block": "minecraft:stone"}],
+          "structure_overrides": []
+        }
+      }
+    },
+    "the_three_legacies:throne": ${throne}
+  }
+}

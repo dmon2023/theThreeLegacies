@@ -11,6 +11,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
 abstract class DuelMixin {
+    @Inject(method="checkTotemDeathProtection",at=@At("HEAD"),cancellable=true)
+    private void noResurrection(DamageSource source,CallbackInfoReturnable<Boolean> result) {
+        if ((Object)this instanceof ServerPlayer p && ThroneFinale.inHall(p.level())) result.setReturnValue(false);
+    }
     @Inject(method="tick",at=@At("HEAD"),cancellable=true)
     private void expireSwarm(org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
         if ((Object)this instanceof net.minecraft.world.entity.ambient.Bat bat && bat.tickCount>=100

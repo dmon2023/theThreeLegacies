@@ -16,7 +16,7 @@ Willkommen bei *Die drei Vermächtnisse*.
 
 ## Das Rennen um die Welt
 
-**Wer zuerst alle vier Teile des aktiven Pfades trägt, die passende Waffe im Inventar hat und mindestens 1.000 Essenzen im Brustpanzer vereint, gewinnt.** Der Server verkündet den Sieger. Ab jetzt lebt ihr alle mit den Folgen.
+**Wer zuerst alle vier Teile des aktiven Pfades trägt, die passende Waffe im Inventar hat und mindestens 1.000 Essenzen im Brustpanzer vereint, gewinnt das Rennen.** Wer regiert, entscheidet sich danach am Thron.
 
 Ihr dürft denselben Pfad wählen. Aber jeder Hüter hinterlässt in dieser Welt genau ein Teil. Klärt vor dem Start, ob PvP erlaubt ist. Sonst wird plötzlich interessant, was jemand für ein Paar Stiefel zahlen würde. Beim Tod gelten die normalen Inventarregeln.
 
@@ -132,6 +132,22 @@ Ab 500 Essenzen rettet dich das vollständige Set bei einem tödlichen Treffer m
 Du hast **Freiheit** gewählt? Sprich mit Tur Tur ohne Splitter. Folge deinem Kompass zum Vulkan, zur Kathedrale des Lichts, zur Zwergenfestung und zum Tempel der Zeit. Wähle jeweils höchstens 16 Blöcke von der Mitte entfernt auf der Tafel **„Lauschen“**. Die Reihenfolge ist egal. Auch verlassene Orte antworten. Bleibst du auf dem Pfad der Freiheit, heilt deine Nähe danach dich und andere Spieler.
 
 ### Wer sitzt am Ende auf dem Thron der Ewigkeit?
+
+**Allein auf dem Server?** Dann wirst du sofort an Ort und Stelle gekrönt. Zuschauer zählen dabei nicht mit.
+
+**Tur Turs Segen.** Als Wanderer auf dem Pfad der Freiheit erhältst du bei Widerstand ab Kampfbeginn vier zusätzliche volle Herzen, sechs Rüstungspunkte und vier Punkte Nahkampfschaden. Der Segen gilt auch beim Kampf um den frei gewordenen Thron. Er endet beim Ausscheiden oder mit der Krönung. Die Regeneration der vier Pfeiler wirkt in der Halle nur auf dich selbst.
+
+Das Horn ruft euch zur Versammlung. Nach **60 Sekunden** versammelt sich die Gruppe voll geheilt in der Thronhalle. Der Sieger des Rennens steht oben auf dem Podest. Die Knochenwächter erscheinen im Norden, die Seelen im Osten, die Wanderer und Unentschiedenen im Süden und die Blutkrieger im Westen.
+
+Ihr habt **zehn Sekunden Waffenruhe**. Mit **Unterwerfen** kämpfst du für den Anwärter. Fällt er, scheidest auch du aus. Mit **Widerstand leisten** kämpfst du um die Krone. Wer das Fenster schließt, leistet ebenfalls Widerstand. Bis zum Ende der Abstimmung kannst du mit `/legacy submit` oder `/legacy fight` umwählen. Ohne Gegner wird der Anwärter friedlich gekrönt, auch im Einzelspiel.
+
+Besiegt der Anwärter mit seinem Gefolge alle Gegner, behält er den Thron. Fällt er, darf jeder überlebende Widerstandskämpfer die Krone erobern. **Stehe dafür 15 Sekunden allein auf dem Boden direkt vor der Rückenlehne.** Sobald du springst, die Mitte verlässt oder jemand dazutritt, beginnt die Zeit von vorn.
+
+Nach fünf Minuten rückt die Grenze aus Seelenflammen vor. Außerhalb nimmst du Schaden. Nach zehn Minuten ohne Sieger oder wenn alle fallen, wird die Versammlung erneut einberufen. Wer fällt oder die Verbindung im Kampf verliert, scheidet aus. Gefallene schauen zu. Inventar und Ausrüstung bleiben erhalten, verbrauchte Gegenstände bleiben verbraucht. Nach der Krönung kehrst du an deinen Ausgangsort zurück.
+
+Der Pfad der gekrönten Person bestimmt das Zeitalter. Gewinnt ein Wanderer oder eine unentschiedene Person, beginnt das Zeitalter der Freiheit ohne zusätzliche Angriffe. Für einen Mehrspielerkampf muss PvP aktiv sein.
+
+### Ältere Welten mit bereits entschiedenem Rennen
 
 Sobald **Seele, Blut und Knochen** in derselben Welt jeweils mindestens einmal vollendet wurden, geht es weiter. Solo kannst du dafür nach deinem ersten Sieg zweimal den Pfad wechseln. Der erste Sieg bleibt in der Chronik. Du musst weder alle drei Waffen mitbringen noch alle drei Sieger gleichzeitig versammeln.
 

@@ -50,6 +50,15 @@ dependencies {
     // modRuntimeOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 }
 
+// GameTestServer bakes only the flat preset, ignoring standalone dimension entries.
+tasks.named('processGametestResources') {
+    def hall = file('src/main/resources/data/the_three_legacies/dimension/throne.json')
+    inputs.file(hall)
+    filesMatching('data/minecraft/worldgen/world_preset/flat_all_dimensions.json') {
+        expand(throne: hall.getText('UTF-8'))
+    }
+}
+
 processResources {
     // Dormant legacy content remains available in source for a later reactivation.
     exclude 'data/minecraft/tags/worldgen/placed_feature/vegetal_decoration.json'

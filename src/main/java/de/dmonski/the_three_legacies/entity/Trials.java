@@ -21,6 +21,7 @@ public final class Trials {
 
     public static boolean open(ServerLevel world) {
         var tag=Legend.data(world);
+        if (tag.contains(ThroneFinale.PENDING) || tag.contains("throne_decided")) return false;
         for (var house:Legacy.HOUSES) if (!tag.getBooleanOr("finish_"+house.id,false)) return false;
         return true;
     }
@@ -175,6 +176,8 @@ public final class Trials {
     }
 
     static void action(ServerPlayer p,String action) {
+        var finale=Legend.data(p.level());
+        if (!action.equals("balance") && (finale.contains(ThroneFinale.PENDING) || finale.contains("throne_decided"))) return;
         if (!p.isAlive() || p.isSpectator() || p.level().dimension()!=Level.OVERWORLD) {
             Campaign.say(p,"overworld"); return;
         }

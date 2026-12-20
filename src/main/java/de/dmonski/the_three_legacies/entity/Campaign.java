@@ -197,6 +197,7 @@ public final class Campaign {
     }
 
     static boolean change(ServerPlayer p, Legacy next) {
+        if (ThroneFinale.locked(p)) return false;
         Legacy old=path(p);
         if (next==old || next==Legacy.UNDECIDED || p.isSpectator() || !p.isAlive() || p.isSleeping()) return false;
         var data=state(p);

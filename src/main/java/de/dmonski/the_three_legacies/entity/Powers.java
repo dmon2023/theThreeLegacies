@@ -17,14 +17,30 @@ public final class Powers {
     private static final AttachmentType<Boolean> HELD=AttachmentRegistry.create(Identifier.fromNamespaceAndPath("the_three_legacies","titan_jump"));
 
     private static void bonus(ServerPlayer p, Holder<Attribute> attribute,double amount) {
+        bonus(p,attribute,amount,TITAN);
+    }
+
+    private static void bonus(ServerPlayer p, Holder<Attribute> attribute,double amount,Identifier id) {
         var instance=p.getAttribute(attribute);
         if (instance==null) return;
-        var old=instance.getModifier(TITAN);
+        var old=instance.getModifier(id);
         if (amount==0) {
-            if (old!=null) instance.removeModifier(TITAN);
+            if (old!=null) instance.removeModifier(id);
         } else if (old==null || old.amount()!=amount) {
-            instance.addOrUpdateTransientModifier(new AttributeModifier(TITAN,amount,AttributeModifier.Operation.ADD_VALUE));
+            instance.addOrUpdateTransientModifier(new AttributeModifier(id,amount,AttributeModifier.Operation.ADD_VALUE));
         }
+    }
+
+    private static final Identifier TUR_TUR=Identifier.fromNamespaceAndPath("the_three_legacies","tur_tur_resistance");
+
+    static void wandererBoost(ServerPlayer p,boolean resisting) {
+        boolean active=resisting && Campaign.path(p)==Legacy.FREE && ThroneFinale.inHall(p.level()) && !p.isSpectator();
+        float max=p.getMaxHealth();
+        bonus(p,Attributes.MAX_HEALTH,active ? 8 : 0,TUR_TUR);
+        bonus(p,Attributes.ARMOR,active ? 6 : 0,TUR_TUR);
+        bonus(p,Attributes.ATTACK_DAMAGE,active ? 4 : 0,TUR_TUR);
+        if (p.isAlive() && max!=p.getMaxHealth())
+            p.setHealth(Math.min(p.getMaxHealth(),p.getHealth()+Math.max(0,p.getMaxHealth()-max)));
     }
 
     public static float duelDamage(Legacy attack,ServerPlayer victim,float damage) {
@@ -70,7 +86,7 @@ public final class Powers {
         bonus(p,Attributes.ENTITY_INTERACTION_RANGE,titan ? 2 : 0);
         bonus(p,Attributes.ARMOR_TOUGHNESS,bone ? (titan ? 12 : 5) : 0);
         if (path==Legacy.FREE && p.tickCount%40==0 && Campaign.state(p).getIntOr("pillars",0)==15) {
-            for (var ally:p.level().players()) if (p.distanceToSqr(ally)<100)
+            for (var ally:p.level().players()) if (p.distanceToSqr(ally)<100 && (!ThroneFinale.inHall(p.level()) || ally==p))
                 ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION,65,0,true,false));
         }
         if (!bone && !blood) return;

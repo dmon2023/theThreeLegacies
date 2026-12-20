@@ -13,6 +13,81 @@ import de.dmonski.the_three_legacies.item.ModItems;
 
 public class SistersTest {
     @GameTest
+    public void soloAndWanderers(GameTestHelper test) {
+        var first=test.makeMockServerPlayerInLevel();
+        var ally=test.makeMockServerPlayerInLevel();
+        var players=java.util.List.of(first,ally);
+        test.assertTrue(ThroneFinale.alone(first,java.util.List.of(first)),"Solo crown");
+        ally.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        test.assertTrue(!ThroneFinale.alone(first,players),"Second player triggers assembly");
+        ally.setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
+        test.assertTrue(ThroneFinale.alone(first,players),"Spectators do not block solo crown");
+        ally.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        var data=Campaign.state(ally);
+        data.putString("path",Legacy.FREE.id);
+        Campaign.save(ally,data);
+        float max=ally.getMaxHealth();
+        Powers.wandererBoost(ally,true);
+        test.assertTrue(ally.getMaxHealth()==max,"No boost outside the hall");
+        var arena=test.getLevel().getServer().getLevel(ThroneHall.KEY);
+        new ThroneFinale(first,arena).enter(ally,0);
+        var damage=net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE;
+        var armor=net.minecraft.world.entity.ai.attributes.Attributes.ARMOR;
+        double base=ally.getAttributeValue(damage), protection=ally.getAttributeValue(armor);
+        Powers.wandererBoost(ally,false);
+        test.assertTrue(ally.getMaxHealth()==max,"No blessing on submission");
+        Powers.wandererBoost(ally,true);
+        Powers.wandererBoost(ally,true);
+        test.assertTrue(ally.getHealth()==max+8 && ally.getMaxHealth()==max+8
+                && ally.getAttributeValue(damage)==base+4 && ally.getAttributeValue(armor)==protection+6,"Non-stacking blessing");
+        ThroneFinale.restore(ally);
+        test.assertTrue(ally.getHealth()==max && ally.getMaxHealth()==max && ally.getAttributeValue(damage)==base
+                && ally.getAttributeValue(armor)==protection,"No permanent modifiers");
+        test.succeed();
+    }
+
+    @GameTest
+    public void throneClaim(GameTestHelper test) {
+        var claim=new ThroneFinale.Claim();
+        var one=java.util.UUID.randomUUID();
+        var two=java.util.UUID.randomUUID();
+        for(int i=0;i<299;i++) test.assertTrue(!claim.advance(one),"No early crown");
+        test.assertTrue(!claim.advance(null),"A contested or empty seat resets progress");
+        test.assertTrue(!claim.advance(one),"No progress after leaving");
+        for(int i=0;i<299;i++) test.assertTrue(!claim.advance(two),"No inherited progress");
+        test.assertTrue(claim.advance(two),"15 seconds win");
+        test.assertTrue(ThroneFinale.radius(6000)==75 && ThroneFinale.radius(6060)==74
+                && ThroneFinale.radius(11500)==4,"Shrinking boundary");
+        test.succeed();
+    }
+
+    @GameTest
+    public void throneHall(GameTestHelper test) {
+        var arena=test.getLevel().getServer().getLevel(ThroneHall.KEY);
+        test.assertTrue(arena!=null && arena!=test.getLevel(),"Separate throne dimension");
+        var hall=new ThroneHall(arena);
+        for(int x=-75;x<=75;x++) hall.strip(x,Legacy.SOUL);
+        hall.gates();
+        for (var path:Legacy.values()) hall.throne(path);
+        var visitor=test.makeMockServerPlayerInLevel();
+        var before=visitor.position();
+        var mode=visitor.gameMode();
+        var round=new ThroneFinale(visitor,arena);
+        round.enter(visitor,0);
+        test.assertTrue(visitor.level()==arena && visitor.getBlockY()==72,"Claimant enters on seat");
+        visitor.setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
+        ThroneFinale.restore(visitor);
+        test.assertTrue(visitor.level()==test.getLevel() && visitor.position().distanceToSqr(before)<.01
+                && visitor.gameMode()==mode,"Restore position and mode after elimination");
+        for (int[] pos:new int[][]{{0,72,0},{61,65,0},{-61,65,0},{0,65,61},{0,65,-61}}) {
+            var feet=new net.minecraft.core.BlockPos(pos[0],pos[1],pos[2]);
+            test.assertTrue(arena.isEmptyBlock(feet) && arena.isEmptyBlock(feet.above())
+                    && !arena.isEmptyBlock(feet.below()),"Safe spawn "+feet);
+        }
+        test.succeed();
+    }
+
+    @GameTest
     public void farmingLimits(GameTestHelper test) {
         var p = test.makeMockServerPlayerInLevel();
         var other = test.makeMockServerPlayerInLevel();
@@ -370,7 +445,13 @@ public class SistersTest {
             player.getInventory().setItem(0,new ItemStack(house.weapon()));
             test.assertTrue(DarkAge.finish(player),"Solo completion of "+house.id);
         }
-        test.assertTrue(Trials.open(world),"Three completions unlock the throne");
+        var oldSave=Legend.data(world);
+        test.assertTrue(oldSave.getBooleanOr(ThroneFinale.PENDING,false) && !Trials.open(world),
+                "Pending assembly blocks the old portal even after three completions");
+        // Continue with the pre-assembly save format to cover both historical endings.
+        oldSave.remove(ThroneFinale.PENDING);
+        Legend.save(world,oldSave);
+        test.assertTrue(Trials.open(world),"Three completions unlock the legacy throne");
         test.assertTrue(Legend.data(world).getStringOr("era","").equals("soul"),"Original winner retained");
         var point = test.absolutePos(net.minecraft.core.BlockPos.ZERO).above(12);
         DarkAge.spawnDamned(world,wearer,point,true);

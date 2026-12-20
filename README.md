@@ -1,4 +1,4 @@
-# Die drei Vermächtnisse · 1.16.4
+# Die drei Vermächtnisse · 1.17.0
 
 **Neu dabei?** Der [Spielerguide](SPIELERGUIDE.md) führt vom ersten Traum bis zum Thron. Die [Geschichte](STORY.md) erzählt von Tur Turs Rolle an der Brücke. Die [Roadmap](ROADMAP.md) hält die Entwicklung der Kampagne fest.
 
@@ -6,7 +6,7 @@
 
 Minecraft Java 26.4.1 · Java 25 · Fabric Loader 0.20.1 · Fabric API 0.170.0+26.4.1
 
-Ab 1.15.0 lautet die Mod-ID `the_three_legacies`. Installiere `the_three_legacies-1.16.4.jar` auf Client und Server und entferne die frühere JAR. Welten aus 1.15.0 verwenden bereits dieselbe Mod-ID. Für Testwelten vor 1.15.0 gibt es keine Migration.
+Ab 1.15.0 lautet die Mod-ID `the_three_legacies`. Installiere `the_three_legacies-1.17.0.jar` auf Client und Server und entferne die frühere JAR. Welten aus 1.15.0 verwenden bereits dieselbe Mod-ID. Für Testwelten vor 1.15.0 gibt es keine Migration.
 
 ## Kampagne und Fortschritt
 
@@ -18,7 +18,7 @@ Nach dem ersten Schlaf wählst du **Seele**, **Blut**, **Knochen** oder **Freihe
 | Waffenkills und Aufstiege | Auf der jeweiligen Waffe | Bestimmen Schadensbonus und Fähigkeiten |
 | Essenzen | Auf dem Brustpanzer | Schalten Setboni frei und zählen für den Sieg |
 
-**Der erste Sieg** erfordert gleichzeitig den aktiven Pfad, alle vier passenden Rüstungsteile am Körper, mindestens 1.000 Essenzen im Brustpanzer und die zugehörige Waffe im Inventar. Die Herkunft der Ausrüstung spielt keine Rolle. Weder der persönliche Missionsabschluss noch ein Aufstieg sind dafür erforderlich. Der Server prüft alle zehn Ticks. Spätere Abschlüsse öffnen den Weg zum Finale, ohne den ersten Sieger zu ersetzen.
+**Der erste Sieg** erfordert gleichzeitig den aktiven Pfad, alle vier passenden Rüstungsteile am Körper, mindestens 1.000 Essenzen im Brustpanzer und die zugehörige Waffe im Inventar. Die Herkunft der Ausrüstung spielt keine Rolle. Weder der persönliche Missionsabschluss noch ein Aufstieg sind dafür erforderlich. Der Server prüft alle zehn Ticks. Der erste Abschluss ruft die Versammlung ein. Der Rennsieg bleibt auch bei einem späteren Machtwechsel gespeichert.
 
 **Essenzen sammeln.** Trage das vollständige Set. Ein dir zugerechneter Kill bringt eine Essenz, mit der passenden Waffe in der Haupthand zwei. Die Rüstung zählt unabhängig von der Zielgruppe der Waffenprüfung. Die Essenzen wechseln mit dem Brustpanzer den Besitzer.
 
@@ -40,7 +40,7 @@ Die vier Siegel liegen jeweils vier Blöcke in den Haupthimmelsrichtungen von de
 
 **Kompass der Verdammten** – Lege einen Kompass in die Mitte der Werkbank und je eine Echoscherbe darüber, darunter, links und rechts. Im Automatikmodus zeigt die Nadel in der Oberwelt zuerst zur offenen Waffenprüfung und danach zum nächsten lebenden Hüter deines Pfades. Rechtsklick zeigt den Namen und die Koordinaten. Mit Schleichen und Rechtsklick wechselst du zwischen einzelnen Zielen und der automatischen Suche.
 
-Die Suche beginnt bei Waffenprüfungen etwa 500 bis 1.250 Blöcke vom Weltspawn entfernt, bei Hütern und Thron etwa 1.500 bis 4.000 Blöcke. Der Suchradius kann wachsen. Bauwerke entstehen nur in neu generierten Chunks der Oberwelt. Die Höhe mancher Oberflächenziele steht erst nach der Erzeugung fest. Bei Freiheit zeigt der Kompass nach dem Gespräch mit Tur Tur die noch offenen Zufluchten. Sobald alle drei Waffenpfade vollendet und deine eigenen Ziele abgearbeitet sind, kann die Nadel zum Thron weisen.
+Die Suche beginnt bei Waffenprüfungen etwa 500 bis 1.250 Blöcke vom Weltspawn entfernt, bei Hütern und Thron etwa 1.500 bis 4.000 Blöcke. Der Suchradius kann wachsen. Bauwerke entstehen nur in neu generierten Chunks der Oberwelt. Die Höhe mancher Oberflächenziele steht erst nach der Erzeugung fest. Bei Freiheit zeigt der Kompass nach dem Gespräch mit Tur Tur die noch offenen Zufluchten. In älteren Welten mit bereits entschiedenem Rennen gilt: Sobald alle drei Waffenpfade vollendet und deine eigenen Ziele abgearbeitet sind, kann die Nadel zum Thron weisen.
 
 **Jeder der zwölf Hüter** erscheint einmal pro Welt und bewacht genau ein Unikat. Die Reihenfolge ist frei. Die Waffenprüfung ist keine Voraussetzung. Die Hüter warnen zunächst und kämpfen nach dem ersten Angriff. Jeder hat 500 Lebenspunkte. Reguläre Treffer zählen vor Rüstung mit höchstens 50 Schadenspunkten. Bei 250 Lebenspunkten beginnt die zweite Phase. Jeder bereits gefallene Hüter desselben Pfades erhöht den Grundschaden bestimmter Angriffe um 20 % und verkürzt den Abstand zwischen den regulären Zauberangriffen um drei Ticks. **Explosionen, Feuer und Blitze können die Umgebung zerstören.**
 
@@ -82,7 +82,7 @@ Zum Testen mit Cheats eignen sich `/time set night`, `/summon the_three_legacies
 
 ### Zeitalter, Freiheit und Finale
 
-| Erster Sieg | Wirkung in der Oberwelt |
+| Krönung | Wirkung in der Oberwelt |
 | --- | --- |
 | Seele · Zeitalter der Zerstörung | Gewitter zum Auftakt. Nachts können Verdammte Ritter und Seelenjäger erscheinen. Dorfbewohner fliehen vor dem Träger des vollständigen Seelensets, Eisengolems greifen ihn an. |
 | Blut · Ewige Nacht | Der Tag läuft bei aktiver Weltuhr etwa doppelt so schnell. Vampire können jede Nacht erscheinen. Jede dritte Nacht ist Blutmond mit erhöhter Chance. |
@@ -90,7 +90,9 @@ Zum Testen mit Cheats eignen sich `/time set night`, `/summon the_three_legacies
 
 **Freiheit.** Sprich ohne Splitter mit Tur Tur. Wähle bei Ignaras Vulkan, Aurelius’ Kathedrale des Lichts, Thorgrims Zwergenfestung und Chronos’ Tempel der Zeit jeweils „Lauschen“. Maximaler Abstand zur Mitte sind 16 Blöcke. Reihenfolge und Überleben der Hüter sind egal. Nach allen vier Orten verleiht der aktive freie Pfad dir und Spielern in weniger als zehn Blöcken Entfernung Regeneration I. Das Gleichgewicht ist freiwillig und verhindert kein Zeitalter.
 
-**Thron der Ewigkeit.** Ein Abschluss je Waffenpfad in derselben Welt genügt. Dieselbe Person kann alle drei nacheinander abschließen. Wähle in der Oberwelt höchstens sechs Blöcke von Tur Tur entfernt „Zum Thron“. Am Ziel öffnest du die Tafel erneut. Die erste Wahl am Thron bindet die ganze Welt. Beide Enden sind solo möglich.
+**Thron der Ewigkeit.** Nach 60 Sekunden beginnt die Versammlung in einer eigenen Dimension. Die 151 × 151 Blöcke große Halle hat vier Starttore. Nach zehn Sekunden Waffenruhe beginnt der Kampf. Fällt der Anwärter, können die überlebenden Gegner den Thron 15 Sekunden lang allein besetzen. Die [Regeln im Spielerguide](SPIELERGUIDE.md) erklären Abstimmung und Rückreise. Im Mehrspieler ist PvP erforderlich. Nach einem Serverneustart beginnt ein unterbrochenes Finale mit einem neuen Countdown, sobald der Anwärter online ist.
+
+**Ältere Welten mit bereits entschiedenem Rennen.** Ein Abschluss je Waffenpfad in derselben Welt genügt. Dieselbe Person kann alle drei nacheinander abschließen. Wähle in der Oberwelt höchstens sechs Blöcke von Tur Tur entfernt „Zum Thron“. Am Ziel öffnest du die Tafel erneut. Die erste Wahl am Thron bindet die ganze Welt. Beide Enden sind solo möglich.
 
 - **Thron beanspruchen** ruft Gorath. Wer ihn besiegt, wird als Herrscher gespeichert. Das Zeitalter läuft weiter.
 - **Widerstand leisten** ruft Malakar, Valdrian und Gorath nacheinander. Der Sieg beendet die zusätzlichen Spawns, Beben und die Tagesbeschleunigung. Die Reaktion der Dörfer im Zeitalter der Zerstörung bleibt bestehen.

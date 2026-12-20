@@ -39,8 +39,10 @@ final class DarkAge {
         global.putBoolean("finish_"+path.id,true);
         if (first) {
             global.putBoolean(AGE,true);
+            global.putBoolean(ThroneFinale.PENDING,true);
             global.putString("winner",p.getGameProfile().name());
             global.putString("winner_uuid",p.getUUID().toString());
+            global.putString("winner_path",path.id);
             global.putString("era",path.id);
         }
         Legend.save(world,global);
@@ -48,12 +50,12 @@ final class DarkAge {
         Campaign.save(p,personal);
         var players=world.getServer().getPlayerList();
         players.broadcastSystemMessage(Component.translatable(first ? "path.winner" : "path.completed",p.getName(),path.title()),false);
-        if (newPath && Trials.open(world)) players.broadcastSystemMessage(Component.translatable("path.portal"),false);
-        if (first && path==Legacy.SOUL) thunder(world);
+        if (newPath && !global.contains(ThroneFinale.PENDING) && !global.contains("ending") && Trials.open(world))
+            players.broadcastSystemMessage(Component.translatable("path.portal"),false);
         for (var viewer:players.getPlayers()) {
             if (!first && viewer!=p) continue;
             viewer.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("path.transform."+path.id,p.getName())));
-            viewer.connection.send(new ClientboundSetTitleTextPacket(Component.translatable(first ? "path.age."+path.id : "path.done")
+            viewer.connection.send(new ClientboundSetTitleTextPacket(Component.translatable(first ? "path.throne.title" : "path.done")
                     .withStyle(net.minecraft.ChatFormatting.GOLD)));
             viewer.level().playSound(null,viewer.blockPosition(),SoundEvents.WITHER_SPAWN,SoundSource.HOSTILE,1,.6f);
             viewer.level().sendParticles(ParticleTypes.SOUL,viewer.getX(),viewer.getY(),viewer.getZ(),90,3,.4,3,.15);
@@ -64,7 +66,7 @@ final class DarkAge {
     static void tick(ServerLevel world) {
         for (var p:world.getServer().getPlayerList().getPlayers()) finish(p);
         var tag=Legend.data(world);
-        if (!tag.getBooleanOr(AGE,false)) return;
+        if (!tag.getBooleanOr(AGE,false) || tag.contains(ThroneFinale.PENDING)) return;
         String era=tag.getStringOr("era","soul");
         boolean peace=tag.getStringOr("ending","").equals("peace");
         long time=Math.floorMod(world.getOverworldClockTime(),24000L);

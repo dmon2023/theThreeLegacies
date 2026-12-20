@@ -22,6 +22,7 @@ public class TheThreeLegacies implements ModInitializer {
         ModEntities.registerModEntities();
         ModRecipes.registerRecipes();
         de.dmonski.the_three_legacies.entity.Legend.register();
+        de.dmonski.the_three_legacies.entity.ThroneFinale.register();
         AttackHandler.register();
         de.dmonski.the_three_legacies.item.DamnedArmor.register();
         DmonskiSummonHandler.register();

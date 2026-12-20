@@ -22,6 +22,9 @@ public final class JourneyMenu {
     static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher,registry,selection) -> {
             var root=Commands.literal("legacy").executes(c -> { status(c.getSource().getPlayerOrException()); return 1; });
+            for (String action:List.of("submit","fight"))
+                root.then(Commands.literal(action).executes(c ->
+                        ThroneFinale.vote(c.getSource().getPlayerOrException(),action.equals("submit")) ? 1 : 0));
             for (var option:Legacy.values()) {
                 if (option==Legacy.UNDECIDED) continue;
                 root.then(Commands.literal("choose_"+option.id).executes(c -> {
@@ -77,6 +80,14 @@ public final class JourneyMenu {
         var common=new CommonDialogData(title,Optional.empty(),true,false,DialogAction.CLOSE,body,List.of());
         p.openDialog(Holder.direct(new MultiActionDialog(common,actions,
                 Optional.of(button(tr("close"),"cancel")),2)));
+    }
+
+    static void throne(ServerPlayer p) {
+        var lines=new ArrayList<Component>();
+        lines.add(tr("throne.prompt"));
+        if (Campaign.path(p)==Legacy.FREE) lines.add(tr("throne.blessing"));
+        open(p,tr("throne.title"),lines,List.of(
+                button(tr("throne.submit"),"submit"),button(tr("throne.fight"),"fight")));
     }
 
     static void dream(ServerPlayer p,int phase) {
@@ -175,11 +186,14 @@ public final class JourneyMenu {
         lines.add(tr("race"));
         for (var house:Legacy.HOUSES) lines.add(tr("score",house.title(),Legend.fallen(world,house),
                 tr(global.getBooleanOr("finish_"+house.id,false) ? "done" : "running")));
-        if (global.contains("winner")) lines.add(tr("winner",global.getStringOr("winner",""),tr(global.getStringOr("era","soul"))));
+        if (global.contains("winner")) lines.add(tr("winner",global.getStringOr("winner",""),
+                tr(global.getStringOr("winner_path",global.getStringOr("era","soul")))));
         else if (global.getBooleanOr("age",false)) lines.add(tr("old_world"));
         actions.add(button(tr("lore"),"lore"));
         if (Campaign.nearGuide(p)) actions.add(button(tr("switch"),"switch"));
-        if (Trials.open(world)) {
+        if (global.contains("throne_decided")) {
+            lines.add(tr("ruler",global.getStringOr("ruler_name","")));
+        } else if (Trials.open(world) && !global.contains(ThroneFinale.PENDING)) {
             String ending=global.getStringOr("ending","open");
             lines.add(global.contains("ruler_name") ? tr("ruler",global.getStringOr("ruler_name","")) : tr("ending."+ending));
             if (Trials.atThrone(p)) {
