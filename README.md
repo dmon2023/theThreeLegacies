@@ -1,4 +1,4 @@
-# Die drei Vermächtnisse · 1.16.2
+# Die drei Vermächtnisse · 1.16.4
 
 **Neu dabei?** Der [Spielerguide](SPIELERGUIDE.md) führt vom ersten Traum bis zum Thron. Die [Geschichte](STORY.md) erzählt von Tur Turs Rolle an der Brücke. Die [Roadmap](ROADMAP.md) hält die Entwicklung der Kampagne fest.
 
@@ -6,7 +6,7 @@
 
 Minecraft Java 26.4.1 · Java 25 · Fabric Loader 0.20.1 · Fabric API 0.170.0+26.4.1
 
-Ab 1.15.0 lautet die Mod-ID `the_three_legacies`. Installiere `the_three_legacies-1.16.2.jar` auf Client und Server und entferne die frühere JAR. Welten aus 1.15.0 verwenden bereits dieselbe Mod-ID. Für Testwelten vor 1.15.0 gibt es keine Migration.
+Ab 1.15.0 lautet die Mod-ID `the_three_legacies`. Installiere `the_three_legacies-1.16.4.jar` auf Client und Server und entferne die frühere JAR. Welten aus 1.15.0 verwenden bereits dieselbe Mod-ID. Für Testwelten vor 1.15.0 gibt es keine Migration.
 
 ## Kampagne und Fortschritt
 
