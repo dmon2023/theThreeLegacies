@@ -1,166 +1,168 @@
-# Die drei Vermächtnisse
+# The Three Legacies
 
-*Die Geschichte hinter Seelentrinker, Bluttrinker und Bonecrusher · Kampagne 1.16.1*
+🌐 [Deutsch](STORY.de.md) · **English**
 
-> Am Morgen nach dem großen Krieg ging Tur Tur über das Schlachtfeld. Er zählte zwölf Spuren, die von den Gräbern fortführten. Dann entdeckte er drei weitere. Sie führten zu den Betten der Schlafenden.
+*The story behind Soul Drinker, Blooddrinker and Bonecrusher · Campaign 1.16.1*
 
-## Der Schwur auf der Brücke
+> The morning after the great war, Tur Tur walked the battlefield. He counted twelve sets of tracks leading away from the graves. Then he found three more. They led to the beds of the sleeping.
 
-Im ersten Winter des jungen Reiches brach die einzige Brücke zum Kornspeicher. Gorath stemmte die Pfeiler mit bloßen Händen zurück ins Flussbett. Valdrian teilte sein Blut mit den Erfrierenden. Malakar rief die Seelen der Ertrunkenen bei ihren Namen, damit ihre Familien Abschied nehmen konnten.
+## The oath on the bridge
 
-In jener Nacht schworen die drei Geschwister, dass niemand in ihrem Reich je wieder so hilflos sein sollte.
+In the first winter of the young kingdom, the only bridge to the granary collapsed. With his bare hands Gorath forced the pillars back into the riverbed. Valdrian shared his blood with those freezing to death. Malakar called the souls of the drowned by name so their families could say goodbye.
 
-Malakar brach den Schwur zuerst. Als seine beste Kriegerin fiel, bat er ihre Seele, noch eine Nacht Wache zu halten. Am Morgen ließ er sie nicht gehen. Bald stand in den Tiefen des Nethers eine ganze Armee an seiner Esse. Aus den Seelen der Gefallenen schmiedete er die **Rüstung der Verdammten**. Mit jedem Streich des **Seelentrinkers** wuchs sein Heer.
+That night the three brothers swore that no one in their kingdom would ever be so helpless again.
 
-Valdrian hatte sein Blut so oft verschenkt, dass ihm kaum noch Kraft zum Atmen blieb. Eines Abends nahm er einem Sterbenden einen einzigen Tropfen ab. Zum ersten Mal seit Jahren fühlte er sich jung. Bald forderte er von jedem Dorf einen Kelch bei Vollmond. Unter der **Rüstung des Blutmondes** schlugen tausend fremde Herzen. Sein Speer **Bluttrinker** ließ sie im selben Takt schlagen.
+Malakar broke the oath first. When his finest warrior fell, he asked her soul to stand watch one more night. In the morning he would not let her go. Soon a whole army stood at his forge in the depths of the Nether. From the souls of the fallen he forged the **Armor of the Damned**. With every stroke of **Soul Drinker**, his army grew.
 
-Gorath sah, wie seine Geschwister die Menschen knechteten. Er hob **Bonecrusher** und zerschlug die Festungen beider Reiche. Unter den Mauern lagen die Häuser derer, die er hatte retten wollen. Da legte er die **Rüstung des Weltenbrechers** an. Er würde die alte Welt bis auf den letzten Stein abtragen und von vorn beginnen.
+Valdrian had given away his blood so often that he barely had the strength to breathe. One evening he took a single drop from a dying man. For the first time in years he felt young. Soon he demanded a chalice from every village at each full moon. Beneath the **Blood Moon armor** beat a thousand hearts that belonged to others. His spear, **Blooddrinker**, made them beat as one.
 
-## Die zwölf Hüter
+Gorath saw how his brothers had enslaved the people. He raised **Bonecrusher** and shattered the fortresses of both realms. Beneath the fallen walls lay the homes of the very people he had meant to save. Then he put on the **Worldbreaker armor**. He would tear the old world down to its last stone and begin again.
 
-Drei Heere trafen an der Brücke aufeinander. Als der erste Pfeiler brach, stand ein kleiner Mann mit einem viel zu großen Strohhut mitten im Fluss. Er hielt eine Laterne hoch. Von beiden Ufern und aus den Bergen antworteten zwölf Lichter.
+## The twelve guardians
 
-### Malakar und die Schwestern der Elemente
+Three armies met at the bridge. As the first pillar broke, a little man in a straw hat far too large for him stood in the middle of the river. He raised a lantern. From both banks and the mountains beyond, twelve lights answered.
 
-Sieben Tage und sieben Nächte kämpften die Schwestern gegen den König der Verdammten. Als er fiel, brannte seine Rüstung noch immer von innen. Sie schworen, keines der vier Stücke je selbst zu tragen.
+### Malakar and the Sisters of the Elements
 
-| Hüterin | Zuflucht | Bewachtes Stück |
+For seven days and seven nights the Sisters fought the King of the Damned. When he fell, his armor still burned from within. They swore never to wear any of the four pieces themselves.
+
+| Guardian | Sanctuary | Piece guarded |
 | --- | --- | --- |
-| Ignara, Schwester des Feuers | Vulkan in der Oberwelt | Brustpanzer |
-| Nerith, Schwester des Wassers | Versunkener Tempel | Krone |
-| Aelyra, Schwester des Windes | Wolkenfestung | Stiefel |
-| Terrana, Schwester der Erde | Kristallheiligtum | Beinschutz |
+| Ignara, Sister of Fire | Volcano in the Overworld | Chestplate |
+| Nerith, Sister of Water | Sunken Temple | Crown |
+| Aelyra, Sister of Wind | Cloud Citadel | Boots |
+| Terrana, Sister of Earth | Crystal Sanctuary | Leggings |
 
-Die Schwestern ließen ihre Warnung in Stein schlagen. Wer den Pfad der Seele wählt, kann ihre Prophezeiung auf der Steintafel lesen.
+The Sisters had their warning carved in stone. Those who choose the path of Soul can read their prophecy on the tablet.
 
-### Valdrian und der Orden der Morgenröte
+### Valdrian and the Order of the Dawn
 
-Der Orden konnte Valdrian erst besiegen, als Lumina in der Kathedrale die Namen aller vorlas, deren Blut er genommen hatte. Mit jedem Namen geriet ein Herz aus dem Takt. Beim letzten verstummte der Fürst der ewigen Nacht. Noch heute schlägt unter dem Altar ein einzelnes Herz. Niemand im Orden weiß, wem es gehört.
+Only when Lumina stood in the cathedral and read aloud the names of all whose blood Valdrian had taken could the Order defeat him. With each name a heart fell out of rhythm. At the last, the Lord of Eternal Night fell silent. To this day a single heart beats beneath the altar. No one in the Order knows whose it is.
 
-| Hüter | Zuflucht | Bewachtes Stück |
+| Guardian | Sanctuary | Piece guarded |
 | --- | --- | --- |
-| Aurelius, der Sonnenritter | Kathedrale des Lichts | Brustpanzer |
-| Lumina, die Heilige | Schwebender Sonnentempel | Krone |
-| Cassian, der Vampirjäger | Verlassene Jägerfestung | Stiefel |
-| Seraphiel, der Erzengel | Himmlisches Heiligtum | Beinschutz |
+| Aurelius, the Sun Knight | Cathedral of Light | Chestplate |
+| Lumina, the Saint | Floating Sun Temple | Crown |
+| Cassian, the Vampire Hunter | Abandoned Hunter Keep | Boots |
+| Seraphiel, the Archangel | Celestial Sanctuary | Leggings |
 
-### Gorath und die Wächter der Schöpfung
+### Gorath and the Wardens of Creation
 
-Die Wächter stellten sich dem Titanen auf dem letzten unversehrten Berg entgegen. Chronos hielt den Augenblick zwischen dem Ausholen und dem Einschlag fest. In diesem einzigen Augenblick bauten die anderen drei ein Grab um Gorath. Tief unter der Erde senkt sich sein Hammer seit Jahrtausenden um eine Fingerbreite pro Jahrhundert.
+The Wardens faced the Titan on the last mountain still standing. Chronos caught the instant between the swing and the blow and held it still. In that single instant the other three built a tomb around Gorath. For thousands of years, deep beneath the earth, his hammer has fallen a finger’s breadth every century.
 
-| Hüter | Zuflucht | Bewachtes Stück |
+| Guardian | Sanctuary | Piece guarded |
 | --- | --- | --- |
-| Thorgrim, der Bergkönig | Zwergenfestung | Brustpanzer |
-| Astralis, der Sternenschmied | Meteoritenkrater | Krone |
-| Chronos, der Zeitwächter | Tempel der Zeit | Stiefel |
-| Ymirion, der Eisriese | Gletscherpalast | Beinschutz |
+| Thorgrim, the Mountain King | Dwarven Stronghold | Chestplate |
+| Astralis, the Star Smith | Meteor Crater | Crown |
+| Chronos, the Keeper of Time | Temple of Time | Boots |
+| Ymirion, the Frost Giant | Glacier Palace | Leggings |
 
-Die zwölf nahmen die Rüstungen an sich. Die Waffen vertrauten sie dreien an, die den Geschwistern einst am nächsten gestanden hatten. Tur Tur nahm die Laterne und ging zurück in die Wüste.
+The twelve took the armor into their keeping. They entrusted the weapons to the three who had once stood closest to the brothers. Tur Tur took his lantern and went back to the desert.
 
-## Der erste Traum
+## The first dream
 
-Als du zum ersten Mal einschläfst, findest du den Weg zurück zu jener Brücke. Unter dir fließt schwarzes Wasser. Drei Gestalten warten auf der anderen Seite. Jede kennt deinen Namen.
+The first time you fall asleep, you find your way back to that bridge. Black water runs beneath you. Three figures wait on the far bank. Each knows your name.
 
-**Malakar** hebt eine Hand. Aus dem Wasser antwortet eine Stimme, die du seit Jahren vermisst.
+**Malakar** raises a hand. A voice you have missed for years answers from the water.
 
-> „Gib mir die Toten. Ich gebe dir die Welt.“
+> “Give me the dead. I will give you the world.”
 
-**Valdrian** legt zwei Finger an dein Handgelenk. Dein Herz schlägt einmal. Dann hörst du es überall im Tal.
+**Valdrian** rests two fingers on your wrist. Your heart beats once. Then you hear it all across the valley.
 
-> „Trinke. Die Nacht wird dir gehören.“
+> “Drink. The night will be yours.”
 
-**Gorath** legt den Hammer vor dir ab. Ein Riss läuft bis zum Horizont.
+**Gorath** lays his hammer at your feet. A crack runs to the horizon.
 
-> „Heb die Faust. Berge werden knien.“
+> “Raise your fist. Mountains will kneel.”
 
-Du kannst **Seele**, **Blut** oder **Knochen** wählen. Oder du wählst **Freiheit**, drehst dich um und gehst. Hinter dir steht eine vierte Gestalt. Sie nimmt ihren Strohhut ab und macht dir Platz. Als du erwachst, liegt dir die vierte Antwort noch auf der Zunge.
+You can choose **Soul**, **Blood** or **Bone**. Or you can choose **Freedom**, turn around and walk away. A fourth figure stands behind you. He takes off his straw hat and steps aside. When you wake, the fourth answer is still on your tongue.
 
-> „Ich schulde euch nichts.“
+> “I owe you nothing.”
 
-## Die erste Mission
+## The first mission
 
-Wer beim Erwachen eine der drei Stimmen wählt, erhält eine Steintafel. Auf ihrer Rückseite steht eine Aufgabe in der eigenen Handschrift.
+Choose one of the three voices upon waking and you receive a stone tablet. On the back is a task written in your own hand.
 
-### Seele · Die Flüsternde Krypta
+### Soul · The Whispering Crypt
 
-Mit jedem Untoten, den du besiegst, ritzt sich ein Name in den Stein. Beim fünfzigsten hörst du den Chor auch im Schlaf. Er führt dich hinab in die **Flüsternde Krypta**.
+With every undead creature you defeat, a name cuts itself into the stone. By the fiftieth you hear the choir even in your sleep. It leads you down into the **Whispering Crypt**.
 
-Du berührst mit der Tafel die vier Felder aus Seelenerde. Eines nach dem anderen brennt blau. Als der Stein den Altar in der Mitte berührt, tritt **Mordain**, Malakars letzte Wache, zwischen dich und das Schwert. Erst nach seinem Fall antwortet der Altar auf die nächste Berührung. Du ziehst **Seelentrinker** heraus und hörst zum ersten Mal, wie eine Seele um ihre Freiheit bittet.
+You touch the tablet to four patches of soul soil. One by one they burn blue. As the stone touches the altar in the center, **Mordain**, Malakar’s last sentinel, steps between you and the sword. Only when he falls does the altar answer your touch again. You draw **Soul Drinker** and hear, for the first time, a soul begging to be free.
 
-### Blut · Der Kelch des Blutmonds
+### Blood · The Blood Moon Chalice
 
-Dreißig feindliche Monster hast du erschlagen. Dreißig rote Tropfen glänzen auf der Tafel. Am **Kelch des Blutmonds** wartest du, bis der volle Mond über dem Rand des Kessels steht. Als du den Kelch mit der Tafel berührst, verschwinden die Tropfen im Dunkel.
+Thirty hostile monsters slain. Thirty red drops gleam on your tablet. At the **Blood Moon Chalice** you wait until the full moon hangs above the rim of the cauldron. When you touch the tablet to the chalice, the drops vanish into the dark.
 
-**Seraphina**, die erste Vampirin, tritt aus dem Schatten. Sie war die Erste, der Valdrian mit seinem Blut das Leben rettete. Als sie fällt, ragt eine Speerspitze aus dem Kelch. Du legst die Tafel noch einmal an den Rand und nimmst **Bluttrinker** an dich.
+**Seraphina**, the first vampire, steps out of the shadows. Hers was the first life Valdrian saved with his blood. When she falls, a spearhead rises from the chalice. You press the tablet to the rim once more and take **Blooddrinker**.
 
-### Knochen · Der Amboss des Titanen
+### Bone · The Titan’s Anvil
 
-Für jedes besiegte Skelett erscheint das Zeichen eines uralten Knochens. Beim vierundsechzigsten führt dich die Tafel zum **Amboss des Titanen**. Du berührst mit ihr vier gemeißelte Tuffsteine und zuletzt den Amboss. Ein Hammerschlag fährt durch die Tiefe.
+For every skeleton you defeat, the mark of an ancient bone appears. At the sixty-fourth, the tablet leads you to the **Titan’s Anvil**. You touch it to four blocks of chiseled tuff and finally to the anvil. A hammer blow rings through the depths.
 
-**Kharum**, der letzte Schmied, wartet dort. Er hat Bonecrusher einst geschmiedet und seine rechte Hand geopfert, um ihn wieder zu versiegeln. Nach dem Kampf legst du die Tafel erneut auf den Amboss. Als sich **Bonecrusher** löst, bewegt sich tief unter dir etwas im Schlaf.
+**Kharum**, the last smith, waits there. He forged Bonecrusher long ago and sacrificed his right hand to seal it away again. After the fight, you lay the tablet back on the anvil. As **Bonecrusher** comes free, something far below stirs in its sleep.
 
-## Der Splitter des Vergessens
+## The Shard of Forgetting
 
-Du hältst eine Echoscherbe in der Haupthand und einen Netherstern in der anderen. Als du mit der Scherbe den Zaubertisch berührst, erlischt das Licht des Sterns. Aus dem **Splitter des Vergessens** hörst du die Antwort, die du damals auf der Brücke gegeben hast.
+You hold an echo shard in your main hand and a nether star in the other. When you touch the shard to the enchanting table, the light of the star goes out. From the **Shard of Forgetting** you hear the answer you gave that night on the bridge.
 
-Du suchst Tur Tur auf und reichst ihm den Splitter. Er hält ihn gegen seine Laterne.
+You seek out Tur Tur and hand him the shard. He holds it up to his lantern.
 
-> „Du fragst dich, was du vergessen wirst? Gar nichts. Die Stimme, die dich damals gerufen hat, wird für einen Augenblick deinen Namen vergessen. Das reicht, um noch einmal zu wählen.“
+> “Wondering what you’ll forget? Nothing at all. For just a moment, the voice that called you that night will forget your name. That’s long enough to choose again.”
 
-Er zeigt dir, welche Waffen und Rüstungsteile ihre Macht verlieren würden. Erst wenn du dich für einen anderen Weg entschieden hast, zerbricht er den Splitter. Du kannst nun einer anderen Stimme folgen oder dich für die Freiheit entscheiden. Auch aus der Freiheit führt dieser Weg zurück auf die Brücke.
+He shows you which weapons and armor would lose their power. Only when you have chosen another way does he break the shard. You can follow a different voice now, or choose Freedom. Even from Freedom, this road leads back to the bridge.
 
-Kehrst du eines Tages zu deinem alten Pfad zurück, steht auf deiner Steintafel noch die Zeile, bei der du aufgehört hast.
+If you return to your old path one day, the line where you left off will still be there on your tablet.
 
-## Der Wettlauf um das erste Zeitalter
+## The race for the first age
 
-Die Geschwister haben in derselben Nacht viele Menschen besucht. Selbst wer dieselbe Stimme gehört hat, kann dir die Krone streitig machen. Jeder Hüter bewacht genau ein Stück. Wer es verliert, muss es zurückerobern, ertauschen oder den Besitzer überzeugen, es freiwillig herzugeben.
+The brothers visited many people that same night. Even someone who heard the same voice can challenge you for the crown. Each guardian keeps a single piece. Lose it and you must win it back, trade for it or persuade its owner to give it up willingly.
 
-Die Essenzen ruhen im Brustpanzer. Wer ihn dir abnimmt, erbt jede einzelne davon.
+The essences rest in the chestplate. Whoever takes it from you inherits every last one.
 
-Das erste Vermächtnis erwacht, sobald jemand alle vier Teile des eigenen Pfades trägt, die passende Waffe im Inventar hat und im Brustpanzer mindestens 1.000 Essenzen vereint. Die ganze Welt erfährt, wer gewonnen hat.
+The first legacy awakens when someone wears all four pieces of their path, carries the matching weapon in their inventory and holds at least 1,000 essences in their chestplate. The whole world hears who won.
 
-| Erster Sieger | Zeitalter | Was sich verändert |
+| First victor | Age | What changes |
 | --- | --- | --- |
-| Seelenfürst | Zerstörung | Verdammte Ritter und Seelenjäger durchstreifen die Nacht. Dörfer fürchten den Träger. |
-| Vampirfürst | Ewige Nacht | Die Tage werden kürzer. Vampire jagen nachts. Bei Blutmond kommen sie häufiger. |
-| Urtitan | Titanen | Die Erde bebt. Knochenriesen steigen aus den Spalten empor. |
+| Soul Lord | Destruction | Damned Knights and Soul Hunters roam the night. Villages fear the wearer. |
+| Vampire Lord | Eternal Night | The days grow shorter. Vampires hunt at night, more often under a Blood Moon. |
+| Primal Titan | Titans | The earth shakes. Bone Giants climb out of the fissures. |
 
-Die übrigen Vermächtnisse können weiterhin erwachen. Wer allein spielt, kann nacheinander alle drei Stimmen erhören. Die Welt erinnert sich, welche zuerst geantwortet hat.
+The other legacies can still awaken. Those who walk alone can heed all three voices in turn. The world remembers which one answered first.
 
-## Freiheit · Die vierte Antwort
+## Freedom · The fourth answer
 
-Wenn du alle drei Angebote ablehnst, wachst du mit leeren Händen auf. Du kannst dein Leben lang bauen, reisen und schlafen, ohne einer der Stimmen etwas zu schulden.
+Refuse all three offers and you wake empty-handed. You can spend your whole life building, traveling and sleeping without owing the voices a thing.
 
-Erst wenn du Tur Tur begegnest, erfährst du, dass auch er in jener Nacht geträumt hat.
+Only when you meet Tur Tur do you learn that he too had a dream that night.
 
-> „Tur Tur! Ich habe lange auf jemanden gewartet, der auf der Brücke umkehrt. Weißt du noch, wie viele Pfeiler sie hatte?“
+> “Tur Tur! I’ve waited a long time for someone to turn back on that bridge. Do you remember how many pillars it had?”
 
-Er dreht seine Laterne um. In ihren Boden sind vier Zeichen geritzt. Eine Seele, ein Tropfen, ein Knochen und eine offene Hand.
+He turns his lantern upside down. Four marks are carved into its base. A soul, a drop, a bone and an open hand.
 
-> „Die drei erzählen dir immer nur, was sie dir geben können. Frag sie einmal, was sie von dir brauchen.“
+> “Those three only ever tell you what they can give you. Just once, ask them what they need from you.”
 
-Damit öffnet sich der geheime **Pfad des Gleichgewichts**. Du lauschst am Vulkan von Ignara, in der Kathedrale des Lichts von Aurelius, in Thorgrims Zwergenfestung und in Chronos’ Tempel der Zeit. Auch wo die Wache längst gefallen ist, antwortet der Stein.
+And so the secret **Path of Balance** opens. You listen at Ignara’s Volcano, in Aurelius’s Cathedral of Light, in Thorgrim’s Dwarven Stronghold and in Chronos’s Temple of Time. Even where the guardian fell long ago, the stone answers.
 
-Erst als du alle vier Stimmen kennst, erkennst du das Geräusch. Es ist der Herzschlag der Menschen, die damals über die Brücke liefen. Von nun an heilen in deiner Nähe die Wunden derer, die neben dir gehen, solange du der Freiheit treu bleibst.
+Only when you know all four voices do you recognize the sound. It is the heartbeat of the people who ran across the bridge that night. From this day forward, the wounds of those who walk beside you heal in your presence for as long as you remain true to Freedom.
 
-## Der Thron der Ewigkeit
+## The Throne of Eternity
 
-Als das dritte Vermächtnis erwacht, hebt Tur Tur die Laterne. Auf deiner Tafel erscheinen drei Worte.
+When the third legacy awakens, Tur Tur raises his lantern. Three words appear on your tablet.
 
-> „Zum Thron“
+> “To the throne”
 
-Du berührst die Schrift. Für einen Augenblick riecht die Wüstenluft nach kaltem Flusswasser. Dann stehst du hoch über der Welt vor einem einzigen Thron. In seiner Lehne spiegeln sich drei Gesichter.
+You touch the writing. For an instant the desert air smells of cold river water. Then you stand high above the world before a solitary throne. Three faces look back at you from its polished backrest.
 
 Malakar. Valdrian. Gorath.
 
-Die Brüder brauchten lebende Hände, um ihre Siegel zu brechen. Jetzt genügt die erste Antwort am Thron, um das Schicksal aller zu bestimmen.
+The brothers needed living hands to break their seals. Now the first answer given at the throne will decide the fate of all.
 
-**Thron beanspruchen.** Gorath stellt sich vor die Stufen. Wer ihm den letzten Schlag versetzt, herrscht. Als sich die Krone senkt, hörst du aus der Tiefe das Knarren der alten Brücke. Das erste Zeitalter dauert an.
+**Claim throne.** Gorath stands before the steps. Whoever strikes the final blow rules. As the crown descends, you hear the old bridge creak far below. The first age endures.
 
-**Widerstand leisten.** Zuerst kommt Malakar. Als sein Heer verstummt, tritt Valdrian aus dem Schatten. Zuletzt hebt Gorath den Hammer. Wenn auch er fällt, enden die neuen Heimsuchungen. Die Welt erinnert sich noch daran, wer das erste Zeitalter eingeläutet hat.
+**Resist.** Malakar comes first. When his army falls silent, Valdrian steps out of the shadows. Last of all, Gorath raises his hammer. When he too falls, the new scourges end. The world still remembers who ushered in the first age.
 
-Am anderen Ende der Brücke wartet Tur Tur. Diesmal hält er die Laterne so tief, dass ihr den vierten Pfeiler sehen könnt.
+At the far end of the bridge, Tur Tur waits. This time he holds the lantern low enough for you to see the fourth pillar.
 
 ---
 
-[Zum Spielerguide](SPIELERGUIDE.md) · [Spielregeln und Werte](README.md) · [Roadmap](ROADMAP.md)
+[Player guide](PLAYERGUIDE.md) · [Rules and stats](README.md) · [Roadmap](ROADMAP.md)

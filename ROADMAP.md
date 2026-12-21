@@ -1,82 +1,83 @@
-# Die drei Vermächtnisse · Roadmap
+# The Three Legacies · Roadmap
 
-Ab 1.15.0 gilt die Mod-ID `the_three_legacies`. Die Angaben zur Erhaltung des Fortschritts gelten innerhalb desselben Namensraums. Für frühere Testwelten gibt es keine Migration.
+🌐 [Deutsch](ROADMAP.de.md) · **English**
 
-Seit 1.14.0 sind alle fünf Etappen der [Geschichte](STORY.md) eingebaut. Der [Spielerguide](SPIELERGUIDE.md) erklärt den Einstieg. Die Prüfungen unten beschreiben die Abnahmekriterien. Der automatisierte Testumfang steht in der [README](README.md).
+Since 1.15.0 the mod ID has been `the_three_legacies`. Progress carries over within that namespace. There is no migration for earlier test worlds.
 
-## Vereinbarte Spielregeln
+All five stages of the [story](STORY.md) have been playable since 1.14.0. Start with the [player guide](PLAYERGUIDE.md). The checks below describe the acceptance criteria. The [README](README.md) lists automated test coverage.
 
-| Entscheidung | Regel |
+## Campaign rules
+
+| Decision | Rule |
 | --- | --- |
-| Traum | Beim ersten Schlafen stehen Seele, Blut, Knochen und die Ablehnung aller drei Angebote zur Wahl. |
-| Pfadwechsel | Jeder Wechsel bei Tur Tur kostet einen Splitter des Vergessens. Das gilt auch für den Wechsel zu oder von Freiheit. Der bisherige Fortschritt bleibt erhalten. |
-| Mehrspieler | Mehrere Spieler dürfen denselben Pfad wählen. Sie können zusammenarbeiten oder konkurrieren. |
-| Ausrüstung | Nur der aktive Pfad erlaubt die Verwendung seiner legendären Waffen und Rüstung. Beute darf den Besitzer wechseln. |
-| Tod | Keine besondere Sicherung. Waffen und Rüstungen fallen nach den normalen Weltregeln aus dem Inventar. |
-| Beute | Ein Rüstungsteil pro Hüter und Welt. Auch bei Gruppenkämpfen gibt es genau ein Exemplar. |
-| Sieg | Ein Spieler braucht gleichzeitig die zugehörige Waffe, das vollständige Set und mindestens 1.000 Essenzen desselben Pfades. Fortschritte mehrerer Spieler werden nicht zusammengerechnet. |
-| Solospiel | Alle drei Geschichten sind nacheinander in derselben Welt abschließbar. |
-| Freiheit | Ablehnen ist eine gültige Entscheidung. Bei Tur Tur kann sich später der geheime Pfad des Gleichgewichts öffnen. |
+| Dream | On your first night, choose Soul, Blood or Bone, or refuse all three offers. |
+| Switching paths | Each switch at Tur Tur costs one Shard of Forgetting, including switches to or from Freedom. You keep your progress. |
+| Multiplayer | Players on the same path can cooperate or compete. |
+| Equipment | You can only use legendary gear from your active path. Loot can change hands. |
+| Death | Normal world rules govern equipment drops. Legendary gear has no special protection. |
+| Loot | Each guardian awards one armor piece per world, even in a group fight. |
+| Victory | One player must have the weapon, full set and at least 1,000 essences of the same path at once. Players cannot pool progress. |
+| Solo | One player can complete all three stories in succession in the same world. |
+| Freedom | Refusing is a valid choice. Tur Tur can later reveal the secret path of Balance. |
 
-## Etappe 1 · Die erste Nacht
+## Stage 1 · The first night
 
-- [x] Zitronenbaum, Zitronen, Limonade und beide Bomben vorerst deaktivieren. Rezepte, Beute, Kreativmenü und Weltgenerierung berücksichtigen. Vorhandene Blöcke und Gegenstände beim Laden alter Welten erhalten.
-- [x] Traumsequenz mit drei Stimmen und vier Antworten umsetzen. Pfadwahl pro Spieler und Welt speichern. Bei einem Verbindungsabbruch die Auswahl fortsetzen.
-- [x] Beim Erwachen die persönliche Steintafel mit dem ersten Auftrag übergeben. Wer ablehnt, bleibt ohne Pflichtquest. Tur Turs Dialog an die Entscheidung anpassen.
-- [x] Fortschritt, Waffenmission und Abschluss pro Pfad speichern. Den Tod, einen Neustart und einen Wechsel überstehen lassen.
-- [x] Alle Texte auf Deutsch und Englisch anbieten.
+- [x] Temporarily disable lemon trees, lemons, lemonade and both bombs across recipes, loot, the creative menu and world generation. Preserve existing blocks and items when loading old worlds.
+- [x] Give the dream three voices and four answers. Save each player’s choice per world and resume the selection after a disconnect.
+- [x] Give players a personal tablet with their first mission upon waking. Leave those who refuse free of mandatory quests. Adapt Tur Tur’s dialogue to their choice.
+- [x] Save progress, weapon missions and completion separately for each path across death, restarts and switches.
+- [x] Provide all text in German and English.
+- [x] Let players craft a **Shard of Forgetting** at the altar with an echo shard and a nether star.
+- [x] Have Tur Tur show which gear will lose its power. Consume the shard only after the player confirms a different path and the switch succeeds. Cancelling preserves the shard.
 
-- [x] Am Altar aus einer Echoscherbe und einem Netherstern einen **Splitter des Vergessens** herstellen.
-- [x] Tur Tur zeigt vor dem Pfadwechsel, welche Ausrüstung ihre Macht verliert. Erst wenn der Spieler einen anderen Pfad bestätigt und der Wechsel gelingt, verbraucht Tur Tur einen Splitter. Bei Abbruch bleibt er erhalten.
+**Check** — Two players sleep on the same night and choose independently, even if they pick the same path. Their choices survive a restart. Players who refuse can sleep again without another forced prompt.
 
-**Prüfung:** Zwei Spieler schlafen in derselben Nacht, entscheiden sich unabhängig und können denselben Pfad wählen. Nach einem Neustart bleibt ihre Wahl erhalten. Ablehnen löst beim nächsten Schlafen keinen erneuten Zwangsdialog aus.
+## Stage 2 · Three weapon missions
 
-## Etappe 2 · Die drei Waffenmissionen
+The tablet activates rituals in place of basic crafting recipes. Existing ascensions remain available.
 
-Die Grundrezepte entfallen. Die Steintafel aktiviert die Rituale. Die bisherigen Aufstiege bleiben zugänglich.
-
-| Pfad | Auftrag | Prüfung und Belohnung |
+| Path | Mission | Trial and reward |
 | --- | --- | --- |
-| Seele | 50 Seelen von Untoten sammeln und vier Seelenfeuer in der Krypta entzünden | Mordain besiegen und Seelentrinker aus dem Altar ziehen |
-| Blut | 30 Blutessenzen sammeln und bei Vollmond den Kelch füllen | Seraphina besiegen und Bluttrinker aus dem Kelch nehmen |
-| Knochen | 64 uralte Knochen sammeln und vier Runensteine aktivieren | Kharum besiegen und Bonecrusher aus dem Amboss lösen |
+| Soul | Gather 50 souls from undead and light four soul fires in the crypt | Defeat Mordain and draw Soul Drinker from the altar |
+| Blood | Gather 30 blood essences and fill the chalice under a full moon | Defeat Seraphina and take Blooddrinker from the chalice |
+| Bone | Gather 64 ancient bones and activate four runestones | Defeat Kharum and free Bonecrusher from the anvil |
 
-- [x] Die Steintafel zeigt Ziel, Fortschritt und nächsten Schritt. Ein verlorenes Exemplar lässt sich bei Tur Tur ersetzen.
-- [x] Normale Angriffe, Spezialfähigkeiten, passive Boni, Seteffekte und Essenzgewinn an den aktiven Pfad binden. Bereits angelegte fremde Teile beim Wechsel sicher ablegen.
-- [x] Vorhandene Waffen und Rüstungen samt Zählern übernehmen. Keine Quest darf einem Spieler bereits erworbene Gegenstände ungefragt löschen.
+- [x] Show the objective, progress and next step on the tablet. Let Tur Tur replace lost tablets.
+- [x] Tie regular attacks, special abilities, passive bonuses, set effects and essence gains to the active path. Safely unequip incompatible pieces when switching.
+- [x] Preserve existing weapons, armor and counters. Quests must never silently remove earned items.
 
-**Prüfung:** Ein Spieler findet eine fremde Waffe und darf sie transportieren und übergeben. Erst ein passender Pfad erlaubt die Nutzung. Nach dem Tod kann ein Rivale die fallen gelassene Ausrüstung aufnehmen.
+**Check** — Players can carry and hand over a weapon from another path. They can use it once they join its path. A rival can pick up equipment dropped on death.
 
-## Etappe 3 · Zwölf Hüter und drei Rüstungen
+## Stage 3 · Twelve guardians and three armor sets
 
-- [x] Seele als ersten vollständigen Pfad mit den vorhandenen Schwestern, dem Kompass und der Seelenfürsten-Verwandlung verbinden.
-- [x] Blut mit Aurelius, Lumina, Cassian und Seraphiel umsetzen. Die Rüstung des Blutmondes erhält Lebensraub, Blutnebel und eine Verwandlung zum Vampirfürsten.
-- [x] Knochen mit Thorgrim, Astralis, Chronos und Ymirion umsetzen. Die Rüstung des Weltenbrechers erhält Titanensprünge, Erdbeben und eine Verwandlung zum Urtitan.
-- [x] Alle zwölf Zufluchten, Wächterdialoge und Prophezeiungen in die Suche einbinden. Der Kompass berücksichtigt den aktiven Pfad.
-- [x] Einmalige Beute auch bei gleichzeitigem Angriff mehrerer Spieler, vollem Inventar und erneutem Laden absichern. Die Übergabe an den Spieler mit dem letzten Treffer bleibt der Ausgangspunkt.
+- [x] Complete Soul first, connecting the existing Sisters, compass and Soul Lord transformation.
+- [x] Add Aurelius, Lumina, Cassian and Seraphiel to Blood. Give Blood Moon armor life steal, Blood Mist and a Vampire Lord transformation.
+- [x] Add Thorgrim, Astralis, Chronos and Ymirion to Bone. Give Worldbreaker armor titan jumps, earthquakes and a Primal Titan transformation.
+- [x] Include all twelve sanctuaries, guardian dialogues and prophecies in the search. Make the compass follow the active path.
+- [x] Protect unique loot against duplication during simultaneous attacks, full inventories and reloads. Award it to the player who lands the final blow by default.
 
-**Prüfung:** Zwei Spieler desselben Pfades töten gemeinsam einen Hüter. Es entsteht genau ein Rüstungsteil. Ein Besitzerwechsel über Kampf oder Handel überträgt das Teil, ohne es zu kopieren.
+**Check** — Two players on the same path defeat a guardian together. Exactly one piece drops. Combat or trade transfers ownership without creating a copy.
 
-## Etappe 4 · Das Rennen um die Welt
+## Stage 4 · The race for the world
 
-- [x] Waffenfortschritt und die für den Sieg maßgeblichen 1.000 Essenzen klar unterscheiden. Die Anzeige erklärt, welche Bedingung noch fehlt.
-- [x] Den bisherigen Auslöser beim bloßen Anlegen des Sets durch die vollständige Siegprüfung ersetzen. Eine bereits veränderte Welt behält ihre Geschichte.
-- [x] Ersten Sieger, Pfad und Zeitalter genau einmal pro Welt speichern. Das Ergebnis bekannt geben. Weitere Abschlüsse bleiben möglich und überschreiben den ersten Sieg nicht.
-- [x] Zerstörung, ewige Nacht und Zeitalter der Titanen mit eigenen Kreaturen und Weltereignissen umsetzen.
-- [x] Fortschrittsansicht für die drei Pfade ergänzen. Die persönliche Wahl bleibt bis zur Enthüllung geheim.
+- [x] Distinguish weapon progress from the 1,000 essences required to win. Show outstanding requirements.
+- [x] Check all victory conditions when a player equips the set. Preserve the history of worlds that have already changed.
+- [x] Record the first winner, path and age once per world. Announce the result and allow later completions without overwriting it.
+- [x] Give the Age of Destruction, Eternal Night and Age of Titans their own creatures and world events.
+- [x] Display progress for all three paths. Keep personal choices secret until revealed.
 
-**Prüfung:** 999 Essenzen reichen ebenso wenig wie 1.000 ohne Waffe oder mit einem falschen Rüstungsteil. Bei zwei Abschlüssen im selben Tick erhält die Welt nur einen ersten Sieger. Im Solospiel kann dieselbe Person anschließend beide anderen Pfade vollenden.
+**Check** — 999 essences fail the check, as do 1,000 without the weapon or with a mismatched armor piece. Two completions in one tick produce one first winner. A solo player can then complete both remaining paths.
 
-## Etappe 5 · Die vierte Antwort und das Finale
+## Stage 5 · The fourth answer and the finale
 
-- [x] Tur Tur offenbart freien Spielern die Bedeutung des vierten Brückenpfeilers. Das Gleichgewicht erhält einen eigenen Auftrag, der auch nach dem Tod der Hüter lösbar bleibt.
-- [x] Nach drei unterschiedlichen Pfadabschlüssen öffnet sich der Weg zum Thron der Ewigkeit. Dafür müssen keine drei Spieler gleichzeitig online sein.
-- [x] Zwei Ausgänge ausarbeiten – den Kampf um den Thron und den gemeinsamen Widerstand gegen Malakar, Valdrian und Gorath. Eine allein spielbare Variante beider Ausgänge vorsehen.
+- [x] Have Tur Tur explain the fourth bridge pillar to players who chose Freedom. Give Balance a mission that remains possible after the guardians die.
+- [x] Open the way to the Eternal Throne after three distinct paths have been completed. Three players need never be online together.
+- [x] Provide two endings, a fight for the throne and a joint stand against Malakar, Valdrian and Gorath. Make both playable solo.
 
-## Spielregeln im ersten Kampagnenrelease
+## Rules in the first campaign release
 
-1. Essenzen bleiben auf dem Brustpanzer. Wer ihn erbeutet, übernimmt seinen Zähler.
-2. Jeder Anwärter kann jede Waffenprüfung einmal abschließen. Jede Rüstung bleibt weltweit einzigartig.
-3. Bei endgültigem Verlust kann ein Spielleiter im Kreativmodus mit `/legacy restore_ignara` oder dem entsprechenden Hüternamen ein neues Teil ohne Essenzen erzeugen. Das entwertet alle früheren Exemplare dieses Teils.
-4. Zum Sieg genügt die Waffe im Inventar.
-5. Das Gleichgewicht heilt Spieler in der Nähe. Es verhindert kein Zeitalter. Der gemeinsame Widerstand beendet die zusätzlichen Weltereignisse.
+1. Essences stay on the chestplate. Whoever takes it inherits the counter.
+2. Each claimant can complete each weapon trial once. Each armor set remains unique worldwide.
+3. If a piece is lost for good, a game master in Creative mode can use `/legacy restore_ignara` or the corresponding guardian name to create a replacement with zero essences. This invalidates every earlier copy of that piece.
+4. Keeping the weapon in your inventory satisfies the weapon requirement for victory.
+5. Balance heals nearby players and allows ages to begin. Joint resistance ends the additional world events.

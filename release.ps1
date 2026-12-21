@@ -22,7 +22,7 @@ try {
     }
     if (!$gradle) { throw 'Gradle 9.9.4 missing' }
     if ($Publish) {
-        if ([string]::IsNullOrWhiteSpace($Notes)) { throw 'Bitte deutsche Release-Notizen mit -Notes angeben.' }
+        if ([string]::IsNullOrWhiteSpace($Notes)) { throw 'Bitte deutsche und englische Release-Notizen mit -Notes angeben.' }
         $gh = (Get-Command gh.exe -ErrorAction SilentlyContinue).Source
         if (!$gh) { $gh = "$env:ProgramFiles\GitHub CLI\gh.exe" }
         if ((Invoke-Checked git remote get-url origin) -notmatch '^https://github\.com/dmon2023/theThreeLegacies(\.git)?$') { throw 'Unexpected origin' }

@@ -1,8 +1,10 @@
 # Die drei Vermächtnisse
 
+🌐 **Deutsch** · [English](PLAYERGUIDE.md)
+
 ## Zwölf Hüter. Drei Vermächtnisse. Wer von euch schreibt Geschichte?
 
-*Spielerguide für Version 1.16.2 · Minecraft Java 26.4.1 · Fabric*
+*Spielerguide für Version 1.17.0 · Minecraft Java 26.4.1 · Fabric*
 
 Dein bester Freund hat gerade einen halben Ozean durchquert, um dir im Kampf gegen Nerith zu helfen. Er hat dir seinen letzten Trank der Wasseratmung gegeben. Jetzt hat die Hüterin noch drei Herzen.
 
@@ -160,4 +162,4 @@ Mit **„Zurückreisen“** kehrst du zu einem sicheren Platz nahe deinem Ausgan
 
 Und jetzt überleg noch mal, wem du deinen letzten Trank der Wasseratmung gibst.
 
-[Die Geschichte](STORY.md) · [Spielregeln](ROADMAP.md) · [Alle Werte und Fähigkeiten](README.md)
+[Die Geschichte](STORY.de.md) · [Spielregeln](ROADMAP.de.md) · [Alle Werte und Fähigkeiten](README.de.md)

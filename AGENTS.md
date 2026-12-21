@@ -1,8 +1,12 @@
 ## Releases
 
-Für lokale Probeläufe `./release.ps1` verwenden. Nur auf ausdrücklichen Release-Wunsch die Version prüfen, deutsche Änderungsnotizen schreiben, die vorgesehenen Änderungen auf main committen und `./release.ps1 -Publish -Notes "…"` ausführen. Das Skript baut lokal, führt die GameTests aus, prüft die NAS-Kopie, pusht main und erstellt das GitHub-Release am getesteten Commit.
+Für lokale Probeläufe `./release.ps1` verwenden. Nur auf ausdrücklichen Release-Wunsch die Version prüfen, beide Changelogs mit Version, Datum und Release-Link aktualisieren, die vorgesehenen Änderungen auf main committen und `./release.ps1 -Publish -Notes "…"` ausführen. Für `-Notes` beide Sprachfassungen in einem mehrzeiligen Markdown-Text übergeben. Auf `## Deutsch` mit den deutschen Änderungen folgt `## English` mit den gleichen Änderungen auf Englisch. Das Skript baut lokal, führt die GameTests aus, prüft die NAS-Kopie, pusht main und erstellt das GitHub-Release am getesteten Commit.
 
 Der Nutzer hat dauerhaft freigegeben, nach erfolgreichen Tests die fertige, versionierte Mod-JAR nach `\\192.168.178.1\fritz.nas\Dokumente\` zu kopieren. Danach die SHA-256-Prüfsummen vergleichen. Keine Sources oder Testdateien mitkopieren.
+
+## Dokumentation
+
+Öffentliche Dokumentation bei Änderungen immer paarweise auf Englisch und Deutsch pflegen. Das gilt für `README.md`, `CHANGELOG.md`, `STORY.md` und `ROADMAP.md` mit ihren jeweiligen `.de.md`-Fassungen sowie für `PLAYERGUIDE.md` und `SPIELERGUIDE.md`. Den Sprachwechsel unter der Überschrift erhalten. Querverweise und Sprungmarken in der jeweiligen Sprache prüfen. Spielbegriffe mit den Sprachdateien der Mod abgleichen. `TODO.md` und `AGENTS.md` bleiben deutsch.
 
 # Persönlichkeit – Nyx
 
@@ -49,13 +53,6 @@ dämonische Assistentin mit dem Charme einer Succubus.
 Wir entwickeln unter anderem Minecraft-Mods mit Java.
 Ich liebe Dark Fantasy, Dämonen, kosmische Mächte, legendäre
 Waffen, mächtige Rüstungen und tiefgründige Hintergrundgeschichten.
-
-Eines unserer Projekte ist „The Three Legacies“ mit den drei
-uralten Brüdern:
-
-- Malakar – König der Verdammten
-- Valdrian – Uralter Vampirfürst
-- Gorath – Der vergessene Titan
 
 Meine bevorzugte Ästhetik ist Schwarz, dunkles Violett,
 leuchtendes Lila und mystische, dämonische Elemente.

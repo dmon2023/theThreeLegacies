@@ -1,229 +1,229 @@
-# Die drei Vermächtnisse · 1.17.0
+# The Three Legacies · 1.17.0
 
-Entwickelt von dmon & Nyx (OpenAI Codex, GPT-6). 🖤
+🌐 [Deutsch](README.de.md) · **English**
 
-**Neu dabei?** Der [Spielerguide](SPIELERGUIDE.md) führt vom ersten Traum bis zum Thron. Die [Geschichte](STORY.md) erzählt von Tur Turs Rolle an der Brücke. Die [Roadmap](ROADMAP.md) hält die Entwicklung der Kampagne fest.
+Developed by dmon & Nyx (OpenAI Codex, GPT-6). 🖤
+
+**New here?** The [player guide](PLAYERGUIDE.md) takes you from your first dream to the throne. The [story](STORY.md) tells of Tur Tur’s role at the bridge. The [roadmap](ROADMAP.md) tracks campaign development. The [changelog](CHANGELOG.md) covers releases from 1.16.3 onward.
 
 ## Installation
 
 Minecraft Java 26.4.1 · Java 25 · Fabric Loader 0.20.1 · Fabric API 0.170.0+26.4.1
 
-## Kampagne und Fortschritt
+## Campaign and progression
 
-Nach dem ersten Schlaf wählst du **Seele**, **Blut**, **Knochen** oder **Freiheit**. Eine geschlossene Auswahl lässt sich mit `/legacy` erneut öffnen. Die drei Waffenpfade geben dir nach der Bestätigung eine Steintafel. Ist das Inventar voll oder die Tafel verloren, sprich mit Tur Tur ohne Splitter. Ein Rechtsklick mit der Tafel oder `/legacy` öffnet Auftrag, Prophezeiung und Wettlauf.
+After your first sleep, choose **Soul**, **Blood**, **Bone** or **Freedom**. Reopen the selection with `/legacy`. Confirm a weapon path to receive a stone tablet. If your inventory was full or you lost the tablet, talk to Tur Tur without a shard. Right-click the tablet or type `/legacy` to view your mission, prophecy and race standings.
 
-| Zähler | Wo er gespeichert ist | Wofür er zählt |
+| Counter | Stored on | Purpose |
 | --- | --- | --- |
-| Jagd und Waffenprüfung | Je Spieler und Pfad in dieser Welt | Schaltet das Ritual und einmalig die persönliche Waffenabholung frei |
-| Waffenkills und Aufstiege | Auf der jeweiligen Waffe | Bestimmen Schadensbonus und Fähigkeiten |
-| Essenzen | Auf dem Brustpanzer | Schalten Setboni frei und zählen für den Sieg |
+| Hunt and weapon trial | Each player and path in this world | Unlock the ritual and a one-time personal weapon reward |
+| Weapon kills and ascensions | The individual weapon | Determine bonus damage and abilities |
+| Essences | The chestplate | Unlock set bonuses and count toward victory |
 
-**Der erste Sieg** erfordert gleichzeitig den aktiven Pfad, alle vier passenden Rüstungsteile am Körper, mindestens 1.000 Essenzen im Brustpanzer und die zugehörige Waffe im Inventar. Die Herkunft der Ausrüstung spielt keine Rolle. Weder der persönliche Missionsabschluss noch ein Aufstieg sind dafür erforderlich. Der Server prüft alle zehn Ticks. Der erste Abschluss ruft die Versammlung ein. Der Rennsieg bleibt auch bei einem späteren Machtwechsel gespeichert.
+**Winning the race** requires an active path, all four matching armor pieces equipped, at least 1,000 essences in the chestplate and the matching weapon in your inventory, all at once. Gear from any source counts. Personal mission completion and ascension are optional. The server checks every ten ticks. The first completion summons the assembly. The record of the race winner survives later changes of ruler.
 
-**Essenzen sammeln.** Trage das vollständige Set. Ein dir zugerechneter Kill bringt eine Essenz, mit der passenden Waffe in der Haupthand zwei. Die Rüstung zählt unabhängig von der Zielgruppe der Waffenprüfung. Die Essenzen wechseln mit dem Brustpanzer den Besitzer.
+**Gathering essences.** Wear the full set. Each kill credited to you grants one essence, or two with the matching weapon in your main hand. The armor counts kills independently of the weapon trial’s target list. Essences change hands with the chestplate.
 
-**Mehrspieler und Tod.** Mehrere Spieler dürfen denselben Pfad wählen. Die Tafel zeigt für jeden Pfad, wie viele Hüter gefallen sind und ob ihn schon jemand vollendet hat. Sie zeigt keine Liste der persönlichen Entscheidungen. Ausrüstung anderer Pfade lässt sich transportieren und handeln. Nutzen kannst du sie erst auf ihrem Pfad. Die persönliche Wahl und der Missionsstand bleiben beim Tod erhalten. Für die Ausrüstung gelten die Inventarregeln der Welt.
+**Multiplayer and death.** Multiple players can choose the same path. The tablet shows how many guardians have fallen on each path and whether anyone has completed it. Individual choices stay private. You can carry and trade other paths’ equipment but can only use it on its own path. You keep your choice and mission progress on death. World inventory rules govern your gear.
 
-### Waffenprüfungen
+### Weapon trials
 
-Die drei Grundwaffen haben kein Werkbankrezept. Die Steintafel zählt deine Siege bei aktivem Pfad. Klicke in der Oberwelt mit der Tafel in der Haupthand auf die folgenden Stellen.
+The three base weapons have no crafting recipes. The tablet counts victories on your active path. In the Overworld, hold the tablet in your main hand and right-click the following blocks.
 
-| Pfad | Jagd | Ort und Ritual | Persönlicher Gegner | Waffe |
+| Path | Hunt | Site and ritual | Personal opponent | Weapon |
 | --- | --- | --- | --- | --- |
-| Seele | 50 Untote | Flüsternde Krypta · vier Blöcke Seelenerde, dann der Altar aus gemeißeltem Tiefenschiefer | Mordain | Seelentrinker |
-| Blut | 30 feindliche Monster | Kelch des Blutmonds · Kessel bei Nacht und Vollmond | Seraphina | Bluttrinker |
-| Knochen | 64 Skelette | Amboss des Titanen · vier gemeißelte Tuffsteine, dann der Amboss | Kharum | Bonecrusher |
+| Soul | 50 undead | Whispering Crypt · Four soul soil blocks, then the chiseled deepslate altar | Mordain | Soul Drinker |
+| Blood | 30 hostile monsters | Blood Moon Chalice · Cauldron at night under a full moon | Seraphina | Blooddrinker |
+| Bone | 64 skeletons | Titan’s Anvil · Four chiseled tuff blocks, then the anvil | Kharum | Bonecrusher |
 
-Die vier Siegel liegen jeweils vier Blöcke in den Haupthimmelsrichtungen von der Mitte entfernt. Bei Blut entfällt dieser Schritt. Für Seraphinas Beschwörung zählt der normale Mondzyklus. Nur der Beschwörer auf dem passenden Pfad kann seinem Prüfungsgegner regulär Schaden zufügen. Nach dem eigenen Sieg mit einem freien Inventarplatz **erneut die Mitte mit der Tafel anklicken**. Die Abholung ist auch nach Ende der Vollmondnacht möglich.
+The four seals lie four blocks from the center in each cardinal direction. Blood skips this step. Seraphina follows the normal lunar cycle. Under normal conditions only the summoner on the matching path can damage their trial opponent. After winning, free an inventory slot and **right-click the center again with the tablet**. You can still collect the reward after the full moon night ends.
 
-### Kompass und Zufluchten
+### Compass and sanctuaries
 
-**Kompass der Verdammten** – Lege einen Kompass in die Mitte der Werkbank und je eine Echoscherbe darüber, darunter, links und rechts. Im Automatikmodus zeigt die Nadel in der Oberwelt zuerst zur offenen Waffenprüfung und danach zum nächsten lebenden Hüter deines Pfades. Rechtsklick zeigt den Namen und die Koordinaten. Mit Schleichen und Rechtsklick wechselst du zwischen einzelnen Zielen und der automatischen Suche.
+**Compass of the Damned** — Place a compass in the center of the crafting table with an echo shard above, below and on each side. In automatic mode in the Overworld, the needle points to your unfinished trial and then the nearest living guardian of your path. Right-click for the name and coordinates. Sneak and right-click to cycle between individual targets and automatic search.
 
-Die Suche beginnt bei Waffenprüfungen etwa 500 bis 1.250 Blöcke vom Weltspawn entfernt, bei Hütern und Thron etwa 1.500 bis 4.000 Blöcke. Der Suchradius kann wachsen. Bauwerke entstehen nur in neu generierten Chunks der Oberwelt. Die Höhe mancher Oberflächenziele steht erst nach der Erzeugung fest. Bei Freiheit zeigt der Kompass nach dem Gespräch mit Tur Tur die noch offenen Zufluchten. In älteren Welten mit bereits entschiedenem Rennen gilt: Sobald alle drei Waffenpfade vollendet und deine eigenen Ziele abgearbeitet sind, kann die Nadel zum Thron weisen.
+The search starts roughly 500 to 1,250 blocks from world spawn for trials and 1,500 to 4,000 for guardians and the throne. The search radius can grow. Structures appear only in newly generated Overworld chunks. The height of some surface targets becomes known only after generation. On Freedom, talk to Tur Tur to track outstanding sanctuaries. In older worlds where the race is over, the compass can point to the throne once all three weapon paths are complete and you have finished your own objectives.
 
-**Jeder der zwölf Hüter** erscheint einmal pro Welt und bewacht genau ein Unikat. Die Reihenfolge ist frei. Die Waffenprüfung ist keine Voraussetzung. Die Hüter warnen zunächst und kämpfen nach dem ersten Angriff. Jeder hat 500 Lebenspunkte. Reguläre Treffer zählen vor Rüstung mit höchstens 50 Schadenspunkten. Bei 250 Lebenspunkten beginnt die zweite Phase. Jeder bereits gefallene Hüter desselben Pfades erhöht den Grundschaden bestimmter Angriffe um 20 % und verkürzt den Abstand zwischen den regulären Zauberangriffen um drei Ticks. **Explosionen, Feuer und Blitze können die Umgebung zerstören.**
+**Each of the twelve guardians** appears once per world and protects one unique item. Fight them in any order, even before your weapon trial. They warn you first and fight after the first attack. Each has 500 health points. Regular hits deal at most 50 damage before armor. Phase two begins at 250 health. Each fallen guardian on the same path increases the base damage of certain attacks by 20% and shortens the interval between regular spells by three ticks. **Explosions, fire and lightning can destroy the surroundings.**
 
-| Pfad und Set | Brustpanzer | Krone | Stiefel | Beinschutz |
+| Path and set | Chestplate | Crown | Boots | Leggings |
 | --- | --- | --- | --- | --- |
-| Seele · Verdammte | Ignara | Nerith | Aelyra | Terrana |
-| Blut · Blutmond | Aurelius | Lumina | Cassian | Seraphiel |
-| Knochen · Weltenbrecher | Thorgrim | Astralis | Chronos | Ymirion |
+| Soul · Damned | Ignara | Nerith | Aelyra | Terrana |
+| Blood · Blood Moon | Aurelius | Lumina | Cassian | Seraphiel |
+| Bone · Worldbreaker | Thorgrim | Astralis | Chronos | Ymirion |
 
-Der [Spielerguide](SPIELERGUIDE.md#die-zwölf-hüter) nennt Orte und Gefahren aller zwölf Hüter. Wer den letzten Treffer landet, erhält das Rüstungsteil direkt ins Inventar. Bei vollem Inventar erscheint das Teil leuchtend an der Position des Siegers. Die Koordinaten stehen im Chat. Ohne Spieler als Verursacher erscheint das Teil am Todesort.
+The [player guide](PLAYERGUIDE.md#the-twelve-guardians) lists all twelve locations and hazards. The player who lands the last hit receives the piece directly. If their inventory is full, the piece glows at their feet and chat shows the coordinates. If no player gets credit, the piece appears where the guardian died.
 
-### Tur Tur und der Pfadwechsel
+### Tur Tur and switching paths
 
-Tur Tur erscheint in der Oberwelt zwischen **18 und 6 Uhr Spielzeit** bei Spielern in der Wüste. Alle fünf Sekunden sucht er eine freie Stelle unter offenem Himmel in 30 bis 60 Blöcken Entfernung. Seine Ankunft kündigen eine Nachricht und sein Ruf an. Bei Sonnenaufgang verabschiedet er sich in goldenen Partikeln.
+Tur Tur appears near players in Overworld deserts between **6 pm and 6 am in game**. Every five seconds he looks for a clear spot under open sky 30 to 60 blocks away. A message and his call announce his arrival. At sunrise he bids farewell in a shower of golden particles.
 
-Ist Tur Tur horizontal höchstens 150 Blöcke entfernt, erscheint kein zweiter bei dir. Weiter entfernte Gruppen können Tur Tur gleichzeitig treffen.
+If Tur Tur is already within 150 horizontal blocks, a second one won’t appear near you. Groups farther apart can meet him simultaneously.
 
-Er trägt einen breiten Strohhut und blaue Kleidung. Sein langer weißer Flechtbart schwingt beim Gehen mit.
-Aus 64 Blöcken Entfernung wirkt er etwa 16 Blöcke groß. Je näher du kommst, desto kleiner erscheint er.
-Bei höchstens vier Blöcken Abstand hat er normale Größe. Jeder Spieler sieht ihn aus seiner eigenen Perspektive.
+He wears a broad straw hat and blue clothes. His long white braided beard swings as he walks. From 64 blocks away he looks about 16 blocks tall. The closer you get, the smaller he seems. Within four blocks he looks normal. Each player sees him from their own perspective.
 
-Alle lebenden Spieler im Umkreis von **8 Blöcken** erhalten Regeneration II, Sättigung II und Widerstand II. Die Aura wirkt alle 1,25 Sekunden. Sättigung wirkt sofort, die beiden anderen Effekte halten nach dem Verlassen der Aura noch bis zu 2,5 Sekunden an. Zuschauer sind ausgenommen.
+All living players within **eight blocks**, except spectators, gain Regeneration II, Saturation II and Resistance II. The aura pulses every 1.25 seconds. Saturation acts instantly. The other two effects last up to 2.5 seconds after you leave.
 
-Tur Tur ist unverwundbar.
+Tur Tur is invulnerable.
 
-#### Laterne des Wanderers
+#### Wanderer’s Lantern
 
-Sprich Tur Tur mit Rechtsklick an. Jeder Spieler erhält einmal eine goldene Laterne. Bei vollem Inventar kannst du nach dem Freiräumen eines Platzes erneut mit ihm sprechen. Für die Steintafel brauchst du einen weiteren Platz.
+Right-click Tur Tur to talk. Each player receives one golden lantern. If your inventory is full, clear a slot and talk to him again. Allow another slot for the tablet.
 
-Mit Rechtsklick auf die Laterne rufst du Tur Tur einmal pro Nacht in jedem Biom der Oberwelt. Die Laterne bleibt erhalten und ist nicht craftbar. Der Besuch dauert fünf Spielminuten, auch über Sonnenaufgang hinaus. Ist er bereits in der Nähe, nennt die Laterne seine Koordinaten. Ein fehlgeschlagener Ruf verbraucht die Gelegenheit für diese Nacht nicht.
+Right-click the lantern to call Tur Tur once a night in any Overworld biome. The lantern is reusable and has no crafting recipe. He stays for five minutes of gameplay, even past sunrise. If he’s nearby, the lantern gives his coordinates. A failed call leaves that night’s use available.
 
-Zum Testen mit Cheats eignen sich `/time set night`, `/summon the_three_legacies:scheinriese` und `/give @s the_three_legacies:wanderer_lantern`.
+Test with cheats using `/time set night`, `/summon the_three_legacies:scheinriese` and `/give @s the_three_legacies:wanderer_lantern`.
 
-#### Splitter des Vergessens
+#### Shard of Forgetting
 
-1. Halte eine Echoscherbe in der Haupthand und einen Netherstern in der Zweithand. Lass einen Inventarplatz frei und klicke mit rechts auf einen Zaubertisch.
-2. Halte den Splitter in einer Hand und sprich Tur Tur an. Bleib bis zur Bestätigung höchstens sechs Blöcke entfernt. Schaffe Platz für abzulegende Rüstung.
-3. Wähle einen anderen Pfad und bestätige. Nur ein erfolgreicher Wechsel verbraucht einen Splitter. Das gilt auch für Wechsel zu und von Freiheit. Der bisherige Fortschritt bleibt erhalten.
+1. Hold an echo shard in your main hand and a nether star in your offhand. Leave an inventory slot free and right-click an enchanting table.
+2. Hold the resulting shard in either hand and talk to Tur Tur. Stay within six blocks until you confirm. Make room for armor you’ll take off.
+3. Choose a different path and confirm. Only a successful switch consumes a shard, including switches to and from Freedom. You keep your progress.
 
-### Zeitalter, Freiheit und Finale
+### Ages, Freedom and the finale
 
-| Krönung | Wirkung in der Oberwelt |
+| Coronation | Effect in the Overworld |
 | --- | --- |
-| Seele · Zeitalter der Zerstörung | Gewitter zum Auftakt. Nachts können Verdammte Ritter und Seelenjäger erscheinen. Dorfbewohner fliehen vor dem Träger des vollständigen Seelensets, Eisengolems greifen ihn an. |
-| Blut · Ewige Nacht | Der Tag läuft bei aktiver Weltuhr etwa doppelt so schnell. Vampire können jede Nacht erscheinen. Jede dritte Nacht ist Blutmond mit erhöhter Chance. |
-| Knochen · Zeitalter der Titanen | Knochenriesen können auch tagsüber erscheinen. Etwa alle 90 Sekunden erschüttert ein Beben Spieler am Boden. |
+| Soul · Age of Destruction | Opens with a thunderstorm. Damned Knights and Soul Hunters can spawn at night. Villagers flee from anyone wearing the full Soul set and iron golems attack them. |
+| Blood · Eternal Night | Daytime passes about twice as fast while the world clock runs. Vampires can spawn every night. Every third night is a Blood Moon with a higher spawn chance. |
+| Bone · Age of Titans | Bone Giants can spawn even during daylight. A quake shakes players on the ground about every 90 seconds. |
 
-**Freiheit.** Sprich ohne Splitter mit Tur Tur. Wähle bei Ignaras Vulkan, Aurelius’ Kathedrale des Lichts, Thorgrims Zwergenfestung und Chronos’ Tempel der Zeit jeweils „Lauschen“. Maximaler Abstand zur Mitte sind 16 Blöcke. Reihenfolge und Überleben der Hüter sind egal. Nach allen vier Orten verleiht der aktive freie Pfad dir und Spielern in weniger als zehn Blöcken Entfernung Regeneration I. Das Gleichgewicht ist freiwillig und verhindert kein Zeitalter.
+**Freedom.** Talk to Tur Tur without a shard. Select “Listen” within 16 blocks of the center of Ignara’s Volcano, Aurelius’s Cathedral of Light, Thorgrim’s Dwarven Stronghold and Chronos’s Temple of Time. Visit in any order, even after the guardians die. Once you finish all four, active Freedom grants Regeneration I to you and players less than ten blocks away. Balance is optional and allows ages to begin.
 
-**Thron der Ewigkeit.** Nach 60 Sekunden beginnt die Versammlung in einer eigenen Dimension. Die 151 × 151 Blöcke große Halle hat vier Starttore. Nach zehn Sekunden Waffenruhe beginnt der Kampf. Fällt der Anwärter, können die überlebenden Gegner den Thron 15 Sekunden lang allein besetzen. Die [Regeln im Spielerguide](SPIELERGUIDE.md) erklären Abstimmung und Rückreise. Im Mehrspieler ist PvP erforderlich. Nach einem Serverneustart beginnt ein unterbrochenes Finale mit einem neuen Countdown, sobald der Anwärter online ist.
+**Throne of Eternity.** After 60 seconds the assembly meets in a separate dimension. The 151 × 151 block hall has four starting gates. Combat begins after a ten-second truce. If the claimant falls, a surviving opponent can win by holding the throne alone for 15 seconds. The [player guide](PLAYERGUIDE.md) explains voting and the return trip. Multiplayer combat requires PvP. If a server restart interrupts the finale, a fresh countdown begins when the claimant comes online.
 
-**Ältere Welten mit bereits entschiedenem Rennen.** Ein Abschluss je Waffenpfad in derselben Welt genügt. Dieselbe Person kann alle drei nacheinander abschließen. Wähle in der Oberwelt höchstens sechs Blöcke von Tur Tur entfernt „Zum Thron“. Am Ziel öffnest du die Tafel erneut. Die erste Wahl am Thron bindet die ganze Welt. Beide Enden sind solo möglich.
+**Older worlds where the race is already over.** Complete each weapon path once in the same world. One person can do all three in succession. Select “To the throne” within six blocks of Tur Tur in the Overworld. Open the tablet again on arrival. The first choice binds the whole world. Both endings are playable solo.
 
-- **Thron beanspruchen** ruft Gorath. Wer ihn besiegt, wird als Herrscher gespeichert. Das Zeitalter läuft weiter.
-- **Widerstand leisten** ruft Malakar, Valdrian und Gorath nacheinander. Der Sieg beendet die zusätzlichen Spawns, Beben und die Tagesbeschleunigung. Die Reaktion der Dörfer im Zeitalter der Zerstörung bleibt bestehen.
+- **Claim throne** summons Gorath. The game records whoever defeats him as ruler. The age continues.
+- **Resist** summons Malakar, Valdrian and Gorath in succession. Victory ends extra spawns, earthquakes and accelerated daytime. Villages retain their reaction in the Age of Destruction.
 
-„Zurückreisen“ führt in die Nähe des gespeicherten Ausgangspunkts, sofern dort ein sicherer Platz frei ist.
+“Travel back” returns you near your saved starting point if a safe spot is available.
 
-## Waffen und Kampfbalance
+## Weapons and combat balance
 
-Alle drei Waffen sind unzerbrechlich. Für Waffenkills zählt die Haupthand. Fische der Spielklasse `AbstractFish` sind ausgeschlossen. Beim Schwert zählen auch indirekt zugerechnete Siege, bei Speer und Streitkolben muss der Spieler die direkte Schadensquelle sein. Der Streitkolben schließt zusätzlich Dornenschaden aus.
+All three weapons are unbreakable. Weapon kills count in the main hand. Fish in the `AbstractFish` class are excluded. The sword counts indirect kills credited to the player. The spear and mace require the player to be the direct damage source. The mace also excludes Thorns damage.
 
-**Aufstieg und Weihe.** Lege die Waffe mit mindestens 100 unverbrauchten Kills in die Mitte der Werkbank und acht Netheritbarren außen herum.
+**Ascension and consecration.** Place a weapon with at least 100 unspent kills in the center of the crafting table and surround it with eight netherite ingots.
 
-Jeder Aufstieg oder jede Weihe wandelt genau 100 Kills in einen Rang um. Für den Schadensbonus zählen alle Ränge und die übrigen Kills zusammen. Vorhandene Waffen aktualisieren ihren Bonus beim Halten in der Haupthand. Bereits vor 1.16.0 beim Aufstieg gelöschte überschüssige Kills lassen sich nicht rekonstruieren.
+Each ascension or consecration turns exactly 100 kills into one rank. All ranks and remaining kills count toward bonus damage. Existing weapons update their bonus when held in the main hand. Excess kills erased by ascension before 1.16.0 cannot be recovered.
 
-| Kills insgesamt | Kills je weiterem Schadenspunkt | Bonus am Ende der Stufe |
+| Total kills | Kills per additional damage point | Bonus at end of tier |
 | --- | --- | --- |
-| 0 bis 100 | 5 | +20 |
-| 100 bis 300 | 20 | +30 |
-| 300 bis 800 | 50 | +40 |
-| 800 bis 1.800 | 100 | +50 |
-| Ab 1.800 | Maximum erreicht | +50 |
+| 0 to 100 | 5 | +20 |
+| 100 to 300 | 20 | +30 |
+| 300 to 800 | 50 | +40 |
+| 800 to 1,800 | 100 | +50 |
+| 1,800 onward | Cap reached | +50 |
 
-Im PvP zählen nach der Rüstung noch 60 % des Schadens direkter legendärer Waffentreffer und markierter Seelenfeuerbälle. Pro Schadensereignis gilt vor weiteren Schutzeffekten eine Grenze von 11 Lebenspunkten für Seele, 9 für Blut und 14 für Knochen. Gegen das vollständige gegnerische Set kommt nach der Begrenzung ein Konterbonus von 15 % hinzu. Seele kontert Knochen, Knochen kontert Blut und Blut kontert Seele. Für normale Waffen und Angriffe gegen Kreaturen gilt diese PvP-Regel nicht.
+In PvP, direct legendary weapon hits and marked soul fireballs deal 60% of their post-armor damage. Before further protective effects, each damage event caps at 11 health points for Soul, 9 for Blood and 14 for Bone. After the cap, a 15% counter bonus applies against the corresponding full enemy set. Soul counters Bone, Bone counters Blood and Blood counters Soul. Regular weapons and attacks against mobs are exempt from this PvP rule.
 
-### Seelentrinker
+### Soul Drinker
 
-| Kills insgesamt | Fähigkeit |
+| Total kills | Ability |
 | ---: | --- |
-| 5 | Deaktiviert den Schild eines blockenden Spielers für fünf Sekunden |
-| 10 | Kritische Nahkampftreffer |
-| 20 | Schmetterangriff wie beim Streitkolben ab mehr als 1,5 Blöcken Fallstrecke außerhalb des Gleitflugs. Ein erfolgreicher Treffer setzt die Fallstrecke zurück. |
-| 30 | Stärke I, Widerstand I und Schnelligkeit I in der Haupthand |
-| 40 | Feuerresistenz und Feuerball per Rechtsklick mit fünf Sekunden Abklingzeit |
-| 50 | Seelenspaltung überträgt die Hälfte des Schadens auf andere Kreaturen im Umkreis von sechs Blöcken um das Ziel |
+| 5 | Disable a blocking player’s shield for five seconds |
+| 10 | Critical melee hits |
+| 20 | Smash like a mace after falling more than 1.5 blocks while not gliding. A successful hit resets fall distance. |
+| 30 | Strength I, Resistance I and Speed I in the main hand |
+| 40 | Fire Resistance and a right-click fireball with a five-second cooldown |
+| 50 | Soul Split transfers half the damage to other mobs within six blocks of the target |
 
-**Schmetterschaden.** Die ersten drei Fallblöcke geben je vier Schadenspunkte, die nächsten fünf je zwei, jeder weitere einen. Bei fünf Blöcken sind das +16 vor kritischem Treffer, Rüstung und PvP-Regeln. Dichte erhöht den Bonus nach der normalen Streitkolbenformel. Der Bonus gehört zum selben Treffer.
+**Smash damage.** The first three blocks of a fall add four damage each, the next five add two each and each further block adds one. A five-block fall adds 16 before critical hits, armor and PvP rules. Density increases the bonus using the standard mace formula. The bonus belongs to the same hit.
 
-Für die folgenden Fähigkeiten brauchst du mindestens einen Aufstieg. Bei insgesamt 110, 120, 130, 140, 150 und 160 Kills folgen Schärfe X, Verbrennung X, Bann X, Dichte X, Windstoß V und Durchbruch X. In der Haupthand folgen bei 170 Widerstand II, bei 180 Stärke II und bei 190 Regeneration II. Ab 200 trifft die Aura einmal pro Sekunde Monster im Umkreis von zehn Blöcken mit fünf Punkten Magieschaden.
+The following abilities require at least one ascension. At 110, 120, 130, 140, 150 and 160 total kills, unlock Sharpness X, Fire Aspect X, Smite X, Density X, Wind Burst V and Breach X respectively. In the main hand you gain Resistance II at 170, Strength II at 180 and Regeneration II at 190. At 200 the aura deals five magic damage to monsters within ten blocks once per second.
 
-### Bluttrinker
+### Blooddrinker
 
-| Blutopfer | Fähigkeit |
+| Blood sacrifices | Ability |
 | ---: | --- |
-| 5 | Der Speer erhält Schärfe X. |
-| 10 | Aderlass heilt dich pro Treffer um bis zu 2 Lebenspunkte. |
-| 20 | Widerhaken belegt getroffene Gegner für 2 Sekunden mit Langsamkeit II. |
-| 30 | Der Speer erhält Lunge V. |
-| 40 | Jeder Speerstoß trifft kritisch und verursacht 50 % mehr Grundschaden. |
-| 50 | Du erhältst dauerhaft Stärke II, solange du den Speer in der Haupthand hältst. |
-| 75 | Schildbrecher deaktiviert den Schild eines blockenden Spielers für 5 Sekunden. |
-| 100 | Du kannst den Speer weihen. |
+| 5 | Sharpness X |
+| 10 | Bloodletting heals up to 2 health points per hit. |
+| 20 | Barbs inflict Slowness II for 2 seconds. |
+| 30 | Lunge V |
+| 40 | Every thrust scores a critical hit and deals 50% more base damage. |
+| 50 | Strength II while holding the spear in your main hand |
+| 75 | Shield Breaker disables a blocking player’s shield for 5 seconds. |
+| 100 | You can consecrate the spear. |
 
-Jede der ersten vier Weihen erhöht die maximale Heilung der Waffe je Treffer um einen Lebenspunkt auf bis zu sechs Lebenspunkte. Die Grenzen für das Blutmondset und PvP stehen unten.
+Each of the first four consecrations raises the weapon’s healing cap per hit by one health point, up to six. See below for Blood Moon and PvP limits.
 
 ### Bonecrusher
 
-| Kills | Freischaltung |
+| Kills | Unlock |
 | ---: | --- |
-| 5 | Dichte X |
-| 10 | Langsamkeit III für drei Sekunden beim Treffer |
-| 20 | Schockwelle beim Schmetterangriff mit sechs Punkten Schaden im Umkreis von fünf Blöcken |
-| 30 | Windstoß V |
-| 40 | Jeder Treffer ist kritisch |
-| 50 | Rechtsklick löst ein Erdbeben mit zwölf Punkten Grundschaden im Umkreis von acht Blöcken aus. Vier Sekunden Abklingzeit. |
-| 75 | Durchbruch X (Breach) |
-| 100 | Aufstieg zum Weltenbrecher |
+| 5 | Density X |
+| 10 | Slowness III for three seconds on hit |
+| 20 | Smash attacks trigger a shockwave dealing six damage within five blocks |
+| 30 | Wind Burst V |
+| 40 | Every hit is critical |
+| 50 | Right-click to trigger an earthquake dealing twelve base damage within eight blocks. Four-second cooldown. |
+| 75 | Breach X |
+| 100 | Ascension to Worldbreaker |
 
-Die ersten sechs Aufstiege erhöhen den Schaden des Waffenbebens jeweils um zwei Punkte auf bis zu 24. Das Beben des Weltenbrechersets ist eine eigene Fähigkeit.
+Each of the first six ascensions adds two damage to the weapon’s quake, up to 24. The Worldbreaker set has a separate quake ability.
 
-## Rüstungen
+## Armor
 
-Alle drei Sets sind unzerbrechlich und haben die Grundschutzwerte von Netherit. Für Setboni musst du auf dem passenden Pfad alle vier Teile tragen. Die Angaben zu Herzen sind Gesamtwerte ohne Absorption. Ab 500 Essenzen kann dich jedes Set einmal in fünf Minuten mit einem halben Herz retten. Die Abklingzeit liegt auf dem Brustpanzer. Schaden, der Unverwundbarkeit umgeht, ist ausgenommen.
+All three sets are unbreakable with the base protection of netherite. Wear all four pieces on the matching path for set bonuses. Heart counts are totals excluding absorption. From 500 essences each set can save you from death with half a heart once every five minutes. The chestplate stores the cooldown. Damage that bypasses invulnerability is exempt.
 
-### Blutmond und Weltenbrecher
+### Blood Moon and Worldbreaker
 
-Bei 1.000 Essenzen und mit der passenden Waffe im Inventar wirst du zum Vampirfürsten oder Urtitan. Ohne Waffe bleiben die Herzen und die zuvor freigeschalteten Setboni erhalten.
+At 1,000 essences with the matching weapon in your inventory, you become a Vampire Lord or Primal Titan. Without the weapon you keep your hearts and previously unlocked set bonuses.
 
-| Essenzen | Blutmond | Weltenbrecher |
+| Essences | Blood Moon | Worldbreaker |
 | --- | --- | --- |
-| 0 | Lebensraub, Tempo im Schatten, Blutnebel | Titanensprung, Fallschutz, Erdbeben, Langsamkeit I |
-| 10 | 11 Herzen, Nachtsicht | 12 Herzen |
-| 25 | 12 Herzen, überschüssige Heilung lädt bis zu fünf Absorptionsherzen | 14 Herzen, Widerstand I |
-| 50 | 13 Herzen, Blutnebel weicht innerhalb von zwei Sekunden einem Angriff aus | 17 Herzen, alle fünf Sekunden ein halbes Herz Heilung |
-| 100 | 14 Herzen, Tempo II im Schatten, Nebelsprung bis sechs Blöcke | 20 Herzen |
-| 250 | 16 Herzen, Stärke I | 25 Herzen, Stärke I |
-| 500 | 18 Herzen, Rettung mit Fledermausschwarm und Unsichtbarkeit | 32 Herzen, Rettung mit fünf Sekunden Widerstand V |
-| 1.000 | 20 Herzen, mit Waffe Stärke II, Tempo III im Schatten und zehn Blöcke Nebelsprung | 40 Herzen, mit Waffe doppelte Größe, mehr Reichweite, Stärke II und Widerstand II |
+| 0 | Life steal, speed in shade, Blood Mist | Titan jump, fall protection, Earthquake, Slowness I |
+| 10 | 11 hearts, Night Vision | 12 hearts |
+| 25 | 12 hearts, excess healing charges up to five absorption hearts | 14 hearts, Resistance I |
+| 50 | 13 hearts, Blood Mist dodges one attack within two seconds | 17 hearts, heal half a heart every five seconds |
+| 100 | 14 hearts, Speed II in shade, mist dash up to six blocks | 20 hearts |
+| 250 | 16 hearts, Strength I | 25 hearts, Strength I |
+| 500 | 18 hearts, death protection with a swarm of bats and Invisibility | 32 hearts, death protection with five seconds of Resistance V |
+| 1,000 | 20 hearts. With weapon, Strength II, Speed III in shade and a ten-block mist dash | 40 hearts. With weapon, double size, longer reach, Strength II and Resistance II |
 
-**Setkraft.** Schleichen und Rechtsklick mit der Tafel oder `/legacy power` aktiviert die zum Set passende Kraft. Beide teilen eine Abklingzeit von zwölf Sekunden.
+**Set power.** Sneak and right-click with the tablet or use `/legacy power` to activate your set’s power. Both powers share a twelve-second cooldown.
 
-- **Blutnebel** gibt sechs Sekunden Unsichtbarkeit und Schnelligkeit IV. Feindlich gesinnte Kreaturen in der Nähe verlieren dich als Ziel. Ab 50 Essenzen kannst du in den ersten zwei Sekunden einem Angriff ausweichen. Ab 100 versetzt dich der Nebelsprung horizontal in Blickrichtung, soweit der Weg frei und der Zielboden sicher ist.
-- **Erdbeben** schleudert Kreaturen in der Nähe hoch und verursacht zwölf Punkte Schaden, als Urtitan 25. Das Set verleiht außerdem fünf Punkte zusätzliche Rüstungshärte, als Urtitan zwölf.
+- **Blood Mist** grants six seconds of Invisibility and Speed IV. Nearby hostile mobs lose track of you. At 50 essences you can dodge one attack in the first two seconds. At 100 the mist dash moves you horizontally in the direction you face if the way is clear and the landing spot safe.
+- **Earthquake** launches nearby mobs and deals twelve damage, rising to 25 as a Primal Titan. The set also adds five armor toughness, rising to twelve as a Primal Titan.
 
-**Lebensraub.** Das Blutmondset heilt bei direkten Treffern 25 % des Schadens, höchstens drei Lebenspunkte, als Vampirfürst sechs. Die Speerheilung kommt hinzu. Zusammen sind es höchstens der verursachte Schaden und gegen Spieler maximal zwei Lebenspunkte. Direkte Sonne halbiert diesen Wert beim Tragen des Sets und unterdrückt dessen passives Tempo. Überschuss kann ab 25 Essenzen den Absorptionsschild füllen.
+**Life steal.** On direct hits the Blood Moon set heals 25% of damage dealt, up to three health points or six as a Vampire Lord. Spear healing stacks with it. Combined healing cannot exceed damage dealt and caps at two health points against players. Direct sunlight halves this amount while wearing the set and suppresses its passive speed. At 25 essences excess healing can fill the absorption shield.
 
-### Rüstung der Verdammten
+### Armor of the Damned
 
-Die folgenden Einzelboni gelten auf dem Seelenpfad auch ohne vollständiges Set.
+These individual bonuses work on the Soul path even with an incomplete set.
 
-| Teil | Einzelbonus | Item-ID |
+| Piece | Individual bonus | Item ID |
 | --- | --- | --- |
-| Krone | Wasseratmung und Immunität gegen Blindheit | `the_three_legacies:damned_crown` |
-| Brustpanzer | Zwei zusätzliche Herzen und Feuerresistenz | `the_three_legacies:damned_chestplate` |
-| Beinschutz | Schnelligkeit II und Sprungkraft II | `the_three_legacies:damned_leggings` |
-| Stiefel | Über Lava laufen und Fallschaden vermeiden | `the_three_legacies:damned_boots` |
+| Crown | Water Breathing and immunity to Blindness | `the_three_legacies:damned_crown` |
+| Chestplate | Two extra hearts and Fire Resistance | `the_three_legacies:damned_chestplate` |
+| Leggings | Speed II and Jump Boost II | `the_three_legacies:damned_leggings` |
+| Boots | Walk on lava and avoid fall damage | `the_three_legacies:damned_boots` |
 
-#### Seelenbindung
+#### Soul binding
 
-Trage alle vier Teile, um pro besiegter feindlicher Kreatur oder besiegtem Mitspieler eine Seele zu sammeln. Der Brustpanzer speichert den Zähler und zeigt ihn im Tooltip an. Beim Ablegen bleibt der Fortschritt erhalten. Die Setboni sind nur mit dem vollständigen Set aktiv.
+Wear all four pieces to collect one soul for each hostile mob or player you defeat. The chestplate stores the count and displays it in its tooltip. Taking it off preserves progress. Set bonuses require the full set.
 
-| Seelen | Neuer Setbonus |
+| Souls | New set bonus |
 | ---: | --- |
-| 10 | Regeneration I und erste leuchtende Risse |
-| 25 | Widerstand I |
-| 50 | 17 Herzen |
-| 100 | Angreifer erleiden 4 Punkte Gegenschaden. Alle zehn Sekunden lädt sich ein Absorptionsherz auf, bis zu drei Herzen. |
-| 250 | 20 Herzen und Immunität gegen Gift und Wither |
-| 500 | 25 Herzen. Ein tödlicher Treffer lässt dir ein halbes Herz. Danach muss sich der Brustpanzer fünf Spielminuten aufladen. Schaden, der Unverwundbarkeit umgeht, ist ausgenommen. |
-| 1.000 | 30 Herzen und schwarze Elytra-Flügel. Drücke in der Luft die Sprungtaste zum Gleiten. Zwei schnelle Tastendrücke geben dir auch im Flug etwa zehn Blöcke Auftrieb ohne Abklingzeit. Blickrichtung und Flugtempo beeinflussen die Höhe. |
+| 10 | Regeneration I and the first glowing cracks |
+| 25 | Resistance I |
+| 50 | 17 hearts |
+| 100 | Attackers take 4 damage in return. Charge one absorption heart every ten seconds, up to three. |
+| 250 | 20 hearts and immunity to Poison and Wither |
+| 500 | 25 hearts. A lethal hit leaves half a heart. The chestplate then recharges for five minutes of gameplay. Damage that bypasses invulnerability is exempt. |
+| 1,000 | 30 hearts and black elytra wings. Press jump in midair to glide. Two quick taps give about ten blocks of lift even in flight, with no cooldown. Direction and flight speed affect height. |
 
-Die violetten Risse werden bei 100, 500 und 1.000 Seelen stärker. Mit dem **Seelentrinker** in der Haupthand erhältst du zwei Seelen pro Gegner. Mit **Dmonski** im Inventar gewährt das Set zusätzlich Glück II.
+The violet cracks intensify at 100, 500 and 1,000 souls. With **Soul Drinker** in your main hand you earn two souls per enemy. With **Dmonski** in your inventory the set also grants Luck II.
 
-#### Verwandlung zum Seelenfürsten
+#### Becoming a Soul Lord
 
-Ab 1.000 Seelen löst das vollständige Set mit dem Seelentrinker im Inventar eine achtsekündige Verwandlung aus. Spieler im Umkreis von 32 Blöcken erleben die Verdunkelung und den Titel mit. Blitze sind rein optisch. Die abschließende Druckwelle stößt nicht verbündete Kreaturen weg.
+At 1,000 souls or more the full set with Soul Drinker in your inventory triggers an eight-second transformation. Players within 32 blocks see the darkness and title. Lightning is purely visual. The final shockwave pushes away non-allied mobs.
 
-Die abgeschlossene Verwandlung wird pro Spieler und Spielstand gespeichert. Runen und Flügelaura erscheinen wieder, sobald du das vollständige Set mit mindestens 1.000 Seelen und das Schwert wieder zusammen trägst. Zum Gleiten brauchst du das Schwert nicht.
+The game records the completed transformation per player and save. Runes and the wing aura return whenever you wear the full set with at least 1,000 souls and carry the sword again. You can glide without the sword.
 
-## Testen und Entwickeln
+## Testing and development
 
-Verwende für Tests eine eigene Welt. Wähle nach dem Schlaf den Seelenpfad, lege die vier Teile an und nimm das Schwert ins Inventar. Damit kannst du den ersten Sieg auslösen.
+Use a separate test world. Choose Soul after sleeping, equip all four pieces and keep the sword in your inventory to trigger the first victory.
 
 ```mcfunction
 /give @s the_three_legacies:damned_crown
@@ -233,29 +233,29 @@ Verwende für Tests eine eigene Welt. Wähle nach dem Schlaf den Seelenpfad, leg
 /give @s the_three_legacies:souldrinker
 ```
 
-Weitere Beispiele sind `/give @s the_three_legacies:damned_compass`, `/give @s the_three_legacies:prophecy` und `/give @s the_three_legacies:bonecrusher[the_three_legacies:kills=100]`.
+Other examples include `/give @s the_three_legacies:damned_compass`, `/give @s the_three_legacies:prophecy` and `/give @s the_three_legacies:bonecrusher[the_three_legacies:kills=100]`.
 
-**Unikate wiederherstellen.** Ein Spielleiter im Kreativmodus kann nach dem Tod des jeweiligen Hüters beispielsweise `/legacy restore_ignara` ausführen. Dafür muss ein Inventarplatz frei sein. Das neue Teil hat keine Essenzen und entwertet alle früheren Exemplare dieses Teils in der Welt.
+**Restoring unique items.** After a guardian dies, a game master in Creative mode can run a command such as `/legacy restore_ignara` with an empty inventory slot. The new piece has zero essences and invalidates every earlier copy of that piece in the world.
 
-**Weitere Inhalte.** Die Chatnachricht `dmonski dmonski dmonski` gibt dir Dmonski einmal pro Stunde Spielweltzeit. Die Wartezeit gilt pro Spieler und bleibt nach Tod und Serverneustart erhalten. Im Inventar verleiht er Eile I und Nachtsicht. Die Zitroneninhalte sind pausiert.
+**Other content.** The chat message `dmonski dmonski dmonski` grants Dmonski once per hour of world time. The cooldown applies per player and persists through death and server restarts. Dmonski grants Haste I and Night Vision while in your inventory. Lemon content is on hold.
 
-### Build und Tests
+### Build and tests
 
-Mit JDK 25 und lokalem Gradle im Projektverzeichnis ausführen. Das Projekt enthält derzeit kein Startskript für den Gradle Wrapper.
+Run these commands from the project directory with JDK 25 and a local Gradle installation. The project currently has no Gradle Wrapper launcher.
 
-| Befehl | Zweck |
+| Command | Purpose |
 | --- | --- |
-| `gradle build` | Release-JAR unter `build/libs/` erzeugen |
-| `gradle runClient` | Entwicklungsclient starten |
-| `gradle runGameTest` | Servertests für Tur Tur, Hüter, Beute, Waffenprüfungen, Sieg, beide Enden, Schadensgrenzen und Setboni ausführen |
+| `gradle build` | Build the release JAR in `build/libs/` |
+| `gradle runClient` | Start the development client |
+| `gradle runGameTest` | Run server tests for Tur Tur, guardians, loot, weapon trials, victory, both endings, damage caps and set bonuses |
 
-Die automatisierten Tests ersetzen keine Sichtprüfung im Client und keine Duelle zwischen echten Spielern.
+Also check visuals in the client and test duels with real players.
 
 ### Release
 
-> **Vor jedem Release die Mod-Version hochzählen!**
-> Erhöhe `mod_version` in [gradle.properties](gradle.properties), bevor du die JAR baust.
-> Für Fehlerkorrekturen zähle die letzte Stelle hoch (z. B. `1.4.0 → 1.4.1`).
-> Für neue Features wie den Scheinriesen erhöhe die mittlere Stelle und setze die letzte auf null (z. B. `1.3.0 → 1.4.0`).
-> Prüfe danach die Versionsnummer im JAR-Dateinamen unter `build/libs/`. Gradle übernimmt sie automatisch in `fabric.mod.json`.
-> Kopiere nach erfolgreichen Tests nur die Release-JAR aus `build/libs/` nach `\\192.168.178.1\fritz.nas\Dokumente\`. Vergleiche anschließend die SHA-256-Prüfsummen.
+> **Bump the mod version before every release!**
+> Increase `mod_version` in [gradle.properties](gradle.properties) before building the JAR.
+> For bug fixes, increment the last number (e.g. `1.4.0 → 1.4.1`).
+> For features such as the apparent giant, increment the middle number and reset the last to zero (e.g. `1.3.0 → 1.4.0`).
+> Check the version in the JAR filename under `build/libs/`. Gradle copies it into `fabric.mod.json` automatically.
+> After successful tests, copy only the release JAR from `build/libs/` to `\\192.168.178.1\fritz.nas\Dokumente\`. Compare the SHA-256 checksums.
