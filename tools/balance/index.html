@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duelllabor · The Three Legacies</title>
+<style>
+*{box-sizing:border-box}body{margin:3vw auto;padding:0 20px;max-width:1280px;background:#100e19;color:#eeeafa;font:16px/1.5 system-ui}
+h1{font-size:36px;margin:0}p,small{color:#c4bcdc}b,legend{color:#d7aaff}form{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+fieldset,article{background:#1d192b;border:1px solid #443555;border-radius:12px;padding:14px;flex:auto}
+label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px}
+select,input,button{background:#100e19;color:inherit;padding:6px;border:1px solid #695482;border-radius:6px;font:inherit;width:100px}
+select{width:auto}button{cursor:pointer;width:auto;background:#bb91fa;color:#170e23;font-weight:bold;padding:10px 18px}
+table{width:100%;border-spacing:4px;font-size:14px}th{font-weight:500}th:first-child{text-align:left;white-space:nowrap}td{text-align:center;padding:11px 6px;border-radius:5px;cursor:pointer;font-variant-numeric:tabular-nums}
+td:hover,td:focus,td.active{outline:2px solid white}article{margin:14px 0}section{overflow:auto}
+</style>
+<body>
+<b>THE THREE LEGACIES &nbsp; / &nbsp; PvP</b>
+<h1>Duelllabor</h1>
+<p>Vergleiche bei gleichen Werten zuerst die Ausrüstung. Senke dann zum Beispiel die Trefferquote von A um zehn Prozentpunkte und prüfe, welche Duelle kippen.</p>
+<form id="settings"></form>
+<p id="status"></p>
+<section><table id="grid"></table></section>
+<article id="detail" aria-live="polite"></article>
+<details open><summary>Was simulieren wir?</summary>
+<p><b>Bodenkampf</b> nutzt voll geladene Standardangriffe. Bei <b>Waffentaktik</b> bleibt Seelentrinker im Nahkampf und wartet bei Bedarf auf die R?ckkehr des Gegners. Bonecrusher versucht Sprungkrits, mit Pfadset Titanspr?nge aus gesch?tzt 6 bzw. ab 1.000 Essenz 13 Bl?cken Fallh?he. Dichte verst?rkt den Treffer, Windsto? verk?rzt die Zeit am Boden. Verfehlte Schmetterangriffe kosten Fall-LP.</p>
+<p>Bluttrinker st?rmt mit 5,6 Bl?cken/s an. Mit Pfadset ab 50 Essenz weicht er dem ersten Treffer und danach fr?hestens alle 12 Sekunden einem weiteren aus. Die separate Elytra-Variante fliegt bei beiden Stilen mit drei Netheritteilen ohne Setboni. Mehr Geschwindigkeit erh?ht den Rohschaden, bis das PvP-Limit greift.</p>
+<p>Bei 20 Ticks/s startet jeder mit vollen LP und leerer Absorption. Zum ersten Angriff kommen Verz?gerung und 0?4 Zufallsticks. Ein Ansturm braucht 16 Ticks, ein Anflug 32, ein Titansprung 27 oder 39. Weitere Anl?ufe schwanken um 0?6 zus?tzliche Ticks. W?hrend der Ann?herung kann der Gegner au?er Reichweite sein. Gebundene Angriffe k?nnen so trotz 100 % Zielgenauigkeit verfehlen. Bei gleichzeitigem Angriff entscheidet der Zufall ?ber die Reihenfolge. Nach 60 Sekunden z?hlt das Duell als Remis und mit 60 Sekunden zur mittleren Dauer.</p>
+<p>Kills zählen insgesamt, mit Aufstieg ab 100. Essenz gilt nur für das komplette eigene Pfadset. Das Modell berücksichtigt Rüstung, Zähigkeit, feste kritische Treffer, Schärfe, Durchbruch, Stärke, Widerstand, Konter, Lebensraub, Absorption und periodische Heilung näherungsweise. Die Limits gelten nach Rüstung und PvP-Faktor, vor Konter und Widerstand.</p>
+<p>Ohne Bewegung, Reichweite, Sturzangriffe, aktive Fähigkeiten, Rettungseffekte, Feuer, Nahrung und zusätzliche Verzauberungen. Die Werte sind lokal nachgebildet. Änderungen am Java-Code werden nicht automatisch übernommen. Kleine Unterschiede können Zufall sein.</p></details>
+<script src="model.js"></script>
+<script>
+const form = document.querySelector("form");
+const field = (name,title,value,max,min=0,step=1) =>
+    `<label>${title}<input type="number" required name="${name}" value="${value}" min="${min}" max="${max}" step="${step}"></label>`;
+form.innerHTML = ["A · Zeilen","B · Spalten"].map((title,i) =>
+    `<fieldset><legend>${title}</legend>
+    <label>Stil<select name="t${i}"><option value="1">Waffentaktik</option><option value="0">Bodenkampf</option></select></label>
+    ${field("k"+i,"Kills",50,1800)}
+    ${field("e"+i,"Essenz / Seelen",50,1000)}${field("a"+i,"Trefferquote (%)",80,100)}
+    ${field("d"+i,"Verzögerung (Ticks)",2,100)}</fieldset>`).join("") +
+    '<fieldset><legend>Schadenslimits (LP)</legend>' +
+    weapons.map((w,i)=>field("c"+i,w,[11,14,9][i],100,0,.1)).join("") +
+    '</fieldset><fieldset><legend>Versuch</legend>' + field("runs","Duelle je Paar",1000,10000,1) +
+    field("speed","Elytra (Bl?cke/s)",24,60,5) + field("seed","Seed",42,4294967295) + '<button>Simulieren</button> <button type="reset">Standard</button></fieldset>';
+const statusLine = document.querySelector("#status");
+const grid = document.querySelector("#grid");
+const nameOf = i => i===9 ? "Bluttrinker ? Elytra" : weapons[Math.floor(i/3)]+" · "+armor[i%3];
+let selected = 2*10+5;
+function run() {
+    const v = Object.fromEntries([...new FormData(form)].map(([key,val])=>[key,Number(val)]));
+    const sides = [0,1].map(i=>Array.from({length:10},(_,j)=>fighter(j===9?2:Math.floor(j/3),j===9?3:j%3,{
+        tactics:!!v["t"+i],speed:v.speed,
+        kills:v["k"+i],essence:v["e"+i],accuracy:v["a"+i],delay:v["d"+i]})));
+    const caps = weapons.map((_,i)=>v["c"+i]);
+    grid.innerHTML = "<tr><th>A ↓ &nbsp; B →</th>"+sides[1].map((f,i)=>
+        "<th>"+nameOf(i).replace(" · ","<br>")+"</th>").join("")+"</tr>";
+    sides[0].forEach((a,i)=>{
+        const row = grid.insertRow();
+        row.innerHTML = "<th>"+nameOf(i)+"</th>";
+        sides[1].forEach((b,j)=>{
+            const result = simulate(a,b,v.runs,v.seed,caps);
+            const [x,y] = result.wins;
+            const cell = row.insertCell();
+            cell.tabIndex = 0;
+            cell.textContent = (100*x/v.runs).toFixed(1)+"%";
+            cell.style.background = `rgba(${x>y?"42,180,148":"209,73,125"},${.09+.55*Math.abs(x-y)/v.runs})`;
+            cell.onclick = cell.onfocus = ()=>{
+                grid.querySelector(".active")?.classList.remove("active");
+                cell.classList.add("active");
+                selected = i*10+j;
+                document.querySelector("#detail").innerHTML =
+                    `<b>A · ${nameOf(i)}</b> gegen <b>B · ${nameOf(j)}</b><br>
+                    ${x} Siege A &nbsp; / &nbsp; ${y} Siege B &nbsp; / &nbsp; ${result.draws} Remis &nbsp; · &nbsp; Ø ${result.seconds.toFixed(2)} s<br>
+                    ${a.style} gegen ${b.style} ? ? Treffer je Duell (A / B) &nbsp; ${result.hits.map(n=>(n/v.runs).toFixed(2)).join(" / ")}<br>
+                    ? St?rze (A / B) &nbsp; ${result.falls.map(n=>(n/v.runs).toFixed(2)).join(" / ")} ? ? ausgewichene Treffer (A / B) &nbsp; ${result.dodges.map(n=>(n/v.runs).toFixed(2)).join(" / ")}<br>
+                    Start-LP (A / B) &nbsp; ${a.hp} / ${b.hp} &nbsp; · &nbsp; Schaden je Treffer vor Absorption (A / B) &nbsp; ${result.hit.map(h=>h.toFixed(2)).join(" / ")} LP`;
+            };
+            if (i*10+j===selected) cell.onclick();
+        });
+    });
+    statusLine.textContent = (100*v.runs).toLocaleString("de-DE")+" Duelle · Siegquote A · Grün bei Vorteil A, Pink bei Vorteil B · Für Details Feld auswählen";
+}
+form.onsubmit = e=>{e.preventDefault();run()};
+form.oninput = ()=>statusLine.textContent="Einstellungen geändert. Zum Aktualisieren auf Simulieren klicken.";
+form.onreset = ()=>setTimeout(run,0);
+run();
+</script>
+</body></html>
