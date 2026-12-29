@@ -4,7 +4,7 @@
 
 ## Zwölf Hüter. Drei Vermächtnisse. Wer von euch schreibt Geschichte?
 
-*Spielerguide für Version 1.17.0 · Minecraft Java 26.4.1 · Fabric*
+*Spielerguide für Version 1.17.1 · Minecraft Java 26.4.1 · Fabric*
 
 Dein bester Freund hat gerade einen halben Ozean durchquert, um dir im Kampf gegen Nerith zu helfen. Er hat dir seinen letzten Trank der Wasseratmung gegeben. Jetzt hat die Hüterin noch drei Herzen.
 
@@ -99,7 +99,11 @@ Du darfst die vier Hüter deines Pfades in beliebiger Reihenfolge herausfordern,
 
 ### Wer bekommt die Beute?
 
-Alle zwölf Hüter haben je **500 Lebenspunkte**. Bei 250 beginnt die zweite Phase. Mit jedem gefallenen Hüter greifen die übrigen desselben Pfades schneller und härter an. Das gilt auch, wenn jemand am anderen Ende des Servers den Kampf gewonnen hat.
+**Allein kämpfst du gegen 250 Lebenspunkte**, bei deiner persönlichen Waffenprüfung gegen 180. Wer einen Hüter oder Throngegner innerhalb von 48 Blöcken angreift, zählt mit. Jeder weitere Kämpfer erhöht die effektiven Lebenspunkte um 150. Der Lebensbalken behält dabei seinen Füllstand. Nach Tod oder Rückzug sinkt die Gruppenstärke zeitversetzt.
+
+Solo verursachen direkte Angriffe 65 % des Grundschadens. Ab vier Kämpfern sind es mindestens 100 %. Jeder gefallene Hüter erhöht den Grundschaden der übrigen Hüter seines Pfades um 10 % und lässt sie schneller zaubern. Bei halbem Leben beginnt die zweite Phase.
+
+**Achte auf den Warnton und den Partikelkreis.** Du hast eine Sekunde, um dich vom markierten Ort zu entfernen. Manche Angriffe reichen über den Kreis hinaus. Nach der Spezialattacke hast du anderthalb Sekunden für einen Gegenangriff. Bereits fliegende Geschosse und aktive Wirbel bleiben gefährlich.
 
 Wer den letzten Treffer landet, bekommt das Teil direkt ins Inventar. **Inventar voll?** Schau zu deinen Füßen. Die Beute leuchtet, und die Koordinaten stehen im Chat.
 

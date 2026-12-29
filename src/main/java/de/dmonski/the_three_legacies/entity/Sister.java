@@ -35,6 +35,53 @@ public final class Sister extends PathfinderMob {
     private int castTicks;
     private int combatTicks;
     private int missingTicks;
+    private final Map<UUID,Integer> participants = new HashMap<>();
+    private int partySize = 1;
+    private float healedFraction;
+    private int nextMelee;
+    private float power = BossBalance.damage(1,0);
+
+    public float attackPower() { return power; }
+    int delay(int ticks) { return BossBalance.delay(ticks,partySize); }
+    int minionLimit() { return Math.min(4,partySize); }
+
+    void healLimited(float amount) {
+        float before = getHealth();
+        float remaining = (.15f - healedFraction) * getMaxHealth();
+        if (remaining <= 0) return;
+        heal(Math.min(remaining,amount * Math.min(1,partySize * .5f)));
+        healedFraction += (getHealth() - before) / getMaxHealth();
+    }
+
+    private boolean eligible(ServerPlayer p) {
+        return p != null && p.level()==level() && p.isAlive() && !p.isSpectator() && !p.gameMode.isCreative()
+                && distanceToSqr(p)<=48*48 && (!element.trial() || p.getUUID().equals(summoner));
+    }
+
+    void join(ServerPlayer p) {
+        if (!eligible(p)) return;
+        participants.put(p.getUUID(),tickCount + 400);
+        resize(participants.size());
+    }
+
+    // Vanilla caps MAX_HEALTH at 1024. Apply overflow after armor so large groups
+    // still need another 150 points of damage per additional participant.
+    @Override protected float getDamageAfterMagicAbsorb(DamageSource source, float damage) {
+        float result = super.getDamageAfterMagicAbsorb(source,damage);
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return result;
+        return result * Math.min(1f,getMaxHealth()/BossBalance.health(element,partySize));
+    }
+
+    private void resize(int count) {
+        partySize = Math.max(1,count);
+        var health = getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        int max = Math.min(1024,BossBalance.health(element,partySize));
+        if (health.getBaseValue()==max) return;
+        float fraction = getHealth()/getMaxHealth();
+        health.setBaseValue(max);
+        setHealth(fraction*getMaxHealth());
+    }
+
     private boolean enraged;
     private final ElementalMagic magic = new ElementalMagic();
 
@@ -59,12 +106,18 @@ public final class Sister extends PathfinderMob {
     @Override protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
         if (summoner != null) out.putString("Summoner",summoner.toString());
+        out.putFloat("HealedFraction",healedFraction);
+        out.putBoolean("Enraged",enraged);
         out.putLong("Sanctuary",home().asLong());
         if (enemy != null) out.putString("Challenger",enemy.toString());
     }
 
     @Override protected void readAdditionalSaveData(ValueInput in) {
         super.readAdditionalSaveData(in);
+        healedFraction = in.getFloatOr("HealedFraction",0);
+        enraged = in.getBooleanOr("Enraged",false);
+        bar.setDarkenScreen(enraged);
+        resize(1);
         origin = BlockPos.of(in.getLongOr("Sanctuary",blockPosition().asLong()));
         summoner = in.getString("Summoner").map(UUID::fromString).orElse(null);
         enemy = in.getString("Challenger").map(UUID::fromString).orElse(null);
@@ -92,8 +145,12 @@ public final class Sister extends PathfinderMob {
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurtServer(level,source,damage);
         if (!(source.getEntity() instanceof ServerPlayer p) || p.isSpectator() || damage<=0) return false;
         if (element.trial() && (!p.getUUID().equals(summoner) || Campaign.path(p)!=element.path())) return false;
-        enemy = p.getUUID();
-        missingTicks = 0;
+        if (!p.gameMode.isCreative()) {
+            if (!eligible(p)) return false;
+            join(p);
+            enemy = p.getUUID();
+            missingTicks = 0;
+        }
         if (element.style() == Element.WIND && source.is(DamageTypeTags.IS_PROJECTILE) && random.nextFloat()<.3f) {
             setDeltaMovement(random.nextBoolean() ? 1 : -1,.35,0);
             return false;
@@ -137,29 +194,39 @@ public final class Sister extends PathfinderMob {
             }
             return;
         }
-        var p = level.getServer().getPlayerList().getPlayer(enemy);
-        if (p==null || p.level()!=level || !p.isAlive() || p.isSpectator() || p.position().distanceToSqr(center)>48*48) {
-            if (!element.guardian() && missingTicks%20==0) {
+        var players = level.getServer().getPlayerList();
+        if (tickCount%20==0 && participants.values().removeIf(until -> until<=tickCount))
+            resize(participants.size());
+        var p = players.getPlayer(enemy);
+        if (!eligible(p)) {
+            p = participants.keySet().stream().map(players::getPlayer).filter(this::eligible).findFirst().orElse(null);
+            if (p==null && !element.guardian() && missingTicks%20==0) {
                 for (var candidate:level.players()) {
-                    if (!candidate.isAlive() || candidate.isSpectator() || candidate.position().distanceToSqr(center)>18*18) continue;
-                    if (element.trial() && !candidate.getUUID().equals(summoner)) continue;
-                    enemy=candidate.getUUID();
-                    break;
+                    if (eligible(candidate) && candidate.position().distanceToSqr(center)<=18*18) {
+                        p=candidate;
+                        break;
+                    }
                 }
             }
-            if (++missingTicks>=200) {
-                enemy=null;
-                combatTicks=0;
-                bar.setVisible(false);
-                magic.clear();
-                teleportTo(center.x,center.y,center.z);
+            if (p==null) {
+                if (++missingTicks>=400) {
+                    enemy=null;
+                    participants.clear();
+                    resize(1);
+                    combatTicks=nextMelee=0;
+                    bar.setVisible(false);
+                    magic.clear();
+                    teleportTo(center.x,center.y,center.z);
+                }
+                return;
             }
-            return;
+            enemy=p.getUUID();
         }
+        if (tickCount%20==0 || !participants.containsKey(enemy)) join(p);
         missingTicks=0;
         bar.setVisible(true);
         bar.setProgress(getHealth()/getMaxHealth());
-        if (!enraged && getHealth()<=250) {
+        if (!enraged && getHealth()<=getMaxHealth()*.5f) {
             enraged=true;
             bar.setDarkenScreen(true);
             level.sendParticles(new DustParticleOptions(element.color,2),getX(),getY(.5),getZ(),100,1,1,1,.1);
@@ -172,9 +239,13 @@ public final class Sister extends PathfinderMob {
             Vec3 offset = element.style()==Element.WIND ? new Vec3(5*Math.cos(combatTicks*.04),4,5*Math.sin(combatTicks*.04)) : Vec3.ZERO;
             setDeltaMovement(delta.add(offset).normalize().scale(element==Element.WATER ? .48 : .32));
         } else if (combatTicks%10==0) getNavigation().moveTo(p,1.05);
-        int fallen = element.guardian() ? Legend.fallen(level,element.path()) : element.trial() ? 1 : 3;
-        float power = 1 + .2f*fallen;
-        if (combatTicks%24==0 && distanceToSqr(p)<10) p.hurtServer(level,damageSources().mobAttack(this),10*power);
-        magic.tick(level,this,p,combatTicks++,enraged,power,fallen);
+        int fallen = element.guardian() ? Legend.fallen(level,element.path()) : element.trial() ? 0 : 3;
+        power = BossBalance.damage(partySize,fallen);
+        magic.tick(level,this,p,combatTicks,enraged,power,fallen);
+        if (combatTicks>=nextMelee && !magic.busy(combatTicks)) {
+            if (combatTicks>0 && distanceToSqr(p)<10) p.hurtServer(level,damageSources().mobAttack(this),10);
+            nextMelee=combatTicks+delay(24);
+        }
+        combatTicks++;
     }
 }

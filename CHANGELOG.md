@@ -4,6 +4,19 @@
 
 All versions listed here were released for Minecraft Java 26.4.1 with Fabric.
 
+## [1.17.1](https://github.com/dmon2023/theThreeLegacies/releases/tag/v1.17.1) – 2026-12-29
+
+### Boss fights and the stone tablet
+
+- Guardians and throne bosses have 250 health solo. Each additional active fighter within 48 blocks adds 150 effective health. The health bar keeps its current percentage. Personal trial bosses have 180 health.
+- Solo bosses start at 65% base damage and 80% attack speed. Both increase with group size. Each fallen guardian increases the remaining guardians’ base damage on the same path by 10% instead of 20%. Phase two begins at half health.
+- A sound and a particle ring give one second of warning before special attacks. The boss pauses for 1.5 seconds afterwards. Total self-healing is capped at 15%. Solo bosses can only have one summoned minion nearby at a time.
+- Activating seals and starting a trial at the altar no longer open the stone tablet’s status screen.
+
+### Documentation and tools
+
+- Project documentation is available in English and German. The repository now includes the Duelllabor tool for PvP simulations.
+
 ## [1.17.0](https://github.com/dmon2023/theThreeLegacies/releases/tag/v1.17.0) – 2026-12-20
 
 ### Throne of Eternity

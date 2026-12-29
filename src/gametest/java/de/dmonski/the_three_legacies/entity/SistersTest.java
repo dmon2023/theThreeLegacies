@@ -13,6 +13,44 @@ import de.dmonski.the_three_legacies.item.ModItems;
 
 public class SistersTest {
     @GameTest
+    public void bossScaling(GameTestHelper test) {
+        var world=test.getLevel();
+        var boss=Element.LUMINA.type.create(world,net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+        var first=test.makeMockServerPlayerInLevel();
+        var second=test.makeMockServerPlayerInLevel();
+        first.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        boss.setPos(first.position());
+        second.setPos(first.position());
+        boss.setHealth(125);
+        boss.join(first);
+        second.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+        boss.join(second);
+        test.assertTrue(boss.getMaxHealth()==250 && boss.delay(24)==30 && boss.minionLimit()==1,"Solo rules");
+        first.connection.handleAcceptPlayerLoad(new net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket());
+        float before=first.getHealth();
+        first.hurtServer(world,boss.damageSources().mobAttack(boss),10);
+        test.assertTrue(Math.abs(before-first.getHealth()-6.5f)<.01f,"Solo hit scaled exactly once: "+(before-first.getHealth()));
+        second.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        second.setPos(first.position().add(49,0,0));
+        boss.join(second);
+        test.assertTrue(boss.getMaxHealth()==250,"Outside combat radius");
+        second.setPos(first.position());
+        boss.join(second);
+        boss.join(second);
+        test.assertTrue(boss.getMaxHealth()==400 && boss.getHealth()==200 && boss.minionLimit()==2,"Duo preserves half health");
+        boss.healLimited(100);
+        boss.healLimited(100);
+        test.assertTrue(boss.getHealth()==260,"Healing capped at 15 percent");
+        test.assertTrue(BossBalance.health(Element.KHARUM,2)==180,"Personal trial");
+        test.assertTrue(BossBalance.health(Element.MALAKAR,7)==1150 && BossBalance.delay(100,9)==91,"Large group");
+        test.assertTrue(Math.abs(BossBalance.damage(6,3)-1.43f)<.001f,"Fourth guardian damage");
+        var magic=new ElementalMagic();
+        for (int t=0;t<=boss.delay(60);t++) magic.tick(world,boss,first,t,false,.8f,0);
+        test.assertTrue(magic.busy(boss.delay(60)+29) && !magic.busy(boss.delay(60)+30),"Special recovery");
+        test.succeed();
+    }
+
+    @GameTest
     public void soloAndWanderers(GameTestHelper test) {
         var first=test.makeMockServerPlayerInLevel();
         var ally=test.makeMockServerPlayerInLevel();
@@ -362,7 +400,7 @@ public class SistersTest {
                 test.assertTrue(!Sanctuary.dryVolcanoSite(world,actual),"Water at rim disqualifies volcano");
                 world.setBlockAndUpdate(land.above(),Blocks.AIR.defaultBlockState());
             }
-            test.assertTrue(boss.getHealth()==500,"Initial health");
+            test.assertTrue(boss.getHealth()==250,"Initial health");
             var data=Campaign.state(player);
             data.putString("path",element.path().id);
             data.putBoolean(element.path().id+"_claimed",true);
@@ -370,9 +408,9 @@ public class SistersTest {
             player.tickCount=20;
             ModItems.COMPASS.inventoryTick(compass,world,player,null);
             test.assertTrue(compass.get(DataComponents.LODESTONE_TRACKER).target().isPresent(),"Compass target");
-            boss.hurtServer(world,player.damageSources().playerAttack(player),9999);
-            test.assertTrue(boss.getHealth()>=450 && boss.getHealth()<500,"Hit cap");
             player.setPos(boss.position().add(2,0,0));
+            boss.hurtServer(world,player.damageSources().playerAttack(player),9999);
+            test.assertTrue(boss.getHealth()>=200 && boss.getHealth()<250,"Hit cap");
             boolean full = element == Element.YMIRION;
             if (full) {
                 while (player.getInventory().getFreeSlot()>=0)
@@ -509,10 +547,21 @@ public class SistersTest {
             var data=Campaign.state(player);
             data.putInt(house.id+"_count",house.required);
             Campaign.save(player,data);
-            JourneyMenu.status(player);
+            var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+            player.setItemInHand(hand,new ItemStack(ModItems.TABLET));
+            var click=net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.invoker();
+            java.util.function.Function<net.minecraft.core.BlockPos,net.minecraft.world.phys.BlockHitResult> hit =
+                    pos -> new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos),
+                            net.minecraft.core.Direction.UP,pos,false);
+            var ordinary=hit.apply(site.offset(1,0,0));
+            test.assertTrue(click.interact(player,world,hand,ordinary)==net.minecraft.world.InteractionResult.PASS
+                    && ModItems.TABLET.useOn(new net.minecraft.world.item.context.UseOnContext(player,hand,ordinary))
+                    .consumesAction(),"Tablet handles ordinary blocks without a second use");
             if (house!=Legacy.BLOOD) for (var r:Trials.RUNES)
-                test.assertTrue(Trials.touch(player,site.offset(r[0],0,r[1])),"Rune");
-            Trials.touch(player,site);
+                test.assertTrue(click.interact(player,world,hand,hit.apply(site.offset(r[0],0,r[1]))).consumesAction(),
+                        "Rune consumes tablet click before status");
+            test.assertTrue(click.interact(player,world,hand,hit.apply(site)).consumesAction(),
+                    "Altar consumes tablet click before status");
             Trials.touch(player,site);
             defeatOne(test,player,site,e);
             Trials.touch(player,site);

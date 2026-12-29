@@ -1,4 +1,4 @@
-# The Three Legacies · 1.17.0
+# The Three Legacies · 1.17.1
 
 🌐 [Deutsch](README.de.md) · **English**
 
@@ -44,7 +44,7 @@ The four seals lie four blocks from the center in each cardinal direction. Blood
 
 The search starts roughly 500 to 1,250 blocks from world spawn for trials and 1,500 to 4,000 for guardians and the throne. The search radius can grow. Structures appear only in newly generated Overworld chunks. The height of some surface targets becomes known only after generation. On Freedom, talk to Tur Tur to track outstanding sanctuaries. In older worlds where the race is over, the compass can point to the throne once all three weapon paths are complete and you have finished your own objectives.
 
-**Each of the twelve guardians** appears once per world and protects one unique item. Fight them in any order, even before your weapon trial. They warn you first and fight after the first attack. Each has 500 health points. Regular hits deal at most 50 damage before armor. Phase two begins at 250 health. Each fallen guardian on the same path increases the base damage of certain attacks by 20% and shortens the interval between regular spells by three ticks. **Explosions, fire and lightning can destroy the surroundings.**
+**Each of the twelve guardians** appears once per world and protects one unique item. Fight them in any order, even before your weapon trial. They warn you first and fight after the first attack. Guardians and throne bosses have 250 health solo and gain 150 effective health per additional fighter. Phase two begins at half health. Regular hits deal at most 50 damage before armor. Each fallen guardian on the same path increases the remaining guardians’ base damage by 10% and shortens the base interval between regular spells by one tick. **Explosions, fire and lightning can destroy the surroundings.**
 
 | Path and set | Chestplate | Crown | Boots | Leggings |
 | --- | --- | --- | --- | --- |

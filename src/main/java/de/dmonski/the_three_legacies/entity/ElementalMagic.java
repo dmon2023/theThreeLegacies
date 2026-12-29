@@ -19,35 +19,67 @@ final class ElementalMagic {
     private final ArrayList<Shot> shots = new ArrayList<>();
     private final ArrayList<Storm> storms = new ArrayList<>();
 
+    private int nextStrike, nextSpecial, nextSummon, recoverUntil;
+    private Vec3 marked;
+
+    boolean busy(int t) { return marked!=null || t<recoverUntil; }
+
     void clear() {
+        nextStrike=nextSpecial=nextSummon=recoverUntil=0;
+        marked=null;
         shots.clear();
         storms.clear();
     }
 
     void tick(ServerLevel level, Sister s, ServerPlayer p, int t, boolean phase, float power, int fallen) {
-        int interval = (phase ? 32 : 46) - 3*fallen;
+        if (t==0) {
+            nextStrike=s.delay(16);
+            nextSpecial=s.delay(60);
+            nextSummon=s.delay(90);
+        }
+        if (t==nextSpecial-20) {
+            marked=p.position();
+            level.playSound(null,p.blockPosition(),net.minecraft.sounds.SoundEvents.EVOKER_PREPARE_ATTACK,
+                    net.minecraft.sounds.SoundSource.HOSTILE,1,1);
+        }
+        boolean special=t==nextSpecial;
+        Vec3 impact=marked;
+        if (marked!=null && t%2==0) {
+            var dust=new DustParticleOptions(s.element.color,1.6f);
+            for (int i=0;i<24;i++) {
+                double a=i*Math.PI/12;
+                level.sendParticles(dust,marked.x+3*Math.cos(a),marked.y+.25,marked.z+3*Math.sin(a),1,0,0,0,0);
+            }
+        }
+        if (special) {
+            marked=null;
+            recoverUntil=t+30;
+            nextSpecial=t+s.delay(100);
+        }
+        boolean strike=!busy(t) && t>=nextStrike;
+        if (strike) nextStrike=t+s.delay((phase ? 32 : 46) - fallen);
+        boolean summon=!busy(t) && t>=nextSummon;
+        if (summon) nextSummon=t+s.delay(s.element==Element.WATER ? 180 : s.element==Element.FIRE ? 200 : 240);
         var aim = p.getEyePosition().subtract(s.getEyePosition()).normalize();
-        var target = p.blockPosition();
-        boolean strike = t%interval==0;
-        boolean special = t%100==40;
         if (strike || special) level.broadcastEntityEvent(s,Sister.CAST);
         if (s.element.path()!=Legacy.SOUL || !s.element.guardian()) {
-            ancient(level,s,p,t,phase,power,strike,special);
+            ancient(level,s,p,impact,phase,strike,special);
             return;
         }
+        var target = special ? BlockPos.containing(impact) : p.blockPosition();
         switch (s.element) {
             case FIRE -> {
                 if (strike) fireball(level,s,s.getEyePosition().add(aim.scale(1.5)),aim,phase ? 3 : 2);
-                if (t%8==0) ignite(level,s.blockPosition());
+                if (!busy(t) && t%8==0) ignite(level,s.blockPosition());
                 if (special) {
                     for (int i=0;i<48;i++) {
                         double a = i*Math.PI/24;
                         ignite(level,target.offset((int)Math.round(5*Math.cos(a)),0,(int)Math.round(5*Math.sin(a))));
                     }
                     if (phase) for (int i=-2;i<=2;i++)
-                        fireball(level,s,p.position().add(2*i,14,level.getRandom().nextInt(7)-3),new Vec3(0,-1,0),2);
+                        fireball(level,s,impact.add(2*i,14,level.getRandom().nextInt(7)-3),new Vec3(0,-1,0),2);
                 }
-                if (phase && t%200==70) summon(level,EntityTypes.BLAZE,s,p);
+                if (phase && summon) summon(level,EntityTypes.BLAZE,s,p);
             }
             case WATER -> {
                 if (strike) {
@@ -59,25 +91,25 @@ final class ElementalMagic {
                         level.addFreshEntity(spear);
                     }
                 }
-                if (special) storms.add(new Storm(s.position(),t+(phase ? 85 : 55)));
-                if (t%180==80) summon(level,EntityTypes.DROWNED,s,p);
+                if (special) storms.add(new Storm(impact,t+(phase ? 85 : 55)));
+                if (summon) summon(level,EntityTypes.DROWNED,s,p);
             }
             case WIND -> {
                 if (strike) {
                     level.sendParticles(ParticleTypes.CLOUD,p.getX(),p.getY(),p.getZ(),40,1,.6,1,.15);
                     p.push(aim.x*power,.55,aim.z*power);
                     p.syncVelocity=true;
-                    p.hurtServer(level,s.damageSources().mobAttack(s),7*power);
+                    p.hurtServer(level,s.damageSources().mobAttack(s),7);
                 }
                 if (special) {
-                    storms.add(new Storm(p.position(),t+75));
+                    storms.add(new Storm(impact,t+75));
                     if (phase) {
                         DarkAge.thunder(level);
-                        storms.add(new Storm(p.position().add(4,0,2),t+90));
-                        storms.add(new Storm(p.position().add(-4,0,-2),t+90));
+                        storms.add(new Storm(impact.add(4,0,2),t+90));
+                        storms.add(new Storm(impact.add(-4,0,-2),t+90));
                         var bolt=EntityTypes.LIGHTNING_BOLT.create(level,EntitySpawnReason.TRIGGERED);
                         if (bolt!=null) {
-                            bolt.setPos(p.position());
+                            bolt.setPos(impact);
                             level.addFreshEntity(bolt);
                         }
                     }
@@ -91,7 +123,7 @@ final class ElementalMagic {
                         var pos = Math.abs(aim.x)>Math.abs(aim.z) ? wall.offset(0,h,i) : wall.offset(i,h,0);
                         if (level.isEmptyBlock(pos)) level.setBlockAndUpdate(pos,Blocks.STONE.defaultBlockState());
                     }
-                    level.explode(s,p.getX(),p.getY()-1,p.getZ(),2.5f,Level.ExplosionInteraction.TNT);
+                    level.explode(s,impact.x,impact.y-1,impact.z,2.5f,Level.ExplosionInteraction.TNT);
                     if (phase) {
                         for (int i=0;i<8;i++) {
                             double a=i*Math.PI/4;
@@ -100,16 +132,16 @@ final class ElementalMagic {
                         }
                     }
                 }
-                if (phase && t%240==90) summon(level,ModEntities.STONE_GOLEM,s,p);
+                if (phase && summon) summon(level,ModEntities.STONE_GOLEM,s,p);
             }
         }
-        projectiles(level,s,power);
+        projectiles(level,s);
         storms.removeIf(storm -> storm.until<=t);
-        for (var storm : storms) vortex(level,s,storm.center,t,phase,power);
+        for (var storm : storms) vortex(level,s,storm.center,t,phase);
     }
 
-    private static void ancient(ServerLevel level,Sister boss,ServerPlayer p,int tick,
-                                boolean phase,float power,boolean strike,boolean special) {
+    private static void ancient(ServerLevel level,Sister boss,ServerPlayer p,Vec3 impact,
+                                boolean phase,boolean strike,boolean special) {
         var dust=new DustParticleOptions(boss.element.color,1.4f);
         if (strike) {
             var ray=p.getEyePosition().subtract(boss.getEyePosition());
@@ -118,45 +150,48 @@ final class ElementalMagic {
                     var v=boss.getEyePosition().add(ray.scale(i/16.0));
                     level.sendParticles(dust,v.x,v.y,v.z,3,.1,.1,.1,0);
                 }
-                p.hurtServer(level,boss.damageSources().mobAttack(boss),(phase ? 9 : 6)*power);
-            }
-        }
-        if (tick%100>=20 && tick%100<=40) {
-            double radius=4+(40-tick%100)*.3;
-            for (int i=0;i<16;i++) {
-                double a=i*Math.PI/8;
-                level.sendParticles(dust,boss.getX()+radius*Math.cos(a),boss.getY()+.25,
-                        boss.getZ()+radius*Math.sin(a),2,.15,.25,.15,0);
+                p.hurtServer(level,boss.damageSources().mobAttack(boss),phase ? 9 : 6);
             }
         }
         if (!special) return;
+        boolean inRange = p.distanceToSqr(impact)<=9;
         switch (boss.element) {
-            case AURELIUS,ASTRALIS -> fireball(level,boss,p.position().add(0,10,0),new Vec3(0,-1,0),2);
-            case LUMINA -> { boss.heal(phase ? 14 : 8); p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,45)); }
-            case CASSIAN -> { p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,70,2)); summon(level,EntityTypes.SKELETON,boss,p); }
+            case AURELIUS,ASTRALIS -> fireball(level,boss,impact.add(0,10,0),new Vec3(0,-1,0),2);
+            case LUMINA -> { boss.healLimited(phase ? 14 : 8); if (inRange) p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,45)); }
+            case CASSIAN -> { if (inRange) p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,70,2)); summon(level,EntityTypes.SKELETON,boss,p); }
             case SERAPHIEL -> {
                 var bolt=EntityTypes.LIGHTNING_BOLT.create(level,EntitySpawnReason.TRIGGERED);
-                if (bolt!=null) { bolt.setPos(p.position()); level.addFreshEntity(bolt); }
+                if (bolt!=null) { bolt.setPos(impact); level.addFreshEntity(bolt); }
             }
-            case CHRONOS -> { p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,80,3)); p.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE,80)); }
-            case YMIRION -> { p.setTicksFrozen(180); p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,80,1)); }
+            case CHRONOS -> {
+                if (inRange) {
+                    p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,80,3));
+                    p.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE,80));
+                }
+            }
+            case YMIRION -> {
+                if (inRange) {
+                    p.setTicksFrozen(180);
+                    p.addEffect(new MobEffectInstance(MobEffects.SLOWNESS,80,1));
+                }
+            }
             case SERAPHINA,VALDRIAN -> {
-                if (p.hurtServer(level,boss.damageSources().mobAttack(boss),8*power)) boss.heal(10);
+                if (inRange && p.hurtServer(level,boss.damageSources().mobAttack(boss),8)) boss.healLimited(10);
                 boss.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY,35));
             }
-            case MALAKAR,MORDAIN -> { summon(level,EntityTypes.WITHER_SKELETON,boss,p); p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,70)); }
+            case MALAKAR,MORDAIN -> { summon(level,EntityTypes.WITHER_SKELETON,boss,p); if (inRange) p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,70)); }
             default -> {
-                for (var victim:level.players()) if (!victim.isSpectator() && victim.distanceToSqr(boss)<100) {
+                for (var victim:level.players()) if (!victim.isSpectator() && victim.distanceToSqr(impact)<=9) {
                     victim.push(0,.9,0);
                     victim.syncVelocity=true;
-                    victim.hurtServer(level,boss.damageSources().mobAttack(boss),10*power);
+                    victim.hurtServer(level,boss.damageSources().mobAttack(boss),10);
                 }
                 if (phase) summon(level,ModEntities.STONE_GOLEM,boss,p);
             }
         }
     }
 
-    private void projectiles(ServerLevel level, Sister s, float power) {
+    private void projectiles(ServerLevel level, Sister s) {
         boolean rock=s.element==Element.EARTH;
         for (int i=shots.size()-1;i>=0;i--) {
             var shot=shots.get(i);
@@ -168,7 +203,7 @@ final class ElementalMagic {
             }
             if (hit.isPresent() || !level.getBlockState(BlockPos.containing(pos)).getCollisionShape(level,BlockPos.containing(pos)).isEmpty()) {
                 if (rock) level.explode(s,pos.x,pos.y,pos.z,2,Level.ExplosionInteraction.TNT);
-                hit.ifPresent(p -> p.hurtServer(level,s.damageSources().mobAttack(s),power*(rock ? 14 : 9)));
+                hit.ifPresent(p -> p.hurtServer(level,s.damageSources().mobAttack(s),rock ? 14 : 9));
                 shots.remove(i);
             } else {
                 if (rock) level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.STONE.defaultBlockState()),
@@ -179,7 +214,7 @@ final class ElementalMagic {
         }
     }
 
-    private static void vortex(ServerLevel level,Sister s,Vec3 center,int t,boolean phase,float power) {
+    private static void vortex(ServerLevel level,Sister s,Vec3 center,int t,boolean phase) {
         boolean water=s.element==Element.WATER;
         double radius=water && phase ? 9 : 5;
         for (int i=0;i<12;i++) {
@@ -194,7 +229,7 @@ final class ElementalMagic {
             Vec3 d=center.subtract(player.position()).normalize();
             player.push(d.x*.4-d.z*.23,water ? d.y*.35 : .32,d.z*.4+d.x*.23);
             player.syncVelocity=true;
-            if (t%20==0) player.hurtServer(level,s.damageSources().mobAttack(s),4*power);
+            if (t%20==0) player.hurtServer(level,s.damageSources().mobAttack(s),4);
         }
     }
 
@@ -210,11 +245,13 @@ final class ElementalMagic {
     }
 
     private static void summon(ServerLevel level,EntityType<? extends Mob> type,Sister s,ServerPlayer p) {
-        if (level.getEntitiesOfClass(Mob.class,s.getBoundingBox().inflate(40),
-                m -> m.getType()==type).size()>=4) return;
+        String tag="the_three_legacies.minion."+s.getUUID();
+        if (level.getEntitiesOfClass(Mob.class,s.getBoundingBox().inflate(64),
+                m -> m.isAlive() && m.entityTags().contains(tag)).size()>=s.minionLimit()) return;
         var mob=type.create(level,EntitySpawnReason.TRIGGERED);
         if (mob==null) return;
         mob.setPos(s.position().add(2,0,0));
+        mob.addTag(tag);
         mob.setTarget(p);
         if (s.element==Element.EARTH) mob.setPersistenceRequired();
         level.addFreshEntity(mob);

@@ -125,8 +125,10 @@ public final class Campaign {
             return InteractionResult.PASS;
         });
         UseBlockCallback.EVENT.register((user,world,hand,hit) -> {
-            if (!(user instanceof ServerPlayer p) || p.isSpectator() || hand!=InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+            if (!(user instanceof ServerPlayer p) || p.isSpectator()) return InteractionResult.PASS;
             var pos=hit.getBlockPos();
+            if (p.getItemInHand(hand).is(ModItems.TABLET) && Trials.touch(p,pos)) return InteractionResult.SUCCESS;
+            if (hand!=InteractionHand.MAIN_HAND) return InteractionResult.PASS;
             if (world.getBlockState(pos).is(Blocks.ENCHANTING_TABLE) && p.getMainHandItem().is(Items.ECHO_SHARD)
                     && p.getOffhandItem().is(Items.NETHER_STAR)) {
                 if (p.getInventory().getFreeSlot()<0) { say(p,"space"); return InteractionResult.FAIL; }
@@ -136,7 +138,6 @@ public final class Campaign {
                 say(p,"crafted");
                 return InteractionResult.SUCCESS;
             }
-            if (p.getMainHandItem().is(ModItems.TABLET) && Trials.touch(p,pos)) return InteractionResult.SUCCESS;
             return InteractionResult.PASS;
         });
     }

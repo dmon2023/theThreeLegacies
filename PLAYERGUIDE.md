@@ -4,7 +4,7 @@
 
 ## Twelve guardians. Three legacies. Which of you will make history?
 
-*Player guide for version 1.17.0 · Minecraft Java 26.4.1 · Fabric*
+*Player guide for version 1.17.1 · Minecraft Java 26.4.1 · Fabric*
 
 Your best friend just crossed half an ocean to help you fight Nerith. He gave you his last Potion of Water Breathing. The guardian has three hearts left.
 
@@ -99,7 +99,11 @@ Challenge your four guardians in any order, even before your weapon trial. They 
 
 ### Who gets the loot?
 
-All twelve guardians have **500 health points** each. Phase two starts at 250. Every fallen guardian makes the others on the same path hit harder and faster, even if someone won that fight on the other side of the server.
+**Solo bosses have 250 health**, or 180 in your personal weapon trial. Anyone attacking a guardian or throne boss within 48 blocks counts towards the group. Each additional fighter adds 150 effective health. The health bar keeps its current percentage. Group strength drops after a delay when someone dies or retreats.
+
+Solo, direct attacks deal 65% of base damage. With four or more fighters they deal at least 100%. Each fallen guardian increases the other guardians’ base damage on that path by 10% and makes them cast faster. Phase two starts at half health.
+
+**Listen for the warning and watch for the particle ring.** You have one second to move away from the marked spot. Some attacks reach beyond the ring. After the special attack you have a second and a half to counterattack. Flying projectiles and active vortexes remain dangerous.
 
 Land the last hit and the piece goes straight into your inventory. **Inventory full?** Look down. The loot glows at your feet and chat shows the coordinates.
 

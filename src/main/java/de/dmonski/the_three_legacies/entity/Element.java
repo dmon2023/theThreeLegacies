@@ -88,7 +88,7 @@ public enum Element {
 
     void registerAttributes() {
         FabricDefaultAttributeRegistry.register(type, Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 500).add(Attributes.MOVEMENT_SPEED, .32)
+                .add(Attributes.MAX_HEALTH, BossBalance.health(this,1)).add(Attributes.MOVEMENT_SPEED, .32)
                 .add(Attributes.ARMOR, this == EARTH ? 22 : 8).add(Attributes.ATTACK_DAMAGE, 12));
     }
 

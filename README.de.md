@@ -1,4 +1,4 @@
-# Die drei Vermächtnisse · 1.17.0
+# Die drei Vermächtnisse · 1.17.1
 
 🌐 **Deutsch** · [English](README.md)
 
@@ -44,7 +44,7 @@ Die vier Siegel liegen jeweils vier Blöcke in den Haupthimmelsrichtungen von de
 
 Die Suche beginnt bei Waffenprüfungen etwa 500 bis 1.250 Blöcke vom Weltspawn entfernt, bei Hütern und Thron etwa 1.500 bis 4.000 Blöcke. Der Suchradius kann wachsen. Bauwerke entstehen nur in neu generierten Chunks der Oberwelt. Die Höhe mancher Oberflächenziele steht erst nach der Erzeugung fest. Bei Freiheit zeigt der Kompass nach dem Gespräch mit Tur Tur die noch offenen Zufluchten. In älteren Welten mit bereits entschiedenem Rennen gilt: Sobald alle drei Waffenpfade vollendet und deine eigenen Ziele abgearbeitet sind, kann die Nadel zum Thron weisen.
 
-**Jeder der zwölf Hüter** erscheint einmal pro Welt und bewacht genau ein Unikat. Die Reihenfolge ist frei. Die Waffenprüfung ist keine Voraussetzung. Die Hüter warnen zunächst und kämpfen nach dem ersten Angriff. Jeder hat 500 Lebenspunkte. Reguläre Treffer zählen vor Rüstung mit höchstens 50 Schadenspunkten. Bei 250 Lebenspunkten beginnt die zweite Phase. Jeder bereits gefallene Hüter desselben Pfades erhöht den Grundschaden bestimmter Angriffe um 20 % und verkürzt den Abstand zwischen den regulären Zauberangriffen um drei Ticks. **Explosionen, Feuer und Blitze können die Umgebung zerstören.**
+**Jeder der zwölf Hüter** erscheint einmal pro Welt und bewacht genau ein Unikat. Die Reihenfolge ist frei. Die Waffenprüfung ist keine Voraussetzung. Die Hüter warnen zunächst und kämpfen nach dem ersten Angriff. Solo haben Hüter und Throngegner 250 Lebenspunkte. Jeder weitere Kämpfer erhöht die effektiven Lebenspunkte um 150. Die zweite Phase beginnt bei halbem Leben. Reguläre Treffer zählen vor Rüstung mit höchstens 50 Schadenspunkten. Jeder gefallene Hüter desselben Pfades erhöht den Grundschaden der übrigen Hüter um 10 % und verkürzt das Grundintervall ihrer regulären Zauber um einen Tick. **Explosionen, Feuer und Blitze können die Umgebung zerstören.**
 
 | Pfad und Set | Brustpanzer | Krone | Stiefel | Beinschutz |
 | --- | --- | --- | --- | --- |

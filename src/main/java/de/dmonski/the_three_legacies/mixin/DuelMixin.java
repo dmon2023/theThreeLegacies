@@ -11,6 +11,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
 abstract class DuelMixin {
+    // Scale direct hits and vanilla projectiles/explosions attributed to the boss exactly once.
+    @org.spongepowered.asm.mixin.injection.ModifyVariable(method="hurtServer",at=@At("HEAD"),argsOnly=true)
+    private float bossDamage(float amount, net.minecraft.server.level.ServerLevel level, DamageSource source, float raw) {
+        if ((Object)this instanceof ServerPlayer && source.getEntity() instanceof Sister boss)
+            return amount * boss.attackPower();
+        return amount;
+    }
+
     @Inject(method="checkTotemDeathProtection",at=@At("HEAD"),cancellable=true)
     private void noResurrection(DamageSource source,CallbackInfoReturnable<Boolean> result) {
         if ((Object)this instanceof ServerPlayer p && ThroneFinale.inHall(p.level())) result.setReturnValue(false);
